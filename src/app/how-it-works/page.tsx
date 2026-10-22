@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const faq = [
   {
     q: "Are the downloads on Recompiled safe?",
-    a: "Every download is the upstream project's own GitHub release asset, pinned to a SHA-256 recorded in a public lockfile. You can hash the file you received in your browser on the Verify page and confirm it is byte for byte what the project published. That proves provenance and integrity; it does not scan for malware in the upstream build itself, which is a planned step.",
+    a: "Every download is the upstream project's own GitHub release asset, pinned to a SHA-256 recorded in a public lockfile. You can hash the file you received in your browser on the Verify page and confirm it is byte for byte what the project published. That proves provenance and integrity. Each new build is also checked against VirusTotal and held for 72 hours unless it comes back clean; a build any engine flags is not linked at all.",
   },
   {
     q: "Is it legal to download these ports?",
@@ -50,8 +50,8 @@ const steps = [
     body: "A new upstream release does not appear here automatically. The lockfile change lands as a pull request, so a compromised or mistaken release is caught before anyone is told it is safe.",
   },
   {
-    title: "Scan on ingest (planned)",
-    body: "Before a hash is promoted to the published lockfile, the asset will be scanned and held for a short quarantine window, so a compromised upstream account cannot push malware straight to players.",
+    title: "Scan on ingest",
+    body: "Before a new build gets a download button, its exact bytes are checked against VirusTotal and the verdict is recorded next to the hash. A clean result releases it; an unfinished scan holds it in quarantine for 72 hours, with the countdown shown on the page; a file any engine flags is withheld entirely. A compromised upstream account cannot push malware straight to players.",
   },
 ];
 

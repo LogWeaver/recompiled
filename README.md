@@ -24,8 +24,24 @@ We follow exactly that model and never cross it:
 1. **Provenance.** Every build in the catalog points at a specific upstream GitHub release asset: repo, tag, asset name, and the upstream URL.
 2. **Pinned hash.** A verification job fetches each release, records the SHA-256 of every platform asset (using GitHub's asset digest, or by downloading and hashing when none is published), and writes it to a lockfile committed in this repo. The site serves hashes from the lockfile, never live.
 3. **Reproducible check.** Players can drop a downloaded file onto the "Verify a download" page and the browser hashes it with Web Crypto and compares. Nothing uploads.
-4. **Scan on ingest.** Before a hash is promoted to the published lockfile, the asset is scanned (planned: VirusTotal plus a quarantine window, so a compromised upstream release is caught before players see it).
-5. **Change review.** Lockfile updates land as pull requests, so a new upstream release is reviewed by a human before the catalog advertises it.
+4. **Scan on ingest.** Every new asset hash is checked against VirusTotal before the site will link it, and the verdict is recorded next to the hash in the lockfile. A build is held in quarantine until it is known clean (details below), so a compromised upstream account cannot push malware straight to players.
+5. **Change review.** Lockfile updates land as pull requests, so a new upstream release is reviewed by a human before the catalog advertises it. The pull request table shows each entry's scan verdicts, and a flagged build is called out.
+
+### Scanning and quarantine
+
+`scripts/scan-releases.ts` runs in the daily refresh right after `verify-releases`. For every build whose hash has no verdict yet it looks the SHA-256 up on VirusTotal (`GET /files/{hash}`); if VirusTotal has never seen the file, the script downloads the pinned asset, confirms it still hashes to the lockfile value, and uploads it. The result is stored on the build as `scan`:
+
+| Verdict | Meaning | On the site |
+| --- | --- | --- |
+| `clean` | Analysis complete, no engine reported malicious or suspicious | Released: download button, "Scanned clean" badge with a link to the report |
+| `pending` | Analysis queued, file too large for the key tier to upload, or the API was unreachable; `note` says which | Quarantined: shown with "Scanning, released in N hours" and no download button. Released once the scan has been pending for 72 hours with zero detections. A pending build that any engine has flagged stays held until a re-scan settles it |
+| `suspicious` / `malicious` | At least one engine flagged the file | Hidden: not listed, not in the verify index; the page says a build was withheld and why |
+
+The 72-hour window counts from `scannedAt`, which a daily re-check leaves alone while the verdict is unchanged, so a file stuck in "pending" is not reset every morning. A scan belongs to exact bytes: `verify-releases` carries it forward while the hash is unchanged and drops it when upstream re-uploads an asset, which sends the new bytes through the scan again.
+
+Honest limits. The VirusTotal public API takes files up to 32 MB directly and up to 650 MB through its upload-URL route, which not every key tier may use; a file the key cannot upload is recorded as `pending` with a note and is only ever looked up by hash, so for it the window is a delay, not a scan. A clean verdict is a snapshot of what today's engines say, not a proof. Builds pinned before scanning went live carry no `scan` field: they are shown as released with a "Not scanned yet" note, and the next refresh scans them.
+
+Setup: create a VirusTotal API key (a free public key is enough; it allows 4 requests a minute and 500 a day, and the script paces itself) and add it as the repository secret `VIRUSTOTAL_API_KEY`. The refresh job fails, and opens no pull request, when the secret is missing, so no build can be promoted unscanned. Locally, `npm run scan-releases -- --dry-run` prints what would be looked up and uploaded without touching the network.
 
 ## Architecture
 
@@ -40,6 +56,7 @@ gaming platform v1/
     components/        Cards, download panel, ROM checker, dropzone, hash display
     lib/
       catalog.ts         Server-side loader for games + lockfiles (sync, so pages prerender)
+      release-state.ts   The quarantine rule: released, quarantined or hidden per build
       hash.ts            Browser-side MD5/SHA-1/SHA-256 via hash-wasm, chunked, never uploads
       format.ts          Labels and formatting helpers
   catalog/
@@ -50,6 +67,9 @@ gaming platform v1/
     lock/emulators/    Same, per emulator
   scripts/
     verify-releases.ts Pulls upstream releases and writes the lockfile
+    scan-releases.ts   Scans new builds on VirusTotal and records the verdict
+    virustotal.ts      API client and verdict logic, shared with the tests
+  tests/               node --test suites for the scan client and quarantine rule
   launcher/            (Phase 2) Tauri desktop app: download, verify, ROM check, extract, play
 ```
 

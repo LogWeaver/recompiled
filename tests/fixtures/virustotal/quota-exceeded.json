@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "QuotaExceededError",
+    "message": "Quota exceeded. You have consumed your API request quota for the minute"
+  }
+}

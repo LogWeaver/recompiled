@@ -29,6 +29,10 @@ jobs:
 
       - run: npm run lint
 
+      # Verdict mapping, the VirusTotal client against recorded responses,
+      # and the quarantine rule. No network, no key.
+      - run: npm test
+
       - run: npm run build
 
       # Proves every game entry parses and every asset rule still matches an

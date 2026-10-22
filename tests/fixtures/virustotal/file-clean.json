@@ -1,0 +1,35 @@
+{
+  "data": {
+    "id": "a46664a01623ad5d7cc82d29a9889699f6a98c9501c7a959a089f34380c1f078",
+    "type": "file",
+    "links": {
+      "self": "https://www.virustotal.com/api/v3/files/a46664a01623ad5d7cc82d29a9889699f6a98c9501c7a959a089f34380c1f078"
+    },
+    "attributes": {
+      "sha256": "a46664a01623ad5d7cc82d29a9889699f6a98c9501c7a959a089f34380c1f078",
+      "size": 44976935,
+      "type_description": "ZIP",
+      "last_analysis_date": 1761100000,
+      "last_analysis_stats": {
+        "malicious": 0,
+        "suspicious": 0,
+        "undetected": 64,
+        "harmless": 0,
+        "timeout": 0,
+        "confirmed-timeout": 0,
+        "failure": 1,
+        "type-unsupported": 11
+      },
+      "last_analysis_results": {
+        "ClamAV": {
+          "category": "undetected",
+          "engine_name": "ClamAV",
+          "engine_version": "1.4.3.0",
+          "result": null,
+          "method": "blacklist",
+          "engine_update": "20261021"
+        }
+      }
+    }
+  }
+}

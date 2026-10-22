@@ -1,0 +1,31 @@
+{
+  "data": {
+    "id": "b6019b4339d06ce0a476299a5be7b35629dff2fb779acb3da219da3cfcf1f84a",
+    "type": "file",
+    "attributes": {
+      "sha256": "b6019b4339d06ce0a476299a5be7b35629dff2fb779acb3da219da3cfcf1f84a",
+      "size": 26742222,
+      "last_analysis_date": 1761100000,
+      "last_analysis_stats": {
+        "malicious": 3,
+        "suspicious": 1,
+        "undetected": 60,
+        "harmless": 0,
+        "timeout": 0,
+        "confirmed-timeout": 0,
+        "failure": 0,
+        "type-unsupported": 12
+      },
+      "last_analysis_results": {
+        "Kaspersky": {
+          "category": "malicious",
+          "engine_name": "Kaspersky",
+          "engine_version": "22.0.1.28",
+          "result": "Trojan.Win32.Agent.gen",
+          "method": "blacklist",
+          "engine_update": "20261021"
+        }
+      }
+    }
+  }
+}

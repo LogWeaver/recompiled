@@ -163,6 +163,44 @@ export const HashSource = z.enum([
 ]);
 export type HashSource = z.infer<typeof HashSource>;
 
+export const ScanVerdict = z.enum([
+  "clean",
+  "suspicious",
+  "malicious",
+  "pending",
+]);
+export type ScanVerdict = z.infer<typeof ScanVerdict>;
+
+/**
+ * Malware-scan result for a build's asset, written by
+ * `scripts/scan-releases.ts`. It describes the exact bytes behind `sha256`:
+ * verify-releases carries it forward while the pinned hash is unchanged and
+ * drops it when the hash changes, so a re-uploaded asset is scanned again.
+ *
+ * The site's quarantine rule (`src/lib/release-state.ts`) reads `verdict`,
+ * `detections` and `scannedAt`.
+ */
+export const Scan = z.object({
+  provider: z.literal("virustotal"),
+  /** The analysis we submitted, or null when the file was only looked up. */
+  analysisId: z.string().nullable(),
+  verdict: ScanVerdict,
+  /** Engines reporting malicious or suspicious at the last check. */
+  detections: z.number().int().nonnegative(),
+  /** Engines that returned any result. 0 until VirusTotal has analysed the file. */
+  engines: z.number().int().nonnegative(),
+  /**
+   * When the current verdict was reached. A re-check that leaves the verdict
+   * unchanged keeps it, so the quarantine window for a pending build does
+   * not restart every day.
+   */
+  scannedAt: z.string().datetime(),
+  reportUrl: z.string().url(),
+  /** Why a verdict is still pending, or anything a reviewer should know. */
+  note: z.string().optional(),
+});
+export type Scan = z.infer<typeof Scan>;
+
 export const Build = z.object({
   platform: Platform,
   arch: Arch.optional(),
@@ -172,6 +210,8 @@ export const Build = z.object({
   size: z.number().int().nonnegative(),
   sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable(),
   hashSource: HashSource,
+  /** Absent on builds pinned before scanning went live, or never hashed. */
+  scan: Scan.optional(),
 });
 export type Build = z.infer<typeof Build>;
 

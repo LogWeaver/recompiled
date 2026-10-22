@@ -1,0 +1,27 @@
+{
+  "data": {
+    "type": "analysis",
+    "id": "NmNkZDRmZTA2ZjNmOWIwOTVlOTljODZmZWY3MGIyNjVjYzkyMWZiNmZhYTdiYTFlMTg5NGU5MGVkMGIzNDU6MTc2MTEwMDAwMA==",
+    "attributes": {
+      "date": 1761100000,
+      "status": "completed",
+      "stats": {
+        "malicious": 0,
+        "suspicious": 0,
+        "undetected": 66,
+        "harmless": 0,
+        "timeout": 0,
+        "confirmed-timeout": 0,
+        "failure": 0,
+        "type-unsupported": 9
+      },
+      "results": {}
+    }
+  },
+  "meta": {
+    "file_info": {
+      "sha256": "6cdd4fe06f3f9b095e99c86fef70b9265cc921fb6faa7ba1e18e94e90ed0b345",
+      "size": 16262941
+    }
+  }
+}

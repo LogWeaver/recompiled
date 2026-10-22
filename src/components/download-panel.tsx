@@ -5,6 +5,12 @@ import { useState, useSyncExternalStore } from "react";
 import type { Build, Platform } from "../../catalog/schema";
 import { fmtDate, fmtSize, PLATFORM_LABEL } from "@/lib/format";
 import { detectPlatform } from "@/lib/hash";
+import {
+  isHidden,
+  QUARANTINE_HOURS,
+  releaseState,
+  type ReleaseState,
+} from "@/lib/release-state";
 import { Badge, CheckIcon } from "./badge";
 import { HashText } from "./hash-text";
 
@@ -20,6 +26,26 @@ const sourceNote: Record<Build["hashSource"], string> = {
 
 const noop = () => () => {};
 
+/**
+ * The clock the quarantine rule runs against. The page is prerendered, so
+ * on the server (and during hydration) there is no trustworthy "now": the
+ * snapshot is null and pending builds render as held without a countdown.
+ * The first client render fixes a single timestamp for the page's lifetime,
+ * which keeps the snapshot stable for React.
+ */
+let clientNow: number | null = null;
+function getClientNow(): number {
+  if (clientNow === null) clientNow = Date.now();
+  return clientNow;
+}
+
+function stateFor(build: Build, now: number | null): ReleaseState {
+  // With no clock, evaluate at the moment the scan was recorded: a pending
+  // build is then always inside its window, which is the safe answer.
+  const at = now ?? (build.scan ? Date.parse(build.scan.scannedAt) : 0);
+  return releaseState(build, at);
+}
+
 export function DownloadPanel({
   builds,
   release,
@@ -34,23 +60,28 @@ export function DownloadPanel({
   };
   projectName: string;
 }) {
-  const platforms = ORDER.filter((p) => builds.some((b) => b.platform === p));
+  const now = useSyncExternalStore(noop, getClientNow, () => null);
+  const visible = builds.filter((b) => !isHidden(b));
+  const withheld = builds.filter(isHidden);
+  const platforms = ORDER.filter((p) => visible.some((b) => b.platform === p));
   const detected = useSyncExternalStore(noop, detectPlatform, () => null);
   const [choice, setChoice] = useState<Platform | null>(null);
 
   const active =
     choice ??
     (detected && platforms.includes(detected) ? detected : platforms[0]);
-  const shown = builds.filter((b) => b.platform === active);
+  const shown = visible.filter((b) => b.platform === active);
 
-  if (builds.length === 0) {
+  if (visible.length === 0) {
     return (
       <div className="rounded-xl border border-line bg-panel p-5">
         <h2 className="font-semibold">Download</h2>
         <p className="mt-2 text-sm text-dim">
-          No verified build is pinned for this project yet. Check the upstream
-          releases page in the meantime.
+          {withheld.length > 0
+            ? "Every build of the current release is withheld: a malware scan flagged it. Nothing is linked until the upstream project has explained or replaced the release."
+            : "No verified build is pinned for this project yet. Check the upstream releases page in the meantime."}
         </p>
+        {withheld.length > 0 && <WithheldNote builds={withheld} />}
       </div>
     );
   }
@@ -110,41 +141,66 @@ export function DownloadPanel({
       )}
 
       <ul className="divide-y divide-line">
-        {shown.map((b) => (
-          <li key={b.assetName} className="px-5 py-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0">
-                <div className="font-medium">
-                  {b.label ?? PLATFORM_LABEL[b.platform]}
+        {shown.map((b) => {
+          const state = stateFor(b, now);
+          return (
+            <li key={b.assetName} className="px-5 py-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="font-medium">
+                    {b.label ?? PLATFORM_LABEL[b.platform]}
+                  </div>
+                  <div className="mono mt-0.5 truncate text-xs text-dim">
+                    {b.assetName} · {fmtSize(b.size)}
+                  </div>
                 </div>
-                <div className="mono mt-0.5 truncate text-xs text-dim">
-                  {b.assetName} · {fmtSize(b.size)}
-                </div>
+                {state.status === "released" ? (
+                  <a
+                    href={b.url}
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                  >
+                    Download
+                  </a>
+                ) : (
+                  <Badge tone="warn" className="py-1">
+                    <ClockIcon className="h-3 w-3" />
+                    {quarantineLabel(state)}
+                  </Badge>
+                )}
               </div>
-              <a
-                href={b.url}
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                Download
-              </a>
-            </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-              {b.sha256 ? (
-                <Badge tone="ok">
-                  <CheckIcon className="h-3 w-3" /> SHA-256 pinned
-                </Badge>
-              ) : (
-                <Badge tone="warn">Unverified</Badge>
+              {state.status === "quarantined" && (
+                <p className="mt-2 text-xs text-warn/90">
+                  {state.hoursLeft === null
+                    ? "VirusTotal has not finished with this file and at least one engine has raised a flag. It stays held until a re-scan settles it."
+                    : `New builds are held for ${QUARANTINE_HOURS} hours while VirusTotal engines finish looking at them. Nothing has flagged this file so far.`}
+                </p>
               )}
-              <span className="text-faint">{sourceNote[b.hashSource]}</span>
-            </div>
 
-            {b.sha256 && <HashText value={b.sha256} className="mt-2" />}
-          </li>
-        ))}
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                {b.sha256 ? (
+                  <Badge tone="ok">
+                    <CheckIcon className="h-3 w-3" /> SHA-256 pinned
+                  </Badge>
+                ) : (
+                  <Badge tone="warn">Unverified</Badge>
+                )}
+                <ScanBadge build={b} state={state} />
+                <span className="text-faint">{sourceNote[b.hashSource]}</span>
+              </div>
+
+              {b.sha256 && <HashText value={b.sha256} className="mt-2" />}
+            </li>
+          );
+        })}
       </ul>
+
+      {withheld.length > 0 && (
+        <div className="border-t border-line px-5 py-3">
+          <WithheldNote builds={withheld} />
+        </div>
+      )}
 
       <p className="border-t border-line px-5 py-3 text-xs text-faint">
         Files are served from the {projectName} GitHub release. After it
@@ -155,5 +211,95 @@ export function DownloadPanel({
         to confirm it matches the pinned hash before you run it.
       </p>
     </div>
+  );
+}
+
+function quarantineLabel(state: ReleaseState): string {
+  if (state.status !== "quarantined") return "";
+  if (state.hoursLeft === null) return "Scanning, held";
+  return `Scanning, released in ${state.hoursLeft} ${state.hoursLeft === 1 ? "hour" : "hours"}`;
+}
+
+function ScanBadge({ build, state }: { build: Build; state: ReleaseState }) {
+  const scan = build.scan;
+  if (!scan) {
+    return <span className="text-faint">Not scanned yet.</span>;
+  }
+  const engines = `${scan.detections} of ${scan.engines} engines flagged it`;
+  const link = (
+    <a
+      href={scan.reportUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-faint underline-offset-4 hover:text-dim hover:underline"
+    >
+      VirusTotal report
+    </a>
+  );
+  if (state.status === "released" && state.reason === "clean") {
+    return (
+      <>
+        <Badge tone="ok">
+          <CheckIcon className="h-3 w-3" /> Scanned clean
+        </Badge>
+        <span className="text-faint">
+          {engines}. {link}
+        </span>
+      </>
+    );
+  }
+  if (state.status === "released" && state.reason === "window-elapsed") {
+    return (
+      <>
+        <Badge tone="neutral">Scan incomplete</Badge>
+        <span className="text-faint">
+          Held {QUARANTINE_HOURS} hours with no detections. {link}
+        </span>
+      </>
+    );
+  }
+  return <span className="text-faint">{link}</span>;
+}
+
+function WithheldNote({ builds }: { builds: Build[] }) {
+  return (
+    <div className="rounded-lg border border-bad/30 bg-bad/10 px-3 py-2 text-xs text-bad">
+      <p className="font-medium">
+        {builds.length === 1
+          ? "One build is withheld"
+          : `${builds.length} builds are withheld`}{" "}
+        because a malware scan flagged it:
+      </p>
+      <ul className="mt-1 space-y-0.5">
+        {builds.map((b) => (
+          <li key={b.assetName} className="mono truncate">
+            {b.label ?? PLATFORM_LABEL[b.platform]} · {b.assetName} ·{" "}
+            {b.scan!.detections} of {b.scan!.engines} engines
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-bad/80">
+        We do not link a flagged file. Do not fetch it from elsewhere until
+        the upstream project has addressed it.
+      </p>
+    </div>
+  );
+}
+
+function ClockIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <circle cx="8" cy="8" r="6" />
+      <path d="M8 4.5V8l2.5 1.5" />
+    </svg>
   );
 }

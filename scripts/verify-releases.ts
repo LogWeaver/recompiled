@@ -11,7 +11,9 @@
  * GitHub publishes a digest for most assets; when it does not, the asset is
  * downloaded and hashed here unless --no-download.
  *
- * Lockfiles are written to catalog/lock/<kind>/<slug>.json.
+ * Lockfiles are written to catalog/lock/<kind>/<slug>.json. A build's `scan`
+ * (from scripts/scan-releases.ts) is carried over whenever the SHA-256 is
+ * unchanged; run scan-releases after this to scan anything new.
  *
  * Set GITHUB_TOKEN to raise the API rate limit. Unauthenticated is fine for a
  * catalog this size.
@@ -248,6 +250,13 @@ async function verifyEntry(
         hashSource = "downloaded";
       }
 
+      // A scan describes exact bytes, so it follows the hash: kept while the
+      // asset is byte-identical (even across a tag change), dropped as soon as
+      // the hash differs so scan-releases looks at the new bytes.
+      const scan = sha256
+        ? existing?.builds.find((b) => b.sha256 === sha256)?.scan
+        : undefined;
+
       builds.push({
         platform: rule.platform,
         arch: rule.arch,
@@ -257,6 +266,7 @@ async function verifyEntry(
         size: asset.size,
         sha256,
         hashSource,
+        ...(scan ? { scan } : {}),
       });
     }
   }

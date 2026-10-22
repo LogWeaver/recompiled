@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "verify-releases": "tsx scripts/verify-releases.ts",
+    "scan-releases": "tsx scripts/scan-releases.ts",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

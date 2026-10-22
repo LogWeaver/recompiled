@@ -11,6 +11,19 @@ import {
   type Lock as LockT,
   type Platform,
 } from "../../catalog/schema";
+import { isHidden } from "./release-state";
+
+/**
+ * The quarantine rule lives in ./release-state so the client-side download
+ * panel can run it too; it is re-exported here as the catalog's own API.
+ */
+export {
+  isHidden,
+  isReleased,
+  releaseState,
+  QUARANTINE_HOURS,
+  type ReleaseState,
+} from "./release-state";
 
 /**
  * Server-only catalog access. Reads are synchronous on purpose: the catalog is
@@ -89,9 +102,15 @@ export function getEmulatorSlugs(): string[] {
   return getEmulators().map((e) => e.emulator.slug);
 }
 
-/** Builds whose SHA-256 is pinned in the lockfile. */
+/**
+ * Builds whose SHA-256 is pinned in the lockfile and whose scan did not flag
+ * them. Quarantined builds count: their hash is pinned, they are just not
+ * downloadable yet.
+ */
 export function verifiedBuilds(lock: LockT | null): Build[] {
-  return lock?.builds.filter((b) => b.sha256 !== null) ?? [];
+  return (
+    lock?.builds.filter((b) => b.sha256 !== null && !isHidden(b)) ?? []
+  );
 }
 
 export function buildsByPlatform(
@@ -127,7 +146,8 @@ export function getHashIndex(): HashIndexEntry[] {
   ) => {
     if (!lock) return;
     for (const b of lock.builds) {
-      if (!b.sha256) continue;
+      // A flagged build must not be reported as "matches the catalog".
+      if (!b.sha256 || isHidden(b)) continue;
       out.push({
         sha256: b.sha256,
         kind,

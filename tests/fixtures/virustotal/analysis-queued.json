@@ -1,0 +1,18 @@
+{
+  "data": {
+    "type": "analysis",
+    "id": "NmNkZDRmZTA2ZjNmOWIwOTVlOTljODZmZWY3MGIyNjVjYzkyMWZiNmZhYTdiYTFlMTg5NGU5MGVkMGIzNDU6MTc2MTEwMDAwMA==",
+    "attributes": {
+      "date": 1761100000,
+      "status": "queued",
+      "stats": {},
+      "results": {}
+    }
+  },
+  "meta": {
+    "file_info": {
+      "sha256": "6cdd4fe06f3f9b095e99c86fef70b9265cc921fb6faa7ba1e18e94e90ed0b345",
+      "size": 16262941
+    }
+  }
+}
