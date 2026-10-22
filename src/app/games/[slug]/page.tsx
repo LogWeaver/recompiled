@@ -6,12 +6,14 @@ import { Badge, CheckIcon } from "@/components/badge";
 import { DownloadPanel } from "@/components/download-panel";
 import { HashText } from "@/components/hash-text";
 import { RomChecker } from "@/components/rom-checker";
+import { JsonLd, SITE_URL } from "@/components/json-ld";
 import { getEntry, getSlugs } from "@/lib/catalog";
 import {
   fmtStars,
   KIND_LABEL,
   MATURITY_LABEL,
   ORIGIN_LABEL,
+  PLATFORM_LABEL,
 } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,9 +26,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const entry = getEntry(slug);
   if (!entry) return {};
+  const { game, lock } = entry;
+  const platforms = Array.from(
+    new Set((lock?.builds ?? []).map((b) => PLATFORM_LABEL[b.platform])),
+  );
+  const title = `${game.project.name} download · ${game.title}`;
+  const description = `${game.tagline} Verified ${lock ? lock.release.tag + " " : ""}build${platforms.length ? " for " + platforms.join(", ") : ""} with a pinned SHA-256. You bring your own copy of the game.`;
   return {
-    title: `${entry.game.title} (${entry.game.project.name})`,
-    description: entry.game.tagline,
+    title,
+    description,
+    alternates: { canonical: `/games/${game.slug}` },
+    openGraph: { title, description, url: `/games/${game.slug}`, type: "website" },
   };
 }
 
@@ -75,8 +85,49 @@ async function GameContent({ params }: Props) {
     (r) => r.fingerprints.length > 0,
   );
 
+  const pageUrl = `${SITE_URL}/games/${game.slug}`;
+  const operatingSystems = Array.from(
+    new Set((lock?.builds ?? []).map((b) => PLATFORM_LABEL[b.platform])),
+  );
+
   return (
     <article className="fade-up">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              name: game.project.name,
+              alternateName: `${game.title} PC port`,
+              description: game.tagline,
+              url: pageUrl,
+              applicationCategory: "GameApplication",
+              operatingSystem: operatingSystems.join(", ") || undefined,
+              softwareVersion: lock?.release.tag,
+              license: license ?? undefined,
+              isAccessibleForFree: true,
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+              downloadUrl: pageUrl,
+              sameAs: [repoUrl, game.project.homepage].filter(Boolean),
+              about: {
+                "@type": "VideoGame",
+                name: game.title,
+                gamePlatform: ORIGIN_LABEL[game.originalPlatform],
+                datePublished: String(game.originalYear),
+                author: { "@type": "Organization", name: game.originalDeveloper },
+              },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Games", item: `${SITE_URL}/` },
+                { "@type": "ListItem", position: 2, name: game.title, item: pageUrl },
+              ],
+            },
+          ],
+        }}
+      />
       <nav className="text-sm text-dim">
         <Link href="/" className="hover:text-ink">
           Catalog

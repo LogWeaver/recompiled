@@ -1,11 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How it works",
+  title: "How it works: is it safe, is it legal, what verified means",
   description:
-    "What verified means on Recompiled, what we distribute, what we never touch, and where the project is going.",
+    "What verified means on Recompiled, why the ports it lists are legal to distribute, what we never touch, and where the project is going.",
+  alternates: { canonical: "/how-it-works" },
 };
+
+const faq = [
+  {
+    q: "Are the downloads on Recompiled safe?",
+    a: "Every download is the upstream project's own GitHub release asset, pinned to a SHA-256 recorded in a public lockfile. You can hash the file you received in your browser on the Verify page and confirm it is byte for byte what the project published. That proves provenance and integrity; it does not scan for malware in the upstream build itself, which is a planned step.",
+  },
+  {
+    q: "Is it legal to download these ports?",
+    a: "The ports are open-source code that contains none of the original game. That is why the projects exist in the open. What is not legal is obtaining a ROM or disc image you do not own, and Recompiled never hosts or links to one. You supply your own copy, and it is only ever hashed on your machine.",
+  },
+  {
+    q: "Do I need the original game?",
+    a: "Yes, always. Every port and emulator here reads the game from a copy you supply: a cartridge dump, a disc image or an existing installation. The game page says exactly which file and which revisions are supported, and can check your file locally.",
+  },
+  {
+    q: "What does verified mean here?",
+    a: "Provenance (a specific upstream release asset), a pinned SHA-256 in a committed lockfile, a local browser check against that hash, and human review of every lockfile change. It is a precise claim, not a badge.",
+  },
+  {
+    q: "Why is a project missing?",
+    a: "Either it has not been added yet, it produces a ROM rather than a playable build, it ships copyrighted data, its source is not public, or it has been taken down. The listing policy on this page is the full rule.",
+  },
+];
 
 const steps = [
   {
@@ -33,6 +58,17 @@ const steps = [
 export default function HowItWorks() {
   return (
     <div className="fade-up mx-auto max-w-3xl">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
       <h1 className="text-3xl font-semibold tracking-tight">How it works</h1>
       <p className="mt-3 text-lg text-dim">
         Recompiled is a catalog and a trust layer, not a file host. This page
@@ -161,6 +197,18 @@ export default function HowItWorks() {
             </p>
           </div>
         </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold tracking-tight">Questions people ask</h2>
+        <dl className="mt-4 space-y-5">
+          {faq.map((f) => (
+            <div key={f.q}>
+              <dt className="font-medium">{f.q}</dt>
+              <dd className="mt-1 text-sm text-dim">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <p className="mt-12 text-sm text-dim">

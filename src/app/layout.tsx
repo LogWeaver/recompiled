@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { JsonLd, SITE_URL } from "@/components/json-ld";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -48,6 +49,27 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                url: SITE_URL,
+                name: "Recompiled",
+                description,
+                publisher: { "@id": `${SITE_URL}/#org` },
+              },
+              {
+                "@type": "Organization",
+                "@id": `${SITE_URL}/#org`,
+                name: "Recompiled",
+                url: SITE_URL,
+              },
+            ],
+          }}
+        />
         <header className="sticky top-0 z-20 border-b border-line/80 bg-canvas/80 backdrop-blur">
           <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
             <Link
@@ -72,6 +94,12 @@ export default function RootLayout({
                 className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
               >
                 Emulators
+              </Link>
+              <Link
+                href="/guides"
+                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
+              >
+                Guides
               </Link>
               <Link
                 href="/verify"

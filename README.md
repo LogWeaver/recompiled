@@ -151,6 +151,12 @@ the upload. To deploy by hand from this machine, run the Vercel CLI in your
 own terminal, not a sandboxed tool shell, since its login lives in your
 profile.
 
+### Search and answer engines
+
+`docs/growth.md` holds the positioning, the query classes the site targets,
+what is built (sitemap, robots, JSON-LD, `llms.txt`, Open Graph) and what
+comes next. Rule one there: never chase ROM queries.
+
 ## Adding a game or emulator
 
 1. Create `catalog/games/<slug>.json` (or `catalog/emulators/<slug>.json`)

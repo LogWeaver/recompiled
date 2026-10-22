@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Badge, CheckIcon } from "@/components/badge";
 import { DownloadPanel } from "@/components/download-panel";
+import { JsonLd, SITE_URL } from "@/components/json-ld";
 import { getEmulator, getEmulatorSlugs } from "@/lib/catalog";
-import { fmtStars } from "@/lib/format";
+import { fmtStars, PLATFORM_LABEL } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,9 +18,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const entry = getEmulator(slug);
   if (!entry) return {};
+  const { emulator, lock } = entry;
+  const title = `${emulator.name} download · ${emulator.systems[0]} emulator`;
+  const description = `${emulator.tagline} Verified ${lock ? lock.release.tag + " " : ""}build pinned to the upstream release with a SHA-256. Your own dumps only.`;
   return {
-    title: `${entry.emulator.name} (${entry.emulator.systems[0]} emulator)`,
-    description: entry.emulator.tagline,
+    title,
+    description,
+    alternates: { canonical: `/emulators/${emulator.slug}` },
+    openGraph: { title, description, url: `/emulators/${emulator.slug}`, type: "website" },
   };
 }
 
@@ -58,8 +64,43 @@ async function Content({ params }: Props) {
   const repoUrl =
     lock?.repoUrl ?? `https://github.com/${emulator.project.repo}`;
 
+  const pageUrl = `${SITE_URL}/emulators/${emulator.slug}`;
+  const operatingSystems = Array.from(
+    new Set((lock?.builds ?? []).map((b) => PLATFORM_LABEL[b.platform])),
+  );
+
   return (
     <article className="fade-up">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              name: emulator.name,
+              alternateName: `${emulator.systems[0]} emulator`,
+              description: emulator.tagline,
+              url: pageUrl,
+              applicationCategory: "GameApplication",
+              applicationSubCategory: "Emulator",
+              operatingSystem: operatingSystems.join(", ") || undefined,
+              softwareVersion: lock?.release.tag,
+              license: license ?? undefined,
+              isAccessibleForFree: true,
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+              downloadUrl: pageUrl,
+              sameAs: [repoUrl, emulator.project.homepage].filter(Boolean),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Emulators", item: `${SITE_URL}/emulators` },
+                { "@type": "ListItem", position: 2, name: emulator.name, item: pageUrl },
+              ],
+            },
+          ],
+        }}
+      />
       <nav className="text-sm text-dim">
         <Link href="/emulators" className="hover:text-ink">
           Emulators
