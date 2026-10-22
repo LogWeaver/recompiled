@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Viewport } from "next";
 import { JsonLd, SITE_URL } from "@/components/json-ld";
 import { BRAND, Mark } from "@/components/logo";
+import { SiteNav } from "@/components/site-nav";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -77,7 +78,7 @@ export default function RootLayout({
             ],
           }}
         />
-        <header className="sticky top-0 z-20 border-b border-line/80 bg-canvas/80 backdrop-blur">
+        <header className="relative sticky top-0 z-20 border-b border-line/80 bg-canvas/80 backdrop-blur">
           <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
             <Link
               href="/"
@@ -86,38 +87,7 @@ export default function RootLayout({
               <Mark size={22} id="rc-mark-header" />
               {BRAND.name}
             </Link>
-            <nav className="flex items-center gap-1 text-sm text-dim">
-              <Link
-                href="/"
-                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
-              >
-                Games
-              </Link>
-              <Link
-                href="/emulators"
-                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
-              >
-                Emulators
-              </Link>
-              <Link
-                href="/guides"
-                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
-              >
-                Guides
-              </Link>
-              <Link
-                href="/verify"
-                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
-              >
-                Verify a download
-              </Link>
-              <Link
-                href="/how-it-works"
-                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
-              >
-                How it works
-              </Link>
-            </nav>
+            <SiteNav />
           </div>
         </header>
 
