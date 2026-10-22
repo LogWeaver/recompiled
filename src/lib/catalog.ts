@@ -4,11 +4,15 @@ import {
   Emulator,
   Game,
   Lock,
+  Patch,
+  PatchLock,
   type Build,
   type Emulator as EmulatorT,
   type EntryKind,
   type Game as GameT,
   type Lock as LockT,
+  type Patch as PatchT,
+  type PatchLock as PatchLockT,
   type Platform,
 } from "../../catalog/schema";
 import { isHidden } from "./release-state";
@@ -42,10 +46,21 @@ export type EmulatorEntry = {
   lock: LockT | null;
 };
 
+export type PatchEntry = {
+  patch: PatchT;
+  lock: PatchLockT | null;
+};
+
 const ROOT = process.cwd();
 const GAMES_DIR = path.join(ROOT, "catalog", "games");
 const EMULATORS_DIR = path.join(ROOT, "catalog", "emulators");
+const PATCHES_DIR = path.join(ROOT, "catalog", "patches");
 const LOCK_DIR = path.join(ROOT, "catalog", "lock");
+const LOCK_SUBDIR: Record<EntryKind, string> = {
+  game: "games",
+  emulator: "emulators",
+  patch: "patches",
+};
 
 function readJsonDir(dir: string): unknown[] {
   if (!existsSync(dir)) return [];
@@ -55,13 +70,24 @@ function readJsonDir(dir: string): unknown[] {
     .map((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")));
 }
 
-function readLock(kind: EntryKind, slug: string): LockT | null {
-  const p = path.join(LOCK_DIR, `${kind}s`, `${slug}.json`);
-  return existsSync(p) ? Lock.parse(JSON.parse(readFileSync(p, "utf8"))) : null;
+function readLockRaw(kind: EntryKind, slug: string): unknown | null {
+  const p = path.join(LOCK_DIR, LOCK_SUBDIR[kind], `${slug}.json`);
+  return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null;
+}
+
+function readLock(kind: "game" | "emulator", slug: string): LockT | null {
+  const raw = readLockRaw(kind, slug);
+  return raw === null ? null : Lock.parse(raw);
+}
+
+function readPatchLock(slug: string): PatchLockT | null {
+  const raw = readLockRaw("patch", slug);
+  return raw === null ? null : PatchLock.parse(raw);
 }
 
 let games: CatalogEntry[] | null = null;
 let emulators: EmulatorEntry[] | null = null;
+let patches: PatchEntry[] | null = null;
 const memoise = process.env.NODE_ENV === "production";
 
 export function getCatalog(): CatalogEntry[] {
@@ -86,6 +112,17 @@ export function getEmulators(): EmulatorEntry[] {
   return emulators;
 }
 
+export function getPatches(): PatchEntry[] {
+  if (patches && memoise) return patches;
+  patches = readJsonDir(PATCHES_DIR)
+    .map((raw): PatchEntry => {
+      const patch = Patch.parse(raw);
+      return { patch, lock: readPatchLock(patch.slug) };
+    })
+    .sort((a, b) => a.patch.title.localeCompare(b.patch.title));
+  return patches;
+}
+
 export function getEntry(slug: string): CatalogEntry | undefined {
   return getCatalog().find((e) => e.game.slug === slug);
 }
@@ -94,12 +131,20 @@ export function getEmulator(slug: string): EmulatorEntry | undefined {
   return getEmulators().find((e) => e.emulator.slug === slug);
 }
 
+export function getPatch(slug: string): PatchEntry | undefined {
+  return getPatches().find((e) => e.patch.slug === slug);
+}
+
 export function getSlugs(): string[] {
   return getCatalog().map((e) => e.game.slug);
 }
 
 export function getEmulatorSlugs(): string[] {
   return getEmulators().map((e) => e.emulator.slug);
+}
+
+export function getPatchSlugs(): string[] {
+  return getPatches().map((e) => e.patch.slug);
 }
 
 /**
@@ -111,6 +156,11 @@ export function verifiedBuilds(lock: LockT | null): Build[] {
   return (
     lock?.builds.filter((b) => b.sha256 !== null && !isHidden(b)) ?? []
   );
+}
+
+/** Patch files whose SHA-256 is pinned in the lockfile. */
+export function verifiedPatches(lock: PatchLockT | null): PatchLockT["patches"] {
+  return lock?.patches.filter((p) => p.sha256 !== null) ?? [];
 }
 
 export function buildsByPlatform(
@@ -130,7 +180,8 @@ export type HashIndexEntry = {
   project: string;
   tag: string;
   assetName: string;
-  platform: Platform;
+  /** Absent for patch files, which are not platform specific. */
+  platform?: Platform;
   label?: string;
   size: number;
 };
@@ -138,7 +189,7 @@ export type HashIndexEntry = {
 export function getHashIndex(): HashIndexEntry[] {
   const out: HashIndexEntry[] = [];
   const push = (
-    kind: EntryKind,
+    kind: "game" | "emulator",
     slug: string,
     title: string,
     project: string,
@@ -168,23 +219,44 @@ export function getHashIndex(): HashIndexEntry[] {
   for (const { emulator, lock } of getEmulators()) {
     push("emulator", emulator.slug, emulator.name, emulator.name, lock);
   }
+  for (const { patch, lock } of getPatches()) {
+    if (!lock) continue;
+    for (const p of lock.patches) {
+      if (!p.sha256) continue;
+      out.push({
+        sha256: p.sha256,
+        kind: "patch",
+        slug: patch.slug,
+        title: patch.title,
+        project: patch.project.author,
+        tag: lock.release.tag,
+        assetName: p.assetName,
+        label: p.label ?? "Patch",
+        size: p.size,
+      });
+    }
+  }
   return out;
 }
 
 export type CatalogStats = {
   games: number;
   emulators: number;
+  patches: number;
   projects: number;
   verifiedBuilds: number;
   totalBuilds: number;
+  verifiedPatches: number;
 };
 
 export function getStats(): CatalogStats {
   const g = getCatalog();
   const e = getEmulators();
+  const p = getPatches();
   const projects = new Set([
     ...g.map((x) => x.game.project.repo),
     ...e.map((x) => x.emulator.project.repo),
+    ...p.map((x) => x.patch.project.repo),
   ]);
   let verified = 0;
   let total = 0;
@@ -195,8 +267,10 @@ export function getStats(): CatalogStats {
   return {
     games: g.length,
     emulators: e.length,
+    patches: p.length,
     projects: projects.size,
     verifiedBuilds: verified,
     totalBuilds: total,
+    verifiedPatches: p.reduce((n, x) => n + verifiedPatches(x.lock).length, 0),
   };
 }

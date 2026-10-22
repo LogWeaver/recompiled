@@ -1,0 +1,35 @@
+{
+  "slug": "pokemon-azoth-english",
+  "repo": "RiFa-Innovation/pkmn-azoth-translation",
+  "repoUrl": "https://github.com/RiFa-Innovation/pkmn-azoth-translation",
+  "license": null,
+  "stars": 16,
+  "checkedAt": "2026-10-22T06:56:53.685Z",
+  "release": {
+    "tag": "beta-24",
+    "name": "Beta 24: Unown page 12 translated, script-scan bug fixed",
+    "publishedAt": "2026-10-21T13:01:51Z",
+    "url": "https://github.com/RiFa-Innovation/pkmn-azoth-translation/releases/tag/beta-24",
+    "prerelease": false
+  },
+  "kind": "patch",
+  "patches": [
+    {
+      "label": "English translation patch",
+      "assetName": "Pokemon-Azoth-English-beta-24.bps",
+      "url": "https://github.com/RiFa-Innovation/pkmn-azoth-translation/releases/download/beta-24/Pokemon-Azoth-English-beta-24.bps",
+      "size": 26055755,
+      "sha256": "ee0f5ec07b04a54a55ea34cc70cad7267d6c05a55e30ed2d3fc3e54f00670ce5",
+      "hashSource": "github-digest",
+      "format": "bps",
+      "source": {
+        "size": 16777216,
+        "crc32": "dd88761c"
+      },
+      "target": {
+        "size": 33554432,
+        "crc32": "d58142ac"
+      }
+    }
+  ]
+}

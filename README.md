@@ -13,7 +13,7 @@ Every project we list follows the same legal shape: the port code is open source
 
 We follow exactly that model and never cross it:
 
-- **We distribute port binaries only**, mirrored from the upstream project's official releases. Never ROMs, never ISOs, never extracted asset archives, never "pre-patched" bundles.
+- **We distribute port binaries only**, mirrored from the upstream project's official releases, plus the patch files that ROM hack and translation authors publish as releases. Never ROMs, never ISOs, never extracted asset archives, never "pre-patched" bundles.
 - **We fingerprint the player's own files locally.** The player picks their ROM; we hash it in the browser or launcher and tell them whether it is a version the port supports. The file never leaves their machine.
 - **We never link to sources for game data.** Game pages say what you need and how to check it, nothing more.
 
@@ -51,25 +51,30 @@ gaming platform v1/
     app/               Next.js catalog site (App Router, TypeScript, Tailwind)
       page.tsx           Home: hero, stats, searchable catalog grid
       games/[slug]/      Game page: about, requirements + ROM check, setup, downloads
+      patches/[slug]/    Patch page: base game fingerprints, in-browser patcher
       verify/            Hash any downloaded file locally and match it to the catalog
       how-it-works/      The trust model, in plain language
-    components/        Cards, download panel, ROM checker, dropzone, hash display
+    components/        Cards, download panel, ROM checker, patch applier, dropzone, hash display
     lib/
       catalog.ts         Server-side loader for games + lockfiles (sync, so pages prerender)
+      hash.ts            Browser-side MD5/SHA-1/SHA-256/CRC32 via hash-wasm, chunked, never uploads
+      patch.ts           IPS, UPS and BPS patching in plain TypeScript, with CRC32 checks
+      zip.ts             Minimal zip reader for authors who ship their patch inside a zip
       release-state.ts   The quarantine rule: released, quarantined or hidden per build
-      hash.ts            Browser-side MD5/SHA-1/SHA-256 via hash-wasm, chunked, never uploads
       format.ts          Labels and formatting helpers
   catalog/
-    schema.ts          Zod schema for game entries, emulator entries and lockfiles
+    schema.ts          Zod schema for game, emulator and patch entries and their lockfiles
     games/*.json       One hand-maintained entry per port (what it is, upstream, requirements)
     emulators/*.json   One hand-maintained entry per emulator (systems, upstream, requirements)
+    patches/*.json     One hand-maintained entry per ROM hack or translation (base game, author, format)
     lock/games/        Machine-written: per-port pinned release, asset hashes, sizes
     lock/emulators/    Same, per emulator
+    lock/patches/      Same, per patch, plus the checksums the patch itself carries
   scripts/
     verify-releases.ts Pulls upstream releases and writes the lockfile
     scan-releases.ts   Scans new builds on VirusTotal and records the verdict
     virustotal.ts      API client and verdict logic, shared with the tests
-  tests/               node --test suites for the scan client and quarantine rule
+  tests/               node --test suites for the patch formats, the zip reader, the scan client and the quarantine rule
   launcher/            (Phase 2) Tauri desktop app: download, verify, ROM check, extract, play
 ```
 
@@ -88,7 +93,7 @@ It lives in [`launcher/`](launcher/README.md) and reads the same `catalog/` file
 
 ### Phase 3: community and distribution
 
-Mirrors with signed manifests, mod/patch catalogs per game (Ship of Harkinian's mod ecosystem alone justifies this), per-game compatibility reports, and creator pages so the upstream teams get credit and donations.
+Mirrors with signed manifests, mod catalogs per game (Ship of Harkinian's mod ecosystem alone justifies this) on top of the patch catalog that exists today, per-game compatibility reports, and creator pages so the upstream teams get credit and donations.
 
 ## Catalog policy
 
@@ -112,11 +117,23 @@ them. Pages state which of those a system needs; they come from hardware the
 player owns. An emulator shut down by a rights holder (Yuzu, Ryujinx) is not
 listed, nor are forks of it.
 
-**Patches and ROM hacks** are not listed yet. They fit the bring-your-own
-model, but two things must be true first: the patch is published by its author
-as a pinnable release artifact, and the site applies it in the browser against
-a fingerprinted ROM so no pre-patched file ever exists on our side. That is
-Phase 3 work.
+**Patches and ROM hacks** (including fan translations) are listed when two
+things are true: the patch is published by its author as a pinnable release
+artifact (a GitHub release asset; the schema has no URL field, so nothing else
+can be pinned), and the site applies it in the browser against a base ROM the
+player supplies, whose fingerprint must match the base the author documents.
+The patch is checked against its pinned SHA-256, applied in memory, and the
+result is only ever the player's own download. No pre-patched file is created
+or stored on our side. IPS, UPS and BPS are applied today; xdelta entries are
+accepted by the schema but shown as "not yet supported" until a maintained,
+permissively licensed WebAssembly decoder exists (the npm packages checked in
+October 2026 are either unmaintained or encoder-only). Hacks shared only
+through file-sharing links are not listed, whatever their popularity.
+
+One practical note: GitHub does not send CORS headers on release asset
+downloads, so a browser cannot fetch the patch directly. The patcher tries,
+then falls back to asking the player to download the file from the release
+and drop it in; it is verified against the pinned SHA-256 either way.
 
 ## Development
 
@@ -136,6 +153,7 @@ npm install
 npm run verify-releases   # refresh catalog/lock from upstream GitHub releases
 npm run typecheck
 npm run lint
+npm test                  # patch-format and zip-reader unit tests (node --test via tsx)
 npm run dev               # start the catalog site on http://localhost:3000
 npm run build             # production build; every page prerenders statically
 ```
@@ -152,7 +170,7 @@ with one line, `release-changes: [{"slug":"...","from":"...","to":"..."}]`.
 Two GitHub Actions workflows in `.github/workflows/` keep the lockfile honest:
 
 - **`ci.yml`** runs on every push and pull request: `npm ci`, typecheck, lint,
-  build, then `npm run verify-releases -- --no-download`. That last step fails
+  tests, build, then `npm run verify-releases -- --no-download`. That last step fails
   if a game entry does not parse or an asset rule no longer matches any file in
   the upstream release, so a renamed upstream asset is caught before it ships.
 - **`refresh-lockfile.yml`** runs daily (and on manual dispatch) with downloads
@@ -184,12 +202,22 @@ profile.
 what is built (sitemap, robots, JSON-LD, `llms.txt`, Open Graph) and what
 comes next. Rule one there: never chase ROM queries.
 
-## Adding a game or emulator
+## Adding a game, emulator or patch
 
-1. Create `catalog/games/<slug>.json` (or `catalog/emulators/<slug>.json`)
-   following `catalog/schema.ts`. Take ROM fingerprints only from the upstream
-   project's own docs and record where they came from in `fingerprintSource`.
+1. Create `catalog/games/<slug>.json` (or `catalog/emulators/<slug>.json`,
+   or `catalog/patches/<slug>.json`) following `catalog/schema.ts`. Take ROM
+   fingerprints only from the upstream project's own docs and record where
+   they came from in `fingerprintSource`.
 2. Run `npm run verify-releases -- --only <slug>` and check the warnings: every
-   asset rule should match at least one release asset.
+   asset rule should match at least one release asset. For a patch the script
+   also downloads the file, unpacks it if the rule names an `archiveEntry`
+   inside a zip, confirms the format, and records the source and target
+   checksums the patch carries, so the lockfile says what base it expects.
 3. Commit the new entry together with the generated lockfile under
-   `catalog/lock/<kind>s/`.
+   `catalog/lock/<kind>/`.
+
+For a patch, the base game's fingerprints must come from the author's own
+documentation (a README, the notes inside the release zip, or the release
+page). When the author publishes one patch per base revision, give each
+fingerprint a label and point the matching asset rule's `base` at it; the
+browser picks the right patch from the player's dump.

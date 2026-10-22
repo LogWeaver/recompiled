@@ -1,6 +1,12 @@
 import { SITE_URL } from "@/components/json-ld";
-import { getCatalog, getEmulators, getStats } from "@/lib/catalog";
-import { KIND_LABEL, ORIGIN_LABEL, PLATFORM_LABEL } from "@/lib/format";
+import { getCatalog, getEmulators, getPatches, getStats } from "@/lib/catalog";
+import {
+  KIND_LABEL,
+  ORIGIN_LABEL,
+  PATCH_CATEGORY_LABEL,
+  PATCH_FORMAT_LABEL,
+  PLATFORM_LABEL,
+} from "@/lib/format";
 
 /**
  * llms.txt: a plain-text description of the site for AI assistants and
@@ -10,15 +16,16 @@ import { KIND_LABEL, ORIGIN_LABEL, PLATFORM_LABEL } from "@/lib/format";
 export function GET() {
   const games = getCatalog();
   const emulators = getEmulators();
+  const patches = getPatches();
   const stats = getStats();
 
   const lines: string[] = [
     "# Recompiled",
     "",
-    "> Verified, safe, one-click downloads for decompiled and recompiled games, plus open-source emulators. Port and emulator binaries only, mirrored from each project's official GitHub release and pinned to a SHA-256 in a public lockfile. No ROMs, disc images, firmware or keys are hosted or linked; players supply their own copy, which is only ever hashed locally in the browser.",
+    "> Verified, safe, one-click downloads for decompiled and recompiled games, plus open-source emulators and browser-applied ROM hacks and fan translations. Port and emulator binaries and authors' patch files only, mirrored from each project's official GitHub release and pinned to a SHA-256 in a public lockfile. No ROMs, disc images, firmware, keys or pre-patched files are hosted or linked; players supply their own copy, which is only ever hashed and patched locally in the browser.",
     "",
     "Site: " + SITE_URL,
-    `Catalog: ${stats.games} games, ${stats.emulators} emulators, ${stats.verifiedBuilds} verified builds.`,
+    `Catalog: ${stats.games} games, ${stats.emulators} emulators, ${stats.patches} patches, ${stats.verifiedBuilds} verified builds, ${stats.verifiedPatches} pinned patch files.`,
     "",
     "## How verification works",
     "",
@@ -26,6 +33,7 @@ export function GET() {
     "- A verification job records the SHA-256 of each asset (GitHub's published digest, or downloaded and hashed) into a committed lockfile. The site serves hashes only from the lockfile.",
     "- Players can hash any downloaded file in the browser on /verify and match it against the catalog; nothing is uploaded.",
     "- Each game page lists the ROM revisions the port supports, with fingerprints taken from the upstream project's own documentation, and can check a player's own dump locally.",
+    "- Patches (ROM hacks, fan translations) are pinned the same way and applied in the browser: the player's own dump is fingerprinted first, the pinned patch is checked against the lockfile, and the result is only ever the player's download. No pre-patched file exists on the site.",
     "- New upstream releases land as reviewed pull requests, never automatically.",
     "",
     "## Games (native PC ports)",
@@ -51,17 +59,26 @@ export function GET() {
     );
   }
 
+  lines.push("", "## Patches (ROM hacks and fan translations, applied in the browser)", "");
+  for (const { patch, lock } of patches) {
+    const revisions = Array.from(new Set(patch.baseGame.fingerprints.map((f) => f.label))).join(", ");
+    lines.push(
+      `- [${patch.title}](${SITE_URL}/patches/${patch.slug}): ${PATCH_CATEGORY_LABEL[patch.category]} of ${patch.baseGame.title} (${patch.baseGame.system}) by ${patch.project.author}. ${patch.tagline} ${PATCH_FORMAT_LABEL[patch.format]} patch pinned from release ${lock?.release.tag ?? "(pending)"}. Requires your own dump: ${revisions}.`,
+    );
+  }
+
   lines.push(
     "",
     "## Other pages",
     "",
     `- [Verify a download](${SITE_URL}/verify): hash a file locally and match it to the catalog.`,
+    `- [Patches](${SITE_URL}/patches): ROM hacks and fan translations applied in the browser to the player's own dump.`,
     `- [How it works](${SITE_URL}/how-it-works): the trust model and listing policy.`,
-    `- [Pokémon on PC guide](${SITE_URL}/guides/pokemon): which emulator runs each generation from your own cartridges, and why ROM hacks are not listed yet.`,
+    `- [Pokémon on PC guide](${SITE_URL}/guides/pokemon): which emulator runs each generation from your own cartridges, which ROM hacks are listed, and why others are not.`,
     "",
     "## Policy",
     "",
-    "Listed projects ship no copyrighted game data, firmware or keys, require the player's own copy, publish releases that can be pinned, and are not subject to a takedown. Open source is the norm; a closed-source community launcher may be listed with an Unaudited badge, meaning the hash pin applies but the code cannot be reviewed. Patches and ROM hacks are not listed until patch-only, in-browser application against a fingerprinted ROM exists.",
+    "Listed projects ship no copyrighted game data, firmware or keys, require the player's own copy, publish releases that can be pinned, and are not subject to a takedown. Open source is the norm; a closed-source community launcher may be listed with an Unaudited badge, meaning the hash pin applies but the code cannot be reviewed. A patch (ROM hack or fan translation) is listed only when its author publishes it as a pinnable GitHub release artifact and the site applies it in the browser against a fingerprinted base dump supplied by the player; it is never pre-patched, and hacks distributed only through file-sharing links are not listed.",
     "",
   );
 

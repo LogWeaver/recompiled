@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, SITE_URL } from "@/components/json-ld";
-import { getEmulator } from "@/lib/catalog";
+import { getEmulator, getPatches } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "How to play Pokémon on PC from your own cartridges",
   description:
-    "Every Pokémon generation mapped to the open-source emulator that runs it, what you need from your own console, and the honest state of ROM hacks like Radical Red, Unbound and Renegade Platinum.",
+    "Every Pokémon generation mapped to the open-source emulator that runs it, what you need from your own console, which ROM hacks you can patch in your browser here, and why Radical Red, Unbound and Renegade Platinum are still missing.",
   alternates: { canonical: "/guides/pokemon" },
 };
 
@@ -52,7 +52,7 @@ const faq = [
   },
   {
     q: "Can I download Pokémon Radical Red, Unbound or Renegade Platinum here?",
-    a: "Not yet. These are ROM hacks distributed as patches that you apply to your own copy of the base game, which fits the bring-your-own model, but their authors publish them through file-sharing links rather than release artifacts we can pin, and this site does not yet apply patches in the browser. Both have to be true before any hack is listed. Pre-patched ROMs will never be offered.",
+    a: "No. These are ROM hacks distributed as patches you apply to your own copy of the base game, which fits the bring-your-own model, but their authors publish them through file-sharing links rather than release artifacts we can pin. Hacks whose authors do publish GitHub releases, such as the Yellow, Crystal and Emerald Legacy series, are in the Patches section and are applied in your browser against your own cartridge dump. Pre-patched ROMs will never be offered.",
   },
   {
     q: "What about Pokémon decompilations like pokeemerald?",
@@ -65,6 +65,7 @@ const faq = [
 ];
 
 export default function PokemonGuide() {
+  const hacks = getPatches().filter((p) => p.patch.tags.includes("pokemon"));
   const rows = generations.map((g) => ({
     ...g,
     emulators: g.slugs
@@ -161,25 +162,48 @@ export default function PokemonGuide() {
 
       <section className="mt-12">
         <h2 className="text-xl font-semibold tracking-tight">
-          ROM hacks: Radical Red, Unbound, Renegade Platinum and the rest
+          ROM hacks: which are here, and why Radical Red is not
         </h2>
         <p className="mt-3 text-ink/85">
           Most of what people mean by &quot;popular Pokémon games on PC&quot;
           are fan-made hacks of the official games, distributed as patch files
           that you apply to your own dump of the base game. That shape fits
-          this site well in principle: the patch contains the author&apos;s
-          work, you supply the Nintendo part, and nothing pre-patched ever
-          changes hands.
+          this site: the patch contains the author&apos;s work, you supply the
+          Nintendo part, and nothing pre-patched ever changes hands.
         </p>
         <p className="mt-3 text-ink/85">
-          They are not listed yet for two concrete reasons. First, their
-          authors publish through file-sharing links rather than release
-          artifacts with stable URLs, so there is nothing to pin a hash
-          against with any provenance. Second, applying a patch in the browser
-          against a fingerprinted base ROM, so that no pre-patched file ever
-          exists on our side, is not built. When both are solved, hacks will
-          appear with the same verified treatment as everything else. Until
-          then, this page will not point you at a download for them.
+          A hack is listed when its author publishes the patch as a release
+          artifact we can pin, and the site can apply it in your browser
+          against your own dump, which is fingerprinted first. The patch is
+          checked against its pinned SHA-256, applied in memory, and the result
+          is yours to save; no pre-patched ROM ever exists here. These Pokémon
+          hacks and translations qualify today:
+        </p>
+        {hacks.length > 0 && (
+          <ul className="mt-4 space-y-3">
+            {hacks.map(({ patch, lock }) => (
+              <li key={patch.slug} className="rounded-xl border border-line bg-panel p-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <Link href={`/patches/${patch.slug}`} className="font-semibold hover:text-accent">
+                    {patch.title}
+                  </Link>
+                  <span className="text-xs text-faint">
+                    {patch.baseGame.title}
+                    {lock && <span className="mono"> · {lock.release.tag}</span>}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-dim">{patch.tagline}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-4 text-ink/85">
+          Radical Red, Unbound and Renegade Platinum are still missing for one
+          concrete reason: their authors publish through file-sharing links
+          rather than release artifacts with stable URLs, so there is nothing
+          to pin a hash against with any provenance. If that changes they will
+          appear with the same treatment. Until then this page will not point
+          you at a download for them, and pre-patched ROMs are never offered.
         </p>
       </section>
 

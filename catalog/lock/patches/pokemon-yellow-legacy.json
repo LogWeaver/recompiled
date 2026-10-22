@@ -1,0 +1,39 @@
+{
+  "slug": "pokemon-yellow-legacy",
+  "repo": "cRz-Shadows/Pokemon_Yellow_Legacy",
+  "repoUrl": "https://github.com/cRz-Shadows/Pokemon_Yellow_Legacy",
+  "license": null,
+  "stars": 308,
+  "checkedAt": "2026-10-22T06:56:49.558Z",
+  "release": {
+    "tag": "V1.0.10",
+    "name": "Release 1.0.10 Bugfix and Parity Update",
+    "publishedAt": "2024-07-04T01:36:53Z",
+    "url": "https://github.com/cRz-Shadows/Pokemon_Yellow_Legacy/releases/tag/V1.0.10",
+    "prerelease": false
+  },
+  "kind": "patch",
+  "patches": [
+    {
+      "label": "Yellow Legacy patch",
+      "assetName": "Pokemon.Yellow.Legacy.V1.0.10.Patches.zip",
+      "url": "https://github.com/cRz-Shadows/Pokemon_Yellow_Legacy/releases/download/V1.0.10/Pokemon.Yellow.Legacy.V1.0.10.Patches.zip",
+      "size": 196080,
+      "sha256": "91c97db334cd913633a84087a1a081d0b3454a64d505d5ce7f42c8c97cd1e718",
+      "hashSource": "downloaded",
+      "archiveEntry": {
+        "name": "Pokemon Yellow Legacy V1.0.10 Patches/Pokemon Yellow Legacy V1.0.10 Patch.bps",
+        "size": 168176
+      },
+      "format": "bps",
+      "source": {
+        "size": 1048576,
+        "crc32": "7d527d62"
+      },
+      "target": {
+        "size": 2097152,
+        "crc32": "e7d07a3f"
+      }
+    }
+  ]
+}

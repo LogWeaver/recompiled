@@ -13,7 +13,7 @@ const guides = [
     href: "/guides/pokemon",
     title: "Pokémon on PC",
     summary:
-      "Which emulator runs each generation from your own cartridges, how to check your dumps, and the honest state of ROM hacks like Radical Red and Renegade Platinum.",
+      "Which emulator runs each generation from your own cartridges, how to check your dumps, which ROM hacks you can patch in the browser here, and why Radical Red and Renegade Platinum are still missing.",
   },
 ];
 

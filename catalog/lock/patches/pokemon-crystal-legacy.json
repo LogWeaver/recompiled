@@ -1,0 +1,62 @@
+{
+  "slug": "pokemon-crystal-legacy",
+  "repo": "cRz-Shadows/Pokemon_Crystal_Legacy",
+  "repoUrl": "https://github.com/cRz-Shadows/Pokemon_Crystal_Legacy",
+  "license": null,
+  "stars": 253,
+  "checkedAt": "2026-10-22T07:07:26.119Z",
+  "release": {
+    "tag": "V1.3.1",
+    "name": "Release 1.3.1",
+    "publishedAt": "2024-08-30T14:48:50Z",
+    "url": "https://github.com/cRz-Shadows/Pokemon_Crystal_Legacy/releases/tag/V1.3.1",
+    "prerelease": false
+  },
+  "kind": "patch",
+  "patches": [
+    {
+      "label": "For Crystal USA 1.0",
+      "base": "USA 1.0",
+      "assetName": "Pokemon.Crystal.Legacy.V1.3.1.Patches.zip",
+      "url": "https://github.com/cRz-Shadows/Pokemon_Crystal_Legacy/releases/download/V1.3.1/Pokemon.Crystal.Legacy.V1.3.1.Patches.zip",
+      "size": 521503,
+      "sha256": "aa680869d8b3a43fccae27305cd2e2a2392f577466bb8c5f93bf38b4dfdff35a",
+      "hashSource": "downloaded",
+      "archiveEntry": {
+        "name": "Pokemon Crystal Legacy V1.3.1 Patches/Version USA/Pokemon_Crystal_Legacy_USA_1.0_Patch.bps",
+        "size": 263704
+      },
+      "format": "bps",
+      "source": {
+        "size": 2097152,
+        "crc32": "ee6f5188"
+      },
+      "target": {
+        "size": 2097152,
+        "crc32": "12e97fb4"
+      }
+    },
+    {
+      "label": "For Crystal USA, Europe Rev 1",
+      "base": "USA, Europe Rev 1",
+      "assetName": "Pokemon.Crystal.Legacy.V1.3.1.Patches.zip",
+      "url": "https://github.com/cRz-Shadows/Pokemon_Crystal_Legacy/releases/download/V1.3.1/Pokemon.Crystal.Legacy.V1.3.1.Patches.zip",
+      "size": 521503,
+      "sha256": "aa680869d8b3a43fccae27305cd2e2a2392f577466bb8c5f93bf38b4dfdff35a",
+      "hashSource": "downloaded",
+      "archiveEntry": {
+        "name": "Pokemon Crystal Legacy V1.3.1 Patches/Version USA/Pokemon_Crystal_Legacy_USA_1.0_Patch.bps",
+        "size": 263704
+      },
+      "format": "bps",
+      "source": {
+        "size": 2097152,
+        "crc32": "ee6f5188"
+      },
+      "target": {
+        "size": 2097152,
+        "crc32": "12e97fb4"
+      }
+    }
+  ]
+}

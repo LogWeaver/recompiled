@@ -1,0 +1,39 @@
+{
+  "slug": "pokemon-emerald-legacy",
+  "repo": "cRz-Shadows/Pokemon_Emerald_Legacy",
+  "repoUrl": "https://github.com/cRz-Shadows/Pokemon_Emerald_Legacy",
+  "license": null,
+  "stars": 248,
+  "checkedAt": "2026-10-22T06:56:44.197Z",
+  "release": {
+    "tag": "V1.1.4",
+    "name": "Release 1.1.4",
+    "publishedAt": "2025-02-27T01:30:53Z",
+    "url": "https://github.com/cRz-Shadows/Pokemon_Emerald_Legacy/releases/tag/V1.1.4",
+    "prerelease": false
+  },
+  "kind": "patch",
+  "patches": [
+    {
+      "label": "Emerald Legacy patch",
+      "assetName": "Pokemon.Emerald.Legacy.V1.1.4.Patches.zip",
+      "url": "https://github.com/cRz-Shadows/Pokemon_Emerald_Legacy/releases/download/V1.1.4/Pokemon.Emerald.Legacy.V1.1.4.Patches.zip",
+      "size": 6287130,
+      "sha256": "f9cc7f6adaf96bb1a6e005fd977337d841b51291c6d633274da9d983d7b85957",
+      "hashSource": "downloaded",
+      "archiveEntry": {
+        "name": "Pokemon Emerald Legacy V1.1.4 Patches/Pokemon Emerald Legacy V1.1.4 Patch.bps",
+        "size": 10787058
+      },
+      "format": "bps",
+      "source": {
+        "size": 16777216,
+        "crc32": "1f1c08fb"
+      },
+      "target": {
+        "size": 16777216,
+        "crc32": "9dd7c03b"
+      }
+    }
+  ]
+}

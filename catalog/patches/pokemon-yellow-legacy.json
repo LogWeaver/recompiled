@@ -1,0 +1,42 @@
+{
+  "slug": "pokemon-yellow-legacy",
+  "title": "Pokémon Yellow Legacy",
+  "category": "hack",
+  "baseGame": {
+    "title": "Pokémon Yellow Version",
+    "system": "Game Boy / Game Boy Color",
+    "extension": "gbc",
+    "description": "An English Pokémon Yellow cartridge dump (the USA/Europe release). The project notes that .gb and .gbc dumps are the same bytes and both work.",
+    "fingerprints": [
+      { "label": "USA, Europe", "algorithm": "sha1", "value": "cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1" },
+      { "label": "USA, Europe", "algorithm": "crc32", "value": "7d527d62" }
+    ],
+    "fingerprintSource": "https://github.com/cRz-Shadows/Pokemon_Yellow_Legacy/releases/latest",
+    "note": "The SHA-1 is stated in README.md inside the release zip's \"Patching Instructions\" folder and matches the Pokemon Yellow (UE) target listed by pret/pokeyellow. The CRC32 is the source checksum the author embedded in the BPS patch. Alternate-language cartridges are not compatible."
+  },
+  "project": {
+    "repo": "cRz-Shadows/Pokemon_Yellow_Legacy",
+    "author": "TheSmithPlays and cRz Shadows"
+  },
+  "format": "bps",
+  "tagline": "The first Legacy hack: Pokémon Yellow with fixed learnsets, every Generation 1 Pokémon obtainable, rebalanced trainers and the original's worst bugs gone, still unmistakably Yellow.",
+  "description": [
+    "Pokémon Yellow Legacy is built on the pret disassembly of Yellow. It is the opening entry in TheSmithPlays' Legacy trilogy and applies the same philosophy: keep the game Generation 1 through and through, but make the choices a careful designer would have made with another year, from learnsets that actually give Pokémon usable moves to trainers whose teams were built on purpose.",
+    "All 151 Pokémon are obtainable in one save, badly balanced moves and type matchups are nudged rather than rewritten, and several of the original's famous bugs are fixed. The full change list is linked from the project's README.",
+    "Patches ship as a zip in each GitHub release. Recompiled pins that zip, unpacks the BPS inside it in your browser and applies it to the Yellow dump you supply. No pre-patched ROM is ever produced on this site."
+  ],
+  "highlights": [
+    "All 151 Pokémon obtainable in one playthrough",
+    "Learnsets and trainers rebalanced within Generation 1",
+    "Famous Generation 1 bugs fixed",
+    "Quality-of-life features without changing the game's shape"
+  ],
+  "assets": [
+    {
+      "pattern": "^Pokemon\\.Yellow\\.Legacy\\.V[0-9.]+\\.(IPS\\.)?Patches\\.zip$",
+      "archiveEntry": "Patch\\.bps$",
+      "label": "Yellow Legacy patch"
+    }
+  ],
+  "tags": ["pokemon", "game-boy", "vanilla-plus", "thesmithplays"]
+}

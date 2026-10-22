@@ -139,7 +139,8 @@ export function VerifyDownload({ index }: { index: HashIndexEntry[] }) {
               <p className="mt-1 text-sm text-dim">
                 {state.match.project} <span className="mono">{state.match.tag}</span>
                 {" · "}
-                {state.match.label ?? PLATFORM_LABEL[state.match.platform]}
+                {state.match.label ??
+                  (state.match.platform ? PLATFORM_LABEL[state.match.platform] : "")}
                 {" · "}
                 <span className="mono">{state.match.assetName}</span>
                 {" · "}
@@ -152,10 +153,11 @@ export function VerifyDownload({ index }: { index: HashIndexEntry[] }) {
                 </p>
               )}
               <Link
-                href={`/${state.match.kind === "emulator" ? "emulators" : "games"}/${state.match.slug}`}
+                href={`/${state.match.kind}s/${state.match.slug}`}
                 className="btn-ghost mt-4"
               >
-                Open the {state.match.kind} page for setup steps
+                Open the {state.match.kind} page for{" "}
+                {state.match.kind === "patch" ? "the browser patcher" : "setup steps"}
               </Link>
             </>
           ) : (

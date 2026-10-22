@@ -41,10 +41,15 @@ export type ProjectKind = z.infer<typeof ProjectKind>;
 export const Maturity = z.enum(["stable", "beta", "in-development"]);
 export type Maturity = z.infer<typeof Maturity>;
 
-export const HashAlgorithm = z.enum(["sha1", "sha256", "md5"]);
+/**
+ * crc32 is here because UPS and BPS patches carry the CRC32 of the file they
+ * expect, so a patch author's own release artifact documents its base.
+ */
+export const HashAlgorithm = z.enum(["sha1", "sha256", "md5", "crc32"]);
 export type HashAlgorithm = z.infer<typeof HashAlgorithm>;
 
 const hex = z.string().regex(/^[0-9a-f]+$/, "hash must be lowercase hex");
+const crc32Hex = z.string().regex(/^[0-9a-f]{8}$/, "expected 8 hex digits");
 
 /** A known-good fingerprint of a file the player must supply. */
 export const Fingerprint = z.object({
@@ -150,7 +155,87 @@ export const Emulator = z.object({
 });
 export type Emulator = z.infer<typeof Emulator>;
 
-export const EntryKind = z.enum(["game", "emulator"]);
+/**
+ * Patches: ROM hacks and fan translations.
+ *
+ * A patch entry never points at game data. It names the base game the player
+ * must already own, with that file's fingerprints taken from the patch
+ * author's own documentation, and it names the patch artifact in the
+ * author's GitHub release. The site fetches that artifact, checks it against
+ * the pinned SHA-256, and applies it in the player's browser. No pre-patched
+ * file is ever produced or stored on our side.
+ *
+ * Only GitHub release assets are pinnable, so there is no URL field anywhere
+ * in this schema: `project.repo` plus `release` plus an asset rule is the
+ * whole address.
+ */
+export const PatchFormat = z.enum(["ips", "ups", "bps", "xdelta"]);
+export type PatchFormat = z.infer<typeof PatchFormat>;
+
+export const PatchCategory = z.enum(["hack", "translation"]);
+export type PatchCategory = z.infer<typeof PatchCategory>;
+
+/** The game the patch is applied to. The player supplies it. */
+export const BaseGame = z.object({
+  title: z.string().min(1),
+  /** As shown to players, e.g. "Game Boy Color". */
+  system: z.string().min(1),
+  /** File extension of the ROM and of the patched output, e.g. "gbc". */
+  extension: z.string().regex(/^[a-z0-9]+$/),
+  description: z.string().min(1),
+  /**
+   * Fingerprints of the accepted base revisions. Several entries may share a
+   * label (one per algorithm); a patch asset rule refers to the label.
+   */
+  fingerprints: z.array(Fingerprint).min(1),
+  /** Where the fingerprints were taken from, so they can be re-checked. */
+  fingerprintSource: z.string().url(),
+  note: z.string().optional(),
+});
+export type BaseGame = z.infer<typeof BaseGame>;
+
+/** How to recognise the patch inside a release. */
+export const PatchAssetRule = z.object({
+  /** JavaScript regular expression tested against the release asset name. */
+  pattern: z.string().min(1),
+  /**
+   * When the asset is a zip archive, a regular expression tested against the
+   * paths inside it; exactly one path must match. The archive is unpacked in
+   * the browser.
+   */
+  archiveEntry: z.string().min(1).optional(),
+  /**
+   * Label of the base fingerprint(s) this patch applies to. Omitted when the
+   * patch applies to every listed revision.
+   */
+  base: z.string().min(1).optional(),
+  label: z.string().optional(),
+});
+export type PatchAssetRule = z.infer<typeof PatchAssetRule>;
+
+export const Patch = z.object({
+  slug: Game.shape.slug,
+  title: z.string().min(1),
+  category: PatchCategory,
+  baseGame: BaseGame,
+  project: z.object({
+    repo: Project.shape.repo,
+    homepage: z.string().url().optional(),
+    license: z.string().optional(),
+    /** The author or team, as credited by the project. */
+    author: z.string().min(1),
+  }),
+  format: PatchFormat,
+  tagline: z.string().min(1),
+  description: z.array(z.string().min(1)).min(1),
+  highlights: z.array(z.string().min(1)).default([]),
+  release: ReleaseChannel.default({ channel: "latest" }),
+  assets: z.array(PatchAssetRule).min(1),
+  tags: z.array(z.string().min(1)).default([]),
+});
+export type Patch = z.infer<typeof Patch>;
+
+export const EntryKind = z.enum(["game", "emulator", "patch"]);
 export type EntryKind = z.infer<typeof EntryKind>;
 
 export const HashSource = z.enum([
@@ -215,8 +300,15 @@ export const Build = z.object({
 });
 export type Build = z.infer<typeof Build>;
 
-export const Lock = z.object({
-  kind: EntryKind,
+const LockRelease = z.object({
+  tag: z.string().min(1),
+  name: z.string().nullable(),
+  publishedAt: z.string().datetime().nullable(),
+  url: z.string().url(),
+  prerelease: z.boolean(),
+});
+
+const LockBase = z.object({
   slug: Game.shape.slug,
   /** Resolved "owner/name" after following GitHub renames. */
   repo: Project.shape.repo,
@@ -225,13 +317,48 @@ export const Lock = z.object({
   license: z.string().nullable(),
   stars: z.number().int().nonnegative(),
   checkedAt: z.string().datetime(),
-  release: z.object({
-    tag: z.string().min(1),
-    name: z.string().nullable(),
-    publishedAt: z.string().datetime().nullable(),
-    url: z.string().url(),
-    prerelease: z.boolean(),
-  }),
+  release: LockRelease,
+});
+
+export const Lock = LockBase.extend({
+  kind: z.enum(["game", "emulator"]),
   builds: z.array(Build),
 });
 export type Lock = z.infer<typeof Lock>;
+
+/** What a UPS or BPS patch says about the file it expects or produces. */
+export const PatchSide = z.object({
+  size: z.number().int().nonnegative(),
+  crc32: crc32Hex,
+});
+export type PatchSide = z.infer<typeof PatchSide>;
+
+/** One pinned patch file in a release. */
+export const PatchArtifact = z.object({
+  label: z.string().optional(),
+  base: z.string().optional(),
+  assetName: z.string().min(1),
+  url: z.string().url(),
+  size: z.number().int().nonnegative(),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable(),
+  hashSource: HashSource,
+  /** Set when the asset is a zip: the patch file inside it. */
+  archiveEntry: z
+    .object({ name: z.string().min(1), size: z.number().int().nonnegative() })
+    .optional(),
+  /**
+   * Read from the patch itself when it was downloaded. `format` is null when
+   * the verifier skipped downloads; `source`/`target` are null for formats
+   * without checksums (IPS).
+   */
+  format: PatchFormat.nullable(),
+  source: PatchSide.nullable(),
+  target: PatchSide.nullable(),
+});
+export type PatchArtifact = z.infer<typeof PatchArtifact>;
+
+export const PatchLock = LockBase.extend({
+  kind: z.literal("patch"),
+  patches: z.array(PatchArtifact),
+});
+export type PatchLock = z.infer<typeof PatchLock>;

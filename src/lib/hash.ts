@@ -1,6 +1,12 @@
 "use client";
 
-import { createMD5, createSHA1, createSHA256, type IHasher } from "hash-wasm";
+import {
+  createCRC32,
+  createMD5,
+  createSHA1,
+  createSHA256,
+  type IHasher,
+} from "hash-wasm";
 import type { HashAlgorithm, Platform } from "../../catalog/schema";
 
 /**
@@ -13,6 +19,7 @@ const factories: Record<HashAlgorithm, () => Promise<IHasher>> = {
   md5: createMD5,
   sha1: createSHA1,
   sha256: createSHA256,
+  crc32: createCRC32,
 };
 
 export async function hashFile(
@@ -40,6 +47,24 @@ export async function hashFile(
 
   const out = {} as Record<HashAlgorithm, string>;
   for (const [a, h] of hashers) out[a] = h.digest("hex");
+  return out;
+}
+
+/** Hashes bytes already in memory, e.g. a fetched patch or a patched output. */
+export async function hashBytes(
+  bytes: Uint8Array,
+  algorithms: HashAlgorithm[],
+): Promise<Record<HashAlgorithm, string>> {
+  const unique = Array.from(new Set(algorithms));
+  const out = {} as Record<HashAlgorithm, string>;
+  for (const a of unique) {
+    const h = await factories[a]();
+    h.init();
+    for (let offset = 0; offset < bytes.length; offset += CHUNK) {
+      h.update(bytes.subarray(offset, Math.min(offset + CHUNK, bytes.length)));
+    }
+    out[a] = h.digest("hex");
+  }
   return out;
 }
 

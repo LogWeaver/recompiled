@@ -1,17 +1,22 @@
 /**
  * Refreshes catalog/lock from upstream GitHub releases.
  *
- *   npm run verify-releases                     # every game and emulator
+ *   npm run verify-releases                     # every game, emulator and patch
  *   npm run verify-releases -- --only ship      # slugs starting with "ship"
  *   npm run verify-releases -- --no-download    # never download assets
  *
- * For every entry (catalog/games and catalog/emulators): resolve the repo
- * (following renames), fetch the release the entry's channel points at, match
- * assets against the entry's asset rules, and record each build's SHA-256.
- * GitHub publishes a digest for most assets; when it does not, the asset is
- * downloaded and hashed here unless --no-download.
+ * For every entry (catalog/games, catalog/emulators and catalog/patches):
+ * resolve the repo (following renames), fetch the release the entry's channel
+ * points at, match assets against the entry's asset rules, and record each
+ * asset's SHA-256. GitHub publishes a digest for most assets; when it does
+ * not, the asset is downloaded and hashed here unless --no-download.
  *
- * Lockfiles are written to catalog/lock/<kind>/<slug>.json. A build's `scan`
+ * Patch assets are also opened: the patch (or the one file inside a zip the
+ * rule names) is parsed, its format checked against the entry, and the
+ * source and target checksums it carries are recorded, so the site can show
+ * what a patch expects and produces without ever touching a ROM.
+ *
+ * Lockfiles are written to catalog/lock/<kind>s/<slug>.json. A build's `scan`
  * (from scripts/scan-releases.ts) is carried over whenever the SHA-256 is
  * unchanged; run scan-releases after this to scan anything new.
  *
@@ -34,24 +39,42 @@ import {
   Emulator,
   Game,
   Lock,
+  Patch,
+  PatchLock,
   type AssetRule,
   type Build,
   type EntryKind,
+  type PatchArtifact,
+  type PatchAssetRule,
+  type PatchFormat,
   type ReleaseChannel,
 } from "../catalog/schema";
+import { inspectPatch } from "../src/lib/patch";
+import { findZipEntry, listZip, readZipEntry } from "../src/lib/zip";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const LOCK_DIR = path.join(ROOT, "catalog", "lock");
 
-/** The fields the verifier needs, common to games and emulators. */
-type Entry = {
-  kind: EntryKind;
+/** Lockfile directory per entry kind. */
+const LOCK_SUBDIR: Record<EntryKind, string> = {
+  game: "games",
+  emulator: "emulators",
+  patch: "patches",
+};
+
+type EntryBase = {
   slug: string;
   title: string;
   repo: string;
   release: ReleaseChannel;
-  assets: AssetRule[];
 };
+
+/** The fields the verifier needs from each kind of entry. */
+type Entry =
+  | (EntryBase & { kind: "game" | "emulator"; assets: AssetRule[] })
+  | (EntryBase & { kind: "patch"; format: PatchFormat; assets: PatchAssetRule[] });
+
+type AnyLock = Lock | PatchLock;
 
 type Source = {
   kind: EntryKind;
@@ -87,6 +110,22 @@ const SOURCES: Source[] = [
         repo: e.project.repo,
         release: e.release,
         assets: e.assets,
+      };
+    },
+  },
+  {
+    kind: "patch",
+    dir: path.join(ROOT, "catalog", "patches"),
+    parse: (raw) => {
+      const p = Patch.parse(raw);
+      return {
+        kind: "patch",
+        slug: p.slug,
+        title: p.title,
+        repo: p.project.repo,
+        release: p.release,
+        format: p.format,
+        assets: p.assets,
       };
     },
   },
@@ -161,28 +200,60 @@ async function fetchRelease(
   }
 }
 
-async function sha256Of(url: string, expectedSize: number): Promise<string> {
+async function openDownload(url: string) {
   const res = await fetch(url, {
     headers: { "User-Agent": headers["User-Agent"] },
   });
   if (!res.ok || !res.body) {
     throw new Error(`download ${res.status} for ${url}`);
   }
+  return res.body.getReader();
+}
+
+function checkSize(seen: number, expected: number, url: string) {
+  if (seen !== expected) {
+    throw new Error(`size mismatch for ${url}: got ${seen}, expected ${expected}`);
+  }
+}
+
+/** Streams the asset through SHA-256 without keeping it in memory. */
+async function sha256Of(url: string, expectedSize: number): Promise<string> {
+  const reader = await openDownload(url);
   const hash = createHash("sha256");
   let seen = 0;
-  const reader = res.body.getReader();
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
     hash.update(value);
     seen += value.byteLength;
   }
-  if (seen !== expectedSize) {
-    throw new Error(
-      `size mismatch for ${url}: got ${seen}, expected ${expectedSize}`,
-    );
-  }
+  checkSize(seen, expectedSize, url);
   return hash.digest("hex");
+}
+
+/** Downloads a small asset (a patch) whole, returning bytes and hash. */
+async function downloadBytes(
+  url: string,
+  expectedSize: number,
+): Promise<{ bytes: Uint8Array; sha256: string }> {
+  const reader = await openDownload(url);
+  const chunks: Uint8Array[] = [];
+  let seen = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    seen += value.byteLength;
+    if (seen > expectedSize) break;
+  }
+  checkSize(seen, expectedSize, url);
+  const bytes = new Uint8Array(seen);
+  let at = 0;
+  for (const c of chunks) {
+    bytes.set(c, at);
+    at += c.byteLength;
+  }
+  return { bytes, sha256: createHash("sha256").update(bytes).digest("hex") };
 }
 
 function parseDigest(digest: string | null): string | null {
@@ -202,30 +273,32 @@ function licenseLabel(license: RepoResponse["license"]): string | null {
   return license.spdx_id === "NOASSERTION" ? license.name : license.spdx_id;
 }
 
-type VerifyResult = { lock: Lock; unmatchedRules: number };
+type VerifyResult = { lock: AnyLock; unmatchedRules: number; pinned: number };
 
-async function verifyEntry(
-  entry: Entry,
-  existing: Lock | null,
-): Promise<VerifyResult> {
-  const repo = await gh<RepoResponse>(`repos/${entry.repo}`);
-  if (repo.full_name !== entry.repo) {
-    console.log(`  note: ${entry.repo} now lives at ${repo.full_name}`);
+function matchAssets(
+  release: ReleaseResponse,
+  pattern: string,
+  describe: string,
+): { matches: AssetResponse[]; unmatched: number } {
+  const re = new RegExp(pattern);
+  const matches = release.assets.filter((a) => re.test(a.name));
+  if (matches.length === 0) {
+    console.warn(`  warn: no asset matched /${pattern}/ for ${describe}`);
   }
-  const release = await fetchRelease(repo.full_name, entry.release);
-  const sameRelease = existing?.release.tag === release.tag_name;
+  return { matches, unmatched: matches.length === 0 ? 1 : 0 };
+}
 
+async function verifyBuilds(
+  entry: Extract<Entry, { kind: "game" | "emulator" }>,
+  release: ReleaseResponse,
+  existing: Lock | null,
+): Promise<{ builds: Build[]; unmatchedRules: number }> {
+  const sameRelease = existing?.release.tag === release.tag_name;
   const builds: Build[] = [];
   let unmatchedRules = 0;
   for (const rule of entry.assets) {
-    const re = new RegExp(rule.pattern);
-    const matches = release.assets.filter((a) => re.test(a.name));
-    if (matches.length === 0) {
-      unmatchedRules++;
-      console.warn(
-        `  warn: no asset matched /${rule.pattern}/ for ${rule.platform}`,
-      );
-    }
+    const { matches, unmatched } = matchAssets(release, rule.pattern, rule.platform);
+    unmatchedRules += unmatched;
     for (const asset of matches) {
       let sha256 = parseDigest(asset.digest);
       let hashSource: Build["hashSource"] = sha256
@@ -270,9 +343,130 @@ async function verifyEntry(
       });
     }
   }
+  return { builds, unmatchedRules };
+}
 
-  const lock = Lock.parse({
-    kind: entry.kind,
+/**
+ * Opens the pinned patch and reads what it says about its base and output.
+ * The checksums come from the author's own artifact, never from a ROM.
+ */
+async function inspectArtifact(
+  bytes: Uint8Array,
+  rule: PatchAssetRule,
+  expectedFormat: PatchFormat,
+  assetName: string,
+): Promise<Pick<PatchArtifact, "archiveEntry" | "format" | "source" | "target">> {
+  let patchBytes = bytes;
+  let archiveEntry: PatchArtifact["archiveEntry"];
+  if (rule.archiveEntry) {
+    const entry = findZipEntry(listZip(bytes), rule.archiveEntry);
+    patchBytes = await readZipEntry(bytes, entry);
+    archiveEntry = { name: entry.name, size: entry.size };
+    console.log(`  unpacked ${entry.name} (${fmtSize(entry.size)})`);
+  }
+  const info = inspectPatch(patchBytes);
+  if (info.format !== expectedFormat) {
+    throw new Error(
+      `${assetName}${archiveEntry ? " > " + archiveEntry.name : ""} is a ${info.format} patch, entry says ${expectedFormat}`,
+    );
+  }
+  return { archiveEntry, format: info.format, source: info.source, target: info.target };
+}
+
+async function verifyPatches(
+  entry: Extract<Entry, { kind: "patch" }>,
+  release: ReleaseResponse,
+  existing: PatchLock | null,
+): Promise<{ patches: PatchArtifact[]; unmatchedRules: number }> {
+  const sameRelease = existing?.release.tag === release.tag_name;
+  const patches: PatchArtifact[] = [];
+  // Two rules may name the same zip (one patch per base revision inside it).
+  const downloads = new Map<string, Promise<{ bytes: Uint8Array; sha256: string }>>();
+  let unmatchedRules = 0;
+  for (const rule of entry.assets) {
+    const { matches, unmatched } = matchAssets(
+      release,
+      rule.pattern,
+      rule.label ?? rule.base ?? "patch",
+    );
+    unmatchedRules += unmatched;
+    for (const asset of matches) {
+      const digest = parseDigest(asset.digest);
+      const prior = sameRelease
+        ? existing?.patches.find(
+            (p) =>
+              p.assetName === asset.name &&
+              p.size === asset.size &&
+              p.sha256 !== null &&
+              p.format !== null &&
+              (p.archiveEntry === undefined) === (rule.archiveEntry === undefined) &&
+              (digest === null || digest === p.sha256),
+          )
+        : undefined;
+
+      let artifact: PatchArtifact;
+      if (prior) {
+        artifact = {
+          ...prior,
+          label: rule.label,
+          base: rule.base,
+          url: asset.browser_download_url,
+        };
+      } else if (download) {
+        let pending = downloads.get(asset.browser_download_url);
+        if (!pending) {
+          console.log(`  downloading ${asset.name} (${fmtSize(asset.size)})`);
+          pending = downloadBytes(asset.browser_download_url, asset.size);
+          downloads.set(asset.browser_download_url, pending);
+        }
+        const { bytes, sha256 } = await pending;
+        if (digest && digest !== sha256) {
+          throw new Error(
+            `${asset.name}: downloaded SHA-256 ${sha256} differs from GitHub's digest ${digest}`,
+          );
+        }
+        const inspected = await inspectArtifact(bytes, rule, entry.format, asset.name);
+        artifact = {
+          label: rule.label,
+          base: rule.base,
+          assetName: asset.name,
+          url: asset.browser_download_url,
+          size: asset.size,
+          sha256,
+          hashSource: digest ? "github-digest" : "downloaded",
+          ...inspected,
+        };
+      } else {
+        artifact = {
+          label: rule.label,
+          base: rule.base,
+          assetName: asset.name,
+          url: asset.browser_download_url,
+          size: asset.size,
+          sha256: digest,
+          hashSource: digest ? "github-digest" : "unavailable",
+          format: null,
+          source: null,
+          target: null,
+        };
+      }
+      patches.push(artifact);
+    }
+  }
+  return { patches, unmatchedRules };
+}
+
+async function verifyEntry(
+  entry: Entry,
+  existing: AnyLock | null,
+): Promise<VerifyResult> {
+  const repo = await gh<RepoResponse>(`repos/${entry.repo}`);
+  if (repo.full_name !== entry.repo) {
+    console.log(`  note: ${entry.repo} now lives at ${repo.full_name}`);
+  }
+  const release = await fetchRelease(repo.full_name, entry.release);
+
+  const base = {
     slug: entry.slug,
     repo: repo.full_name,
     repoUrl: repo.html_url,
@@ -286,26 +480,44 @@ async function verifyEntry(
       url: release.html_url,
       prerelease: release.prerelease,
     },
-    builds,
-  });
-  return { lock, unmatchedRules };
+  };
+
+  if (entry.kind === "patch") {
+    const prior = existing?.kind === "patch" ? existing : null;
+    const { patches, unmatchedRules } = await verifyPatches(entry, release, prior);
+    const lock = PatchLock.parse({ ...base, kind: "patch", patches });
+    return {
+      lock,
+      unmatchedRules,
+      pinned: patches.filter((p) => p.sha256).length,
+    };
+  }
+
+  const prior = existing && existing.kind !== "patch" ? existing : null;
+  const { builds, unmatchedRules } = await verifyBuilds(entry, release, prior);
+  const lock = Lock.parse({ ...base, kind: entry.kind, builds });
+  return { lock, unmatchedRules, pinned: builds.filter((b) => b.sha256).length };
+}
+
+function artifactCount(lock: AnyLock): number {
+  return lock.kind === "patch" ? lock.patches.length : lock.builds.length;
 }
 
 /** True when `next` differs from `prev` in anything but checkedAt and stars. */
-function materiallyChanged(prev: Lock | null, next: Lock): boolean {
+function materiallyChanged(prev: AnyLock | null, next: AnyLock): boolean {
   if (!prev) return true;
   const normalised = { ...next, checkedAt: prev.checkedAt, stars: prev.stars };
   return JSON.stringify(normalised) !== JSON.stringify(prev);
 }
 
 function lockPath(kind: EntryKind, slug: string): string {
-  return path.join(LOCK_DIR, `${kind}s`, `${slug}.json`);
+  return path.join(LOCK_DIR, LOCK_SUBDIR[kind], `${slug}.json`);
 }
 
-async function readLock(kind: EntryKind, slug: string): Promise<Lock | null> {
+async function readLock(kind: EntryKind, slug: string): Promise<AnyLock | null> {
   try {
-    const raw = await readFile(lockPath(kind, slug), "utf8");
-    return Lock.parse(JSON.parse(raw));
+    const raw = JSON.parse(await readFile(lockPath(kind, slug), "utf8"));
+    return kind === "patch" ? PatchLock.parse(raw) : Lock.parse(raw);
   } catch {
     return null;
   }
@@ -321,7 +533,7 @@ async function main() {
   }[] = [];
 
   for (const source of SOURCES) {
-    await mkdir(path.join(LOCK_DIR, `${source.kind}s`), { recursive: true });
+    await mkdir(path.join(LOCK_DIR, LOCK_SUBDIR[source.kind]), { recursive: true });
     let files: string[];
     try {
       files = (await readdir(source.dir))
@@ -353,7 +565,7 @@ async function main() {
       console.log(`> ${entry.title} (${entry.repo})`);
       try {
         const existing = await readLock(entry.kind, entry.slug);
-        const { lock, unmatchedRules } = await verifyEntry(entry, existing);
+        const { lock, unmatchedRules, pinned } = await verifyEntry(entry, existing);
         if (materiallyChanged(existing, lock)) {
           await writeFile(
             lockPath(entry.kind, entry.slug),
@@ -368,11 +580,11 @@ async function main() {
             to: lock.release.tag,
           });
         }
-        const verified = lock.builds.filter((b) => b.sha256).length;
+        const noun = entry.kind === "patch" ? "patches" : "builds";
         console.log(
-          `  ${lock.release.tag}: ${lock.builds.length} builds, ${verified} with SHA-256`,
+          `  ${lock.release.tag}: ${artifactCount(lock)} ${noun}, ${pinned} with SHA-256`,
         );
-        if (lock.builds.length === 0) failures++;
+        if (artifactCount(lock) === 0) failures++;
         if (unmatchedRules > 0) {
           failures++;
           console.error(

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { CatalogGrid } from "@/components/catalog-grid";
 import { EmulatorCard } from "@/components/emulator-card";
-import { getCatalog, getEmulators, getStats } from "@/lib/catalog";
+import { PatchCard } from "@/components/patch-card";
+import { getCatalog, getEmulators, getPatches, getStats } from "@/lib/catalog";
 
 export default function Home() {
   const entries = getCatalog();
   const emulators = getEmulators();
+  const patches = getPatches();
   const stats = getStats();
 
   return (
@@ -34,9 +36,10 @@ export default function Home() {
           </Link>
         </div>
 
-        <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-4">
+        <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-5">
           <Stat label="games" value={stats.games} />
           <Stat label="emulators" value={stats.emulators} />
+          <Stat label="patches" value={stats.patches} />
           <Stat label="upstream projects" value={stats.projects} />
           <Stat label="verified builds" value={stats.verifiedBuilds} />
         </dl>
@@ -72,7 +75,37 @@ export default function Home() {
           </ul>
         </section>
       )}
+
+      {patches.length > 0 && <PatchesSection patches={patches} />}
     </>
+  );
+}
+
+function PatchesSection({ patches }: { patches: ReturnType<typeof getPatches> }) {
+  return (
+    <section aria-labelledby="patches-heading" className="mt-16">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+        <div>
+          <h2 id="patches-heading" className="text-xl font-semibold tracking-tight">
+            Patches
+          </h2>
+          <p className="mt-1 text-sm text-dim">
+            ROM hacks and fan translations from authors who publish releases,
+            applied in your browser to your own dump. Never pre-patched.
+          </p>
+        </div>
+        <Link href="/patches" className="btn-ghost">
+          All {patches.length} patches
+        </Link>
+      </div>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {patches.slice(0, 3).map((e) => (
+          <li key={e.patch.slug} className="flex">
+            <PatchCard {...e} />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

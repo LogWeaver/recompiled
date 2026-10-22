@@ -105,9 +105,11 @@ export default function RootLayout({
             </div>
             <p className="max-w-xl">
               Recompiled distributes open-source port and emulator binaries
-              mirrored from each project&apos;s official releases. It never
-              hosts ROMs, discs, firmware, keys or extracted game assets and
-              never links to them. You need your own copy of every game.
+              mirrored from each project&apos;s official releases, and applies
+              authors&apos; published patches in your browser. It never hosts
+              ROMs, discs, firmware, keys, extracted game assets or pre-patched
+              files, and never links to them. You need your own copy of every
+              game.
             </p>
             <p className="shrink-0 text-faint">
               Not affiliated with any game publisher or upstream project.

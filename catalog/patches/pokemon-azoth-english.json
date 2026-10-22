@@ -1,0 +1,41 @@
+{
+  "slug": "pokemon-azoth-english",
+  "title": "Pokémon Azoth English translation",
+  "category": "translation",
+  "baseGame": {
+    "title": "Pokémon FireRed Version",
+    "system": "Game Boy Advance",
+    "extension": "gba",
+    "description": "An English Pokémon FireRed cartridge dump, USA release, revision 1.0 only. The translation patch applies directly to clean FireRed; you do not need the Chinese hack. Revision 1.1 is not compatible.",
+    "fingerprints": [
+      { "label": "USA 1.0", "algorithm": "sha1", "value": "41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc" },
+      { "label": "USA 1.0", "algorithm": "crc32", "value": "dd88761c" }
+    ],
+    "fingerprintSource": "https://github.com/RiFa-Innovation/pkmn-azoth-translation#readme",
+    "note": "CRC32 and SHA-1 are stated in the project's README and release notes, and the SHA-1 matches the pokefirered.gba target listed by pret/pokefirered. The BPS patch embeds the same CRC32 as its source checksum."
+  },
+  "project": {
+    "repo": "RiFa-Innovation/pkmn-azoth-translation",
+    "author": "mriver15"
+  },
+  "format": "bps",
+  "tagline": "A from-scratch English translation of Pokémon Azoth (口袋妖怪 水银, also called Pokémon Mercury), the Chinese FireRed hack that rebuilds Johto on the CFRU engine.",
+  "description": [
+    "Pokémon Azoth is a Chinese ROM hack of FireRed built on the Complete FireRed Upgrade engine; it remakes the Johto region and keeps Kanto as its postgame. This project is an English translation of version 1.3.3, written from scratch rather than from an earlier partial translation, covering roughly twenty thousand strings across both regions.",
+    "The translator is open that the work is in beta: it was machine-assisted and still needs human proofreading, some graphics still carry Chinese text, and a handful of reported issues are open on the tracker. Saves from earlier betas carry over; emulator save states do not.",
+    "The patch is a single BPS file published in each GitHub release, with the base ROM's CRC32 embedded, so a wrong or modified FireRed is refused before anything is written. Recompiled pins that file and applies it to the FireRed dump you supply, in your browser."
+  ],
+  "highlights": [
+    "Applies directly to clean FireRed USA 1.0, no intermediate hack needed",
+    "Johto remake on the CFRU engine with Kanto as postgame",
+    "Around 20,000 strings translated, beta quality",
+    "BPS patch with base and output checksums"
+  ],
+  "assets": [
+    {
+      "pattern": "^Pokemon-Azoth-English-beta-[0-9]+\\.bps$",
+      "label": "English translation patch"
+    }
+  ],
+  "tags": ["pokemon", "game-boy-advance", "translation", "johto"]
+}

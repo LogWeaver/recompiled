@@ -1,6 +1,8 @@
 import type {
   Maturity,
   OriginPlatform,
+  PatchCategory,
+  PatchFormat,
   Platform,
   ProjectKind,
 } from "../../catalog/schema";
@@ -32,6 +34,18 @@ export const MATURITY_LABEL: Record<Maturity, string> = {
   stable: "Stable",
   beta: "Beta",
   "in-development": "In development",
+};
+
+export const PATCH_FORMAT_LABEL: Record<PatchFormat, string> = {
+  ips: "IPS",
+  ups: "UPS",
+  bps: "BPS",
+  xdelta: "xdelta",
+};
+
+export const PATCH_CATEGORY_LABEL: Record<PatchCategory, string> = {
+  hack: "ROM hack",
+  translation: "Fan translation",
 };
 
 export function fmtSize(bytes: number): string {

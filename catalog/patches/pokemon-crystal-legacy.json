@@ -1,0 +1,52 @@
+{
+  "slug": "pokemon-crystal-legacy",
+  "title": "Pokémon Crystal Legacy",
+  "category": "hack",
+  "baseGame": {
+    "title": "Pokémon Crystal Version",
+    "system": "Game Boy Color",
+    "extension": "gbc",
+    "description": "An English Pokémon Crystal cartridge dump, either the original USA release (1.0) or the later USA/Europe revision (Rev 1). The project ships a separate patch for each; your file's fingerprint selects the right one.",
+    "fingerprints": [
+      { "label": "USA 1.0", "algorithm": "sha1", "value": "f4cd194bdee0d04ca4eac29e09b8e4e9d818c133" },
+      { "label": "USA 1.0", "algorithm": "crc32", "value": "ee6f5188" },
+      { "label": "USA, Europe Rev 1", "algorithm": "sha1", "value": "f2f52230b536214ef7c9924f483392993e226cfb" },
+      { "label": "USA, Europe Rev 1", "algorithm": "crc32", "value": "3358e30a" }
+    ],
+    "fingerprintSource": "https://github.com/cRz-Shadows/Pokemon_Crystal_Legacy/releases/latest",
+    "note": "The SHA-1 values are stated in README.md inside the release zip's \"Patching Instructions\" folder and match the build targets listed by pret/pokecrystal. The CRC32 values are the source checksums the author embedded in each BPS patch. Alternate-language cartridges are not compatible."
+  },
+  "project": {
+    "repo": "cRz-Shadows/Pokemon_Crystal_Legacy",
+    "author": "TheSmithPlays and cRz Shadows"
+  },
+  "format": "bps",
+  "tagline": "TheSmithPlays' vanilla-plus take on Crystal: revised learnsets and level curve, a real Team Rocket storyline, a bigger postgame, all without leaving Generation 2.",
+  "description": [
+    "Pokémon Crystal Legacy is built on the pret disassembly of Crystal and sets out to fix the complaints people have had about Generation 2 for twenty years: weak learnsets, a level curve that falls apart after Johto, an undercooked villain plot and a thin postgame. It stays a Crystal game throughout; there is no physical/special split, no later-generation Pokémon and no difficulty gimmicks.",
+    "Highlights include reworked Gym Leader, Elite Four and rival teams, redistributed wild encounters so more of the 251 are reachable, a move reminder, a level cap and running shoes. The full change list is linked from the project's README.",
+    "The project publishes its patches as a zip in each GitHub release. Recompiled pins that zip, unpacks the BPS inside it in your browser and applies it to the Crystal dump you supply. No pre-patched ROM is ever produced on this site."
+  ],
+  "highlights": [
+    "Revised moves, learnsets and evolution methods",
+    "Rebalanced Gym Leaders, Elite Four, rival and Rocket encounters",
+    "More of the 251 Pokémon catchable before the credits",
+    "Move reminder, level cap and running shoes",
+    "Separate patches for Crystal 1.0 and Rev 1"
+  ],
+  "assets": [
+    {
+      "pattern": "^Pokemon\\.Crystal\\.Legacy\\.V[0-9.]+\\.(IPS\\.)?Patches\\.zip$",
+      "archiveEntry": "/Version USA/[^/]+_USA_1\\.0_Patch\\.bps$",
+      "base": "USA 1.0",
+      "label": "For Crystal USA 1.0"
+    },
+    {
+      "pattern": "^Pokemon\\.Crystal\\.Legacy\\.V[0-9.]+\\.(IPS\\.)?Patches\\.zip$",
+      "archiveEntry": "Rev 1/[^/]+_USA_1\\.1_Patch\\.bps$",
+      "base": "USA, Europe Rev 1",
+      "label": "For Crystal USA, Europe Rev 1"
+    }
+  ],
+  "tags": ["pokemon", "game-boy-color", "vanilla-plus", "thesmithplays"]
+}

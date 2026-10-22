@@ -43,7 +43,7 @@ const steps = [
   },
   {
     title: "Local check",
-    body: "Drop a downloaded file on the Verify page and your browser hashes it with WebAssembly and looks it up in the pinned index. Nothing is uploaded. The same mechanism checks your own ROM against the revisions a port supports.",
+    body: "Drop a downloaded file on the Verify page and your browser hashes it with WebAssembly and looks it up in the pinned index. Nothing is uploaded. The same mechanism checks your own ROM against the revisions a port supports, and applies a pinned patch to it for the hacks and translations in the patch catalog.",
   },
   {
     title: "Human review",
@@ -166,15 +166,28 @@ export default function HowItWorks() {
           shut down by a rights holder is not listed, whatever its forks claim.
         </p>
 
-        <h3 className="mt-8 font-medium">Patches and ROM hacks</h3>
+        <h3 id="patches" className="mt-8 scroll-mt-20 font-medium">
+          Patches and ROM hacks
+        </h3>
         <p className="mt-2 text-ink/85">
-          Not listed yet. Hacks such as the Pokémon difficulty mods are shared
-          as patches you apply to your own ROM, which fits the bring-your-own
-          model well, but two things have to be true before any appear here:
-          the patch must be published by its author as a pinnable release, and
-          the site must apply it in your browser against a fingerprinted ROM so
-          no pre-patched file ever exists on our side. Until both are built,
-          none are listed.
+          A ROM hack or fan translation is listed when two things are true.
+          Its author publishes the patch as a release artifact we can pin (a
+          GitHub release today), and this site applies it in your browser
+          against a dump whose fingerprint matches the base the author
+          documents. The patch is fetched from the release, checked against
+          its pinned SHA-256, applied in memory, and the result is offered to
+          you as a download. No pre-patched file is ever created or stored on
+          our side, and the base ROM always comes from you.
+        </p>
+        <p className="mt-2 text-ink/85">
+          IPS, UPS and BPS patches are applied today; xdelta is recognised and
+          can be listed but is not yet applied here. Hacks shared only through
+          file-sharing links or chat attachments have nothing to pin a hash
+          against and are not listed, however popular. See the{" "}
+          <Link href="/patches" className="text-accent underline-offset-4 hover:underline">
+            patch catalog
+          </Link>
+          .
         </p>
       </section>
 
@@ -197,10 +210,11 @@ export default function HowItWorks() {
             </p>
           </div>
           <div className="rounded-xl border border-line bg-panel p-5">
-            <h3 className="font-medium">Mods and patches</h3>
+            <h3 className="font-medium">Mods and more patches</h3>
             <p className="mt-1 text-sm text-dim">
               Per-game catalogs of mods, texture packs and randomizer presets
-              with the same pinned-hash treatment.
+              with the pinned-hash treatment the patch catalog already has,
+              plus xdelta support in the browser patcher.
             </p>
           </div>
           <div className="rounded-xl border border-line bg-panel p-5">

@@ -7,6 +7,7 @@ import { useEffect, useId, useState } from "react";
 const links = [
   { href: "/", label: "Games" },
   { href: "/emulators", label: "Emulators" },
+  { href: "/patches", label: "Patches" },
   { href: "/guides", label: "Guides" },
   { href: "/verify", label: "Verify a download" },
   { href: "/how-it-works", label: "How it works" },

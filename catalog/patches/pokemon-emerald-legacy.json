@@ -1,0 +1,43 @@
+{
+  "slug": "pokemon-emerald-legacy",
+  "title": "Pokémon Emerald Legacy",
+  "category": "hack",
+  "baseGame": {
+    "title": "Pokémon Emerald Version",
+    "system": "Game Boy Advance",
+    "extension": "gba",
+    "description": "An English Pokémon Emerald cartridge dump (the USA/Europe release). There is only one English revision, so one patch covers it.",
+    "fingerprints": [
+      { "label": "USA, Europe", "algorithm": "sha1", "value": "f3ae088181bf583e55daf962a92bb46f4f1d07b7" },
+      { "label": "USA, Europe", "algorithm": "crc32", "value": "1f1c08fb" }
+    ],
+    "fingerprintSource": "https://github.com/cRz-Shadows/Pokemon_Emerald_Legacy/releases/latest",
+    "note": "The SHA-1 is stated in README.md inside the release zip's \"Patching Instructions\" folder and matches the pokeemerald.gba target listed by pret/pokeemerald. The CRC32 is the source checksum the author embedded in the BPS patch. Alternate-language cartridges are not compatible."
+  },
+  "project": {
+    "repo": "cRz-Shadows/Pokemon_Emerald_Legacy",
+    "author": "TheSmithPlays and cRz Shadows"
+  },
+  "format": "bps",
+  "tagline": "The finale of the Legacy trilogy: Emerald with a tighter level curve, better rival and Magma/Aqua storylines, Generation 3 balancing and a real postgame, deliberately not a kaizo hack.",
+  "description": [
+    "Pokémon Emerald Legacy is built on the pret disassembly of Emerald and closes out TheSmithPlays' Legacy trilogy. The brief is the same as for Yellow and Crystal Legacy: keep the feel of the original game and fix what the authors consider its real flaws, from a limited Pokémon pool and weak rival storyline to an Elite Four that never pushed back.",
+    "The project explicitly excludes the physical/special split, later-generation moves, new evolutions and the Fairy type. Instead it rebalances within Generation 3's own tools, adjusts the level curve, improves boss fights and adds a larger postgame. Quality-of-life additions include a 120-slot bag, IVs and EVs on the summary screen, and optional Hard and Hardcore modes.",
+    "Patches ship as a zip in each GitHub release. Recompiled pins that zip, unpacks the BPS inside it in your browser and applies it to the Emerald dump you supply. No pre-patched ROM is ever produced on this site."
+  ],
+  "highlights": [
+    "Improved rival and Team Magma/Aqua storylines",
+    "Generation 3 balancing, no later-generation mechanics",
+    "Adjusted level curve and stronger boss fights",
+    "Larger postgame",
+    "120-slot bag, IVs and EVs on the summary screen, optional Hard and Hardcore modes"
+  ],
+  "assets": [
+    {
+      "pattern": "^Pokemon\\.Emerald\\.Legacy\\.V[0-9.]+\\.(IPS\\.)?Patches\\.zip$",
+      "archiveEntry": "Patch\\.bps$",
+      "label": "Emerald Legacy patch"
+    }
+  ],
+  "tags": ["pokemon", "game-boy-advance", "vanilla-plus", "thesmithplays"]
+}
