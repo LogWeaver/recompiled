@@ -99,6 +99,31 @@ npm run build             # production build; every page prerenders statically
 The `verify-releases` script downloads assets that GitHub publishes without a
 digest (a few hundred MB on a fresh run) so it can hash them itself. Pass
 `--no-download` to skip that, or `--only <slug-prefix>` to refresh one game.
+A lockfile is only rewritten when a release, asset, or hash changed (not for a
+new `checkedAt` or star count), and when a pinned tag changes the script ends
+with one line, `release-changes: [{"slug":"...","from":"...","to":"..."}]`.
+
+### Continuous integration
+
+Two GitHub Actions workflows in `.github/workflows/` keep the lockfile honest:
+
+- **`ci.yml`** runs on every push and pull request: `npm ci`, typecheck, lint,
+  build, then `npm run verify-releases -- --no-download`. That last step fails
+  if a game entry does not parse or an asset rule no longer matches any file in
+  the upstream release, so a renamed upstream asset is caught before it ships.
+- **`refresh-lockfile.yml`** runs daily (and on manual dispatch) with downloads
+  enabled, so assets without a GitHub digest are hashed. If `catalog/lock`
+  changed, it opens or updates a single pull request on the
+  `bot/lockfile-refresh` branch whose body lists each changed game with its old
+  and new release tag, and flags a hash that changed under an unchanged tag.
+  That pull request is the human review step from the trust model above; it is
+  never merged automatically.
+
+One-time repository setup: under Settings, Actions, General, allow GitHub
+Actions to create pull requests. Pull requests opened with the default token do
+not trigger `ci.yml`; to have CI run on them, add a `LOCKFILE_BOT_TOKEN`
+secret (a PAT or app token with contents and pull-requests write) and the
+workflow will use it instead.
 
 ## Adding a game
 

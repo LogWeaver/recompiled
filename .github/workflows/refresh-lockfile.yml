@@ -1,0 +1,110 @@
+name: Refresh lockfile
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+# One refresh at a time; a manual run waits for the scheduled one.
+concurrency:
+  group: refresh-lockfile
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # With downloads, so assets that GitHub publishes without a digest are
+      # hashed here. The script only rewrites a lock file when something other
+      # than checkedAt or the star count changed, so a quiet day is a no-op.
+      - name: Verify releases
+        run: npm run verify-releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Compare the working tree with HEAD, per lock file, so a re-uploaded
+      # asset under an unchanged tag (same tag, new hash) is called out too.
+      - name: Build pull request body
+        id: summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(git status --porcelain --untracked-files=all -- catalog/lock | sed -E 's/^.{3}//')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No lockfile changes."
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "Automated lockfile refresh from \`npm run verify-releases\`."
+            echo
+            echo "| Game | Old release | New release | Builds changed |"
+            echo "| --- | --- | --- | --- |"
+          } > pr-body.md
+
+          for f in "${files[@]}"; do
+            slug="$(basename "$f" .json)"
+            if git cat-file -e "HEAD:$f" 2>/dev/null; then
+              old_json="$(git show "HEAD:$f")"
+            else
+              old_json="null"
+            fi
+            old_tag="$(jq -r '.release.tag // "(new)"' <<<"$old_json")"
+            new_tag="$(jq -r '.release.tag' "$f")"
+            old_hashes="$(jq -c '[.builds[]? | {assetName, sha256}] | sort_by(.assetName)' <<<"$old_json")"
+            new_hashes="$(jq -c '[.builds[] | {assetName, sha256}] | sort_by(.assetName)' "$f")"
+            if [ "$old_hashes" = "$new_hashes" ]; then
+              builds="metadata only"
+            else
+              builds="$(jq -n --argjson o "$old_hashes" --argjson n "$new_hashes" \
+                '[$n[] | select(. as $b | $o | any(. == $b) | not)] | length') of $(jq length <<<"$new_hashes")"
+            fi
+            if [ "$old_tag" = "$new_tag" ] && [ "$builds" != "metadata only" ]; then
+              new_tag="$new_tag (same tag, hashes changed)"
+            fi
+            echo "| \`$slug\` | \`$old_tag\` | \`$new_tag\` | $builds |" >> pr-body.md
+          done
+
+          {
+            echo
+            echo "### Review checklist"
+            echo
+            echo "- [ ] Each new tag is a release the upstream project actually published."
+            echo "- [ ] A row marked \"same tag, hashes changed\" is explained by the upstream release notes; otherwise treat it as a possible tampered asset."
+            echo "- [ ] Any \`null\` SHA-256 in the diff is understood before merge."
+            echo
+            echo "This pull request is never merged automatically."
+          } >> pr-body.md
+
+          cat pr-body.md
+
+      - name: Open or update pull request
+        if: steps.summary.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          # Pull requests opened with the default GITHUB_TOKEN do not trigger
+          # ci.yml. Set a LOCKFILE_BOT_TOKEN secret (PAT or app token with
+          # contents and pull-requests write) if CI should run on the PR.
+          token: ${{ secrets.LOCKFILE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: bot/lockfile-refresh
+          add-paths: catalog/lock
+          commit-message: "chore(catalog): refresh lockfile"
+          title: "chore(catalog): refresh lockfile"
+          body-path: pr-body.md
+          delete-branch: true

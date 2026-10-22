@@ -12,6 +12,15 @@
  *
  * Set GITHUB_TOKEN to raise the API rate limit. Unauthenticated is fine for a
  * catalog this size.
+ *
+ * A game's lockfile is only rewritten when something other than checkedAt or
+ * the star count changed, so a quiet upstream leaves the working tree clean.
+ * When a pinned release tag changes (or a game is new), the last line of
+ * output is a single machine-readable summary:
+ *
+ *   release-changes: [{"slug":"...","from":"1.0.0","to":"1.1.0"}]
+ *
+ * "from" is null for a game that had no lockfile yet.
  */
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
@@ -132,7 +141,12 @@ function licenseLabel(license: RepoResponse["license"]): string | null {
   return license.spdx_id === "NOASSERTION" ? license.name : license.spdx_id;
 }
 
-async function verifyGame(game: Game, existing: Lock | null): Promise<Lock> {
+type VerifyResult = { lock: Lock; unmatchedRules: number };
+
+async function verifyGame(
+  game: Game,
+  existing: Lock | null,
+): Promise<VerifyResult> {
   const repo = await gh<RepoResponse>(`repos/${game.project.repo}`);
   if (repo.full_name !== game.project.repo) {
     console.log(`  note: ${game.project.repo} now lives at ${repo.full_name}`);
@@ -141,10 +155,12 @@ async function verifyGame(game: Game, existing: Lock | null): Promise<Lock> {
   const sameRelease = existing?.release.tag === release.tag_name;
 
   const builds: Build[] = [];
+  let unmatchedRules = 0;
   for (const rule of game.assets) {
     const re = new RegExp(rule.pattern);
     const matches = release.assets.filter((a) => re.test(a.name));
     if (matches.length === 0) {
+      unmatchedRules++;
       console.warn(
         `  warn: no asset matched /${rule.pattern}/ for ${rule.platform}`,
       );
@@ -186,7 +202,7 @@ async function verifyGame(game: Game, existing: Lock | null): Promise<Lock> {
     }
   }
 
-  return Lock.parse({
+  const lock = Lock.parse({
     slug: game.slug,
     repo: repo.full_name,
     repoUrl: repo.html_url,
@@ -202,6 +218,14 @@ async function verifyGame(game: Game, existing: Lock | null): Promise<Lock> {
     },
     builds,
   });
+  return { lock, unmatchedRules };
+}
+
+/** True when `next` differs from `prev` in anything but checkedAt and stars. */
+function materiallyChanged(prev: Lock | null, next: Lock): boolean {
+  if (!prev) return true;
+  const normalised = { ...next, checkedAt: prev.checkedAt, stars: prev.stars };
+  return JSON.stringify(normalised) !== JSON.stringify(prev);
 }
 
 async function readLock(slug: string): Promise<Lock | null> {
@@ -219,6 +243,8 @@ async function main() {
     .filter((f) => f.endsWith(".json"))
     .sort();
   let failures = 0;
+  const releaseChanges: { slug: string; from: string | null; to: string }[] =
+    [];
 
   for (const file of files) {
     const raw = JSON.parse(await readFile(path.join(GAMES_DIR, file), "utf8"));
@@ -238,16 +264,32 @@ async function main() {
 
     console.log(`> ${game.title} (${game.project.repo})`);
     try {
-      const lock = await verifyGame(game, await readLock(game.slug));
-      await writeFile(
-        path.join(LOCK_DIR, `${game.slug}.json`),
-        JSON.stringify(lock, null, 2) + "\n",
-      );
+      const existing = await readLock(game.slug);
+      const { lock, unmatchedRules } = await verifyGame(game, existing);
+      if (materiallyChanged(existing, lock)) {
+        await writeFile(
+          path.join(LOCK_DIR, `${game.slug}.json`),
+          JSON.stringify(lock, null, 2) + "\n",
+        );
+      }
+      if (existing?.release.tag !== lock.release.tag) {
+        releaseChanges.push({
+          slug: game.slug,
+          from: existing?.release.tag ?? null,
+          to: lock.release.tag,
+        });
+      }
       const verified = lock.builds.filter((b) => b.sha256).length;
       console.log(
         `  ${lock.release.tag}: ${lock.builds.length} builds, ${verified} with SHA-256`,
       );
       if (lock.builds.length === 0) failures++;
+      if (unmatchedRules > 0) {
+        failures++;
+        console.error(
+          `x ${game.slug}: ${unmatchedRules} asset rule(s) matched nothing in ${lock.release.tag}`,
+        );
+      }
     } catch (err) {
       failures++;
       console.error(`x ${game.slug}: ${(err as Error).message}`);
@@ -259,6 +301,9 @@ async function main() {
     process.exit(1);
   }
   console.log("\nlockfile up to date");
+  if (releaseChanges.length > 0) {
+    console.log(`release-changes: ${JSON.stringify(releaseChanges)}`);
+  }
 }
 
 main();
