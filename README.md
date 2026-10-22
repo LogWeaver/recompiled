@@ -142,6 +142,15 @@ not trigger `ci.yml`; to have CI run on them, add a `LOCKFILE_BOT_TOKEN`
 secret (a PAT or app token with contents and pull-requests write) and the
 workflow will use it instead.
 
+### Hosting
+
+The site is hosted on Vercel (project `recompiled`, team `surmount-ai`) and
+served at recompiled.gg. Every push to `main` deploys to production; pull
+requests get preview deployments. `.vercelignore` keeps the launcher out of
+the upload. To deploy by hand from this machine, run the Vercel CLI in your
+own terminal, not a sandboxed tool shell, since its login lives in your
+profile.
+
 ## Adding a game or emulator
 
 1. Create `catalog/games/<slug>.json` (or `catalog/emulators/<slug>.json`)
