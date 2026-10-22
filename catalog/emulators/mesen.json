@@ -1,0 +1,40 @@
+{
+  "slug": "mesen",
+  "name": "Mesen",
+  "systems": ["NES", "Super Nintendo", "Game Boy", "Game Boy Advance", "PC Engine", "Master System", "Game Gear", "WonderSwan"],
+  "project": {
+    "repo": "SourMesen/Mesen2",
+    "license": "GPL-3.0"
+  },
+  "tagline": "A highly accurate NES and SNES emulator that grew into a multi-system one, with the best debugging tools in the scene.",
+  "description": [
+    "Mesen started as one of the most accurate NES emulators available and now covers the Super Nintendo, Game Boy line, PC Engine, Master System, Game Gear and WonderSwan. Its debugger, memory tools and event viewer are why ROM hackers and homebrew developers reach for it.",
+    "No games are included. You load ROM dumps of cartridges you own."
+  ],
+  "highlights": [
+    "Cycle-accurate NES and SNES emulation",
+    "Eight systems in one application",
+    "Debugger, memory viewer, event viewer and trace logger",
+    "HD texture packs, rewind, run-ahead and netplay"
+  ],
+  "requirements": [
+    {
+      "label": "ROM dumps of your own cartridges",
+      "description": "Dumped from cartridges you own.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive and open Mesen.",
+    "Choose File, then Open, and pick a dump of a cartridge you own.",
+    "Configure controllers under Options, Input."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^Mesen_.*_Windows\\.zip$", "label": "Windows (x64)" },
+    { "platform": "macos", "arch": "arm64", "pattern": "^Mesen_.*_macOS_ARM64_AppleSilicon\\.zip$", "label": "macOS (Apple silicon)" },
+    { "platform": "macos", "arch": "x64", "pattern": "^Mesen_.*_macOS_x64_Intel\\.zip$", "label": "macOS (Intel)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^Mesen_.*_Linux_x64\\.zip$", "label": "Linux (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "^Mesen_.*_Linux_ARM64\\.zip$", "label": "Linux (ARM64)" }
+  ],
+  "tags": ["multi-system", "nintendo", "sega", "debugging"]
+}

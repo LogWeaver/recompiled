@@ -42,9 +42,11 @@ gaming platform v1/
       hash.ts            Browser-side MD5/SHA-1/SHA-256 via hash-wasm, chunked, never uploads
       format.ts          Labels and formatting helpers
   catalog/
-    schema.ts          Zod schema for game entries and lockfiles
-    games/*.json       One hand-maintained entry per game (what it is, upstream, requirements)
-    lock/*.json        Machine-written: per-game pinned release, asset hashes, sizes
+    schema.ts          Zod schema for game entries, emulator entries and lockfiles
+    games/*.json       One hand-maintained entry per port (what it is, upstream, requirements)
+    emulators/*.json   One hand-maintained entry per emulator (systems, upstream, requirements)
+    lock/games/        Machine-written: per-port pinned release, asset hashes, sizes
+    lock/emulators/    Same, per emulator
   scripts/
     verify-releases.ts Pulls upstream releases and writes the lockfile
   launcher/            (Phase 2) Tauri desktop app: download, verify, ROM check, extract, play
@@ -75,6 +77,18 @@ A project is listed when all of the following hold:
 - It produces a playable build (not just a matching decompilation that outputs a ROM).
 - Binaries are published as upstream releases we can pin, or we build them ourselves from a tagged commit in CI (planned).
 - It has not been the subject of a takedown. If one happens, the entry is delisted the same day.
+
+**Emulators** are listed under the same rule plus one more: the emulator ships
+no console firmware, BIOS images or decryption keys and does not download
+them. Pages state which of those a system needs; they come from hardware the
+player owns. An emulator shut down by a rights holder (Yuzu, Ryujinx) is not
+listed, nor are forks of it.
+
+**Patches and ROM hacks** are not listed yet. They fit the bring-your-own
+model, but two things must be true first: the patch is published by its author
+as a pinnable release artifact, and the site applies it in the browser against
+a fingerprinted ROM so no pre-patched file ever exists on our side. That is
+Phase 3 work.
 
 ## Development
 
@@ -127,11 +141,12 @@ not trigger `ci.yml`; to have CI run on them, add a `LOCKFILE_BOT_TOKEN`
 secret (a PAT or app token with contents and pull-requests write) and the
 workflow will use it instead.
 
-## Adding a game
+## Adding a game or emulator
 
-1. Create `catalog/games/<slug>.json` following `catalog/schema.ts`. Take ROM
-   fingerprints only from the upstream project's own docs and record where
-   they came from in `fingerprintSource`.
+1. Create `catalog/games/<slug>.json` (or `catalog/emulators/<slug>.json`)
+   following `catalog/schema.ts`. Take ROM fingerprints only from the upstream
+   project's own docs and record where they came from in `fingerprintSource`.
 2. Run `npm run verify-releases -- --only <slug>` and check the warnings: every
    asset rule should match at least one release asset.
-3. Commit the new game entry together with the generated lockfile.
+3. Commit the new entry together with the generated lockfile under
+   `catalog/lock/<kind>s/`.

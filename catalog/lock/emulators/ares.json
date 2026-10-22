@@ -1,0 +1,48 @@
+{
+  "kind": "emulator",
+  "slug": "ares",
+  "repo": "ares-emulator/ares",
+  "repoUrl": "https://github.com/ares-emulator/ares",
+  "license": "Other",
+  "stars": 1842,
+  "checkedAt": "2026-10-22T04:08:28.310Z",
+  "release": {
+    "tag": "v148",
+    "name": "ares v148",
+    "publishedAt": "2026-05-30T13:17:23Z",
+    "url": "https://github.com/ares-emulator/ares/releases/tag/v148",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "ares-windows-x64.zip",
+      "url": "https://github.com/ares-emulator/ares/releases/download/v148/ares-windows-x64.zip",
+      "size": 64799819,
+      "sha256": "fa97958e1d359e3fe254353f87b6508f2762a959d7eb264c69965ad002037298",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "arm64",
+      "label": "Windows (ARM64)",
+      "assetName": "ares-windows-clang-cl-arm64.zip",
+      "url": "https://github.com/ares-emulator/ares/releases/download/v148/ares-windows-clang-cl-arm64.zip",
+      "size": 63044340,
+      "sha256": "16fa3f5174cd9ee37bbe2416636bf00853b7f98b7a01699b27f7786e3129fc1f",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS (Universal)",
+      "assetName": "ares-macos-universal.zip",
+      "url": "https://github.com/ares-emulator/ares/releases/download/v148/ares-macos-universal.zip",
+      "size": 79914130,
+      "sha256": "1ae232ab6de341210f171f51d84b311527eb1399060706589334a8a7de136bb0",
+      "hashSource": "github-digest"
+    }
+  ]
+}

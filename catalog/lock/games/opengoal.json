@@ -1,4 +1,5 @@
 {
+  "kind": "game",
   "slug": "opengoal",
   "repo": "open-goal/launcher",
   "repoUrl": "https://github.com/open-goal/launcher",

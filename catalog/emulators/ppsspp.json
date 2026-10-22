@@ -1,0 +1,41 @@
+{
+  "slug": "ppsspp",
+  "name": "PPSSPP",
+  "systems": ["PlayStation Portable"],
+  "project": {
+    "repo": "hrydgard/ppsspp",
+    "homepage": "https://www.ppsspp.org/",
+    "license": "GPL-2.0"
+  },
+  "tagline": "The PSP emulator that runs the whole library at many times the original resolution, on everything from phones to desktops.",
+  "description": [
+    "PPSSPP runs PSP games at full HD and beyond, with texture scaling, save states, and a compatibility list that covers essentially the entire catalog. It is also one of the few emulators that works equally well on a desktop and a phone.",
+    "No games are included and no firmware is needed. You supply ISO or CSO dumps of UMDs you own or of your own PlayStation Store purchases."
+  ],
+  "highlights": [
+    "Near-complete PSP compatibility",
+    "Render at any resolution with texture scaling",
+    "Save states, fast forward and rewind",
+    "Ad-hoc multiplayer over the network"
+  ],
+  "requirements": [
+    {
+      "label": "Dumps of your own games",
+      "description": "ISO or CSO images of UMDs you own, or your own digital purchases. No BIOS is needed.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive and open PPSSPP.",
+    "Choose Load, browse to a dump of a game you own, and start it.",
+    "Set the rendering resolution under Settings, Graphics."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^PPSSPP-v.*-Windows-x64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "arm64", "pattern": "^PPSSPP-v.*-Windows-ARM64\\.zip$", "label": "Windows (ARM64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^PPSSPPSDL-macOS-v.*\\.zip$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^PPSSPP-v.*-anylinux-x86_64\\.AppImage$", "label": "Linux AppImage (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "^PPSSPP-v.*-anylinux-aarch64\\.AppImage$", "label": "Linux AppImage (ARM64)" }
+  ],
+  "tags": ["sony", "handheld", "psp"]
+}

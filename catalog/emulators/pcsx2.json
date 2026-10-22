@@ -1,0 +1,46 @@
+{
+  "slug": "pcsx2",
+  "name": "PCSX2",
+  "systems": ["PlayStation 2"],
+  "project": {
+    "repo": "PCSX2/pcsx2",
+    "homepage": "https://pcsx2.net",
+    "license": "GPL-3.0"
+  },
+  "tagline": "The PlayStation 2 emulator, two decades in, now with a modern interface, a huge compatibility list and resolution scaling that transforms the library.",
+  "description": [
+    "PCSX2 runs the overwhelming majority of the PlayStation 2 library, and after its rewrite around a Qt interface it is as approachable as it is capable. Internal resolution scaling, widescreen patches, texture replacement and per-game settings are built in.",
+    "It contains no games and no firmware. You need the BIOS dumped from your own PlayStation 2 and disc images of discs you own."
+  ],
+  "highlights": [
+    "Runs nearly the entire PS2 library",
+    "Internal resolution scaling, widescreen patches and texture replacement",
+    "Per-game settings with a curated compatibility database",
+    "Vulkan, Direct3D 12, OpenGL and software renderers"
+  ],
+  "requirements": [
+    {
+      "label": "PlayStation 2 BIOS from your own console",
+      "description": "Required. Dump it from a PlayStation 2 you own.",
+      "fingerprints": []
+    },
+    {
+      "label": "Disc images of your own games",
+      "description": "ISO or CHD dumps of discs you own.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive (or run the installer) and open PCSX2.",
+    "Follow the setup wizard: select your BIOS dump and add the folder holding your disc images.",
+    "Pick a game from the list to start it."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^pcsx2-.*-windows-x64-Qt\\.7z$", "label": "Windows (x64, portable)" },
+    { "platform": "windows", "arch": "x64", "pattern": "^pcsx2-.*-windows-x64-installer\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^pcsx2-.*-macos-Qt\\.tar\\.xz$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^pcsx2-.*-linux-appimage-x64-Qt\\.AppImage$", "label": "Linux AppImage (x64)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^pcsx2-.*-linux-flatpak-x64-Qt\\.flatpak$", "label": "Linux Flatpak (x64)" }
+  ],
+  "tags": ["sony", "ps2"]
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "emulator",
+  "slug": "simple64",
+  "repo": "simple64/simple64",
+  "repoUrl": "https://github.com/simple64/simple64",
+  "license": "GPL-3.0",
+  "stars": 1178,
+  "checkedAt": "2026-10-22T04:09:53.829Z",
+  "release": {
+    "tag": "v2024.12.1",
+    "name": "v2024.12.1",
+    "publishedAt": "2024-12-28T08:49:15Z",
+    "url": "https://github.com/simple64/simple64/releases/tag/v2024.12.1",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "simple64-win64-b49e10e.zip",
+      "url": "https://github.com/simple64/simple64/releases/download/v2024.12.1/simple64-win64-b49e10e.zip",
+      "size": 48707207,
+      "sha256": "a1adcba8b771f5ef36939a396cc713c5b721027782041df65c9eb69a0f5b43c2",
+      "hashSource": "downloaded"
+    }
+  ]
+}

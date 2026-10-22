@@ -1,0 +1,48 @@
+{
+  "kind": "emulator",
+  "slug": "flycast",
+  "repo": "flyinghead/flycast",
+  "repoUrl": "https://github.com/flyinghead/flycast",
+  "license": "GPL-2.0",
+  "stars": 2610,
+  "checkedAt": "2026-10-22T04:09:00.885Z",
+  "release": {
+    "tag": "v2.7",
+    "name": "v2.7: Localization, Naomi multiscreen",
+    "publishedAt": "2026-08-19T11:47:09Z",
+    "url": "https://github.com/flyinghead/flycast/releases/tag/v2.7",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "flycast-win64-2.7.zip",
+      "url": "https://github.com/flyinghead/flycast/releases/download/v2.7/flycast-win64-2.7.zip",
+      "size": 9885102,
+      "sha256": "7edf489ba6b3053703a18ce8233767eb71a2d89e4bda0421b312c2167a739161",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS",
+      "assetName": "flycast-macOS-2.7.zip",
+      "url": "https://github.com/flyinghead/flycast/releases/download/v2.7/flycast-macOS-2.7.zip",
+      "size": 19424997,
+      "sha256": "dbd59cb88f52a95ea4de90693bb4ac156530452d5457f2cc4f656fdfd242fc26",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage (x64)",
+      "assetName": "flycast-x86_64-2.7.AppImage",
+      "url": "https://github.com/flyinghead/flycast/releases/download/v2.7/flycast-x86_64-2.7.AppImage",
+      "size": 20396536,
+      "sha256": "5b9f8a636a6acb8446bc78fe96650d8cb8233ac9f8ce69665dab3f39a1cbaae1",
+      "hashSource": "github-digest"
+    }
+  ]
+}

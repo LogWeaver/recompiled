@@ -1,0 +1,37 @@
+{
+  "slug": "ares",
+  "name": "ares",
+  "systems": ["Nintendo 64", "Super Nintendo", "NES", "Game Boy", "Sega Genesis", "Sega Saturn", "PlayStation", "PC Engine", "and more"],
+  "project": {
+    "repo": "ares-emulator/ares",
+    "homepage": "https://ares-emu.net"
+  },
+  "tagline": "A multi-system emulator focused on accuracy and preservation, descended from higan, covering dozens of consoles in one application.",
+  "description": [
+    "ares is the continuation of the higan lineage: one emulator, dozens of systems, with accuracy as the first goal. It covers the Nintendo 64, Super Nintendo, NES, Game Boy line, Sega Genesis and Saturn, PlayStation, PC Engine and many more from the same interface.",
+    "No games or firmware are included. Some systems, such as the PlayStation and Saturn, need a BIOS dumped from your own console."
+  ],
+  "highlights": [
+    "Dozens of systems in one application",
+    "Accuracy-first emulation",
+    "Consistent interface and controller setup across systems"
+  ],
+  "requirements": [
+    {
+      "label": "ROM or disc dumps of your own games",
+      "description": "Dumped from cartridges and discs you own. The PlayStation, Saturn and a few other systems also need a BIOS dumped from your own console.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive and open ares.",
+    "Choose Load, pick the system, and open a dump of a game you own.",
+    "For systems that need firmware, place the file dumped from your own console where Settings, Firmware indicates."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^ares-windows-x64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "arm64", "pattern": "^ares-windows-clang-cl-arm64\\.zip$", "label": "Windows (ARM64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^ares-macos-universal\\.zip$", "label": "macOS (Universal)" }
+  ],
+  "tags": ["multi-system", "accuracy"]
+}

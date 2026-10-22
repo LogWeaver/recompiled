@@ -1,0 +1,78 @@
+{
+  "kind": "emulator",
+  "slug": "duckstation",
+  "repo": "stenzek/duckstation",
+  "repoUrl": "https://github.com/stenzek/duckstation",
+  "license": "Other",
+  "stars": 10872,
+  "checkedAt": "2026-10-22T04:09:00.618Z",
+  "release": {
+    "tag": "latest",
+    "name": "Latest Rolling Release",
+    "publishedAt": "2026-10-13T05:31:37Z",
+    "url": "https://github.com/stenzek/duckstation/releases/tag/latest",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64, portable)",
+      "assetName": "duckstation-windows-x64-release.zip",
+      "url": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-windows-x64-release.zip",
+      "size": 73266939,
+      "sha256": "c7b126b98c19a87fa5f7068adc26d8f59d8e3266cd7ec5d257d039c8984fbbb8",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows installer (x64)",
+      "assetName": "duckstation-windows-x64-installer.exe",
+      "url": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-windows-x64-installer.exe",
+      "size": 45895439,
+      "sha256": "4655f3846fcfd88f4105b2ff016c236ce462c43e68d8e9335ee1e0f002347951",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "arm64",
+      "label": "Windows (ARM64)",
+      "assetName": "duckstation-windows-arm64-release.zip",
+      "url": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-windows-arm64-release.zip",
+      "size": 72170285,
+      "sha256": "2820b1329ac7fcf44f03a741c176776a856e9c4464cf35da39f67149d2c6a691",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS",
+      "assetName": "duckstation-mac-release.zip",
+      "url": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-mac-release.zip",
+      "size": 95159712,
+      "sha256": "cd77d80b55276f15340efa1c65df250f8f4d413b68d1c136e48615d780f1249c",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage (x64)",
+      "assetName": "DuckStation-x64.AppImage",
+      "url": "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-x64.AppImage",
+      "size": 93323552,
+      "sha256": "c5e6f045f6a242082fcafa9f02d56ad895e233b942728788d232ad0c0c765c24",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "label": "Linux AppImage (ARM64)",
+      "assetName": "DuckStation-arm64.AppImage",
+      "url": "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-arm64.AppImage",
+      "size": 86483200,
+      "sha256": "0c3a005183f65538f78fa0231d4c97aa2333684b481985c8d4cfab0640e297c7",
+      "hashSource": "github-digest"
+    }
+  ]
+}

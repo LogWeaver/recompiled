@@ -1,0 +1,36 @@
+{
+  "slug": "simple64",
+  "name": "simple64",
+  "systems": ["Nintendo 64"],
+  "project": {
+    "repo": "simple64/simple64",
+    "license": "GPL-3.0"
+  },
+  "tagline": "An accurate Nintendo 64 emulator with no plugins to configure: pick a ROM and it works, with low-latency netplay built in.",
+  "description": [
+    "simple64 strips Nintendo 64 emulation down to what matters. It builds on mupen64plus with the ParaLLEl RDP and RSP cores, which emulate the real graphics hardware rather than approximating it, so games render the way they did on the console. There are no plugins to choose and nothing to tune.",
+    "No games are included. You load ROM dumps of cartridges you own. For the N64 ports in this catalog, this is the emulator to compare against."
+  ],
+  "highlights": [
+    "Accurate rendering through ParaLLEl RDP and RSP",
+    "No plugin configuration",
+    "Built-in netplay with low latency",
+    "Automatic updates"
+  ],
+  "requirements": [
+    {
+      "label": "ROM dumps of your own cartridges",
+      "description": "Dumped from cartridges you own, in .z64, .n64 or .v64 format.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive and open simple64-gui.",
+    "Choose File, then Open ROM, and pick a dump of a cartridge you own.",
+    "Configure controllers under Settings, Input."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^simple64-win64-.*\\.zip$", "label": "Windows (x64)" }
+  ],
+  "tags": ["nintendo", "n64", "netplay"]
+}

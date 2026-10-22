@@ -1,0 +1,41 @@
+{
+  "slug": "melonds",
+  "name": "melonDS",
+  "systems": ["Nintendo DS", "Nintendo DSi"],
+  "project": {
+    "repo": "melonDS-emu/melonDS",
+    "homepage": "https://melonds.kuribo64.net",
+    "license": "GPL-3.0"
+  },
+  "tagline": "An accurate Nintendo DS and DSi emulator with local and online multiplayer, built from the ground up for correctness.",
+  "description": [
+    "melonDS set out to emulate the DS properly rather than fast, and ended up both. It handles the quirks older emulators faked, supports DSi mode, and does local wireless multiplayer between instances plus online play through its Nintendo Wi-Fi Connection replacement support.",
+    "No games are included. DS mode works with the built-in free firmware; DSi mode needs the firmware and NAND dumped from your own console."
+  ],
+  "highlights": [
+    "Accurate DS and DSi emulation",
+    "Local multiplayer between instances and online play",
+    "Upscaled 3D rendering with OpenGL",
+    "Works without console firmware in DS mode"
+  ],
+  "requirements": [
+    {
+      "label": "ROM dumps of your own cartridges",
+      "description": "Dumped from cartridges you own. For DSi mode you also need the BIOS, firmware and NAND dumped from your own DSi.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive and open melonDS.",
+    "Choose File, then Open ROM, and pick a dump of a cartridge you own.",
+    "For DSi titles, point Config, Emu settings, DSi mode at the files dumped from your own console."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^melonDS-.*-windows-x86_64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "arm64", "pattern": "^melonDS-.*-windows-aarch64\\.zip$", "label": "Windows (ARM64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^melonDS-.*-macOS-universal\\.zip$", "label": "macOS (Universal)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^melonDS-.*-appimage-x86_64\\.zip$", "label": "Linux AppImage (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "^melonDS-.*-appimage-aarch64\\.zip$", "label": "Linux AppImage (ARM64)" }
+  ],
+  "tags": ["nintendo", "handheld", "ds"]
+}

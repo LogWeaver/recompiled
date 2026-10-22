@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { CatalogGrid } from "@/components/catalog-grid";
-import { getCatalog, getStats } from "@/lib/catalog";
+import { EmulatorCard } from "@/components/emulator-card";
+import { getCatalog, getEmulators, getStats } from "@/lib/catalog";
 
 export default function Home() {
   const entries = getCatalog();
+  const emulators = getEmulators();
   const stats = getStats();
 
   return (
@@ -32,14 +34,44 @@ export default function Home() {
           </Link>
         </div>
 
-        <dl className="mt-10 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-6">
+        <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-4">
           <Stat label="games" value={stats.games} />
+          <Stat label="emulators" value={stats.emulators} />
           <Stat label="upstream projects" value={stats.projects} />
           <Stat label="verified builds" value={stats.verifiedBuilds} />
         </dl>
       </section>
 
       <CatalogGrid entries={entries} />
+
+      {emulators.length > 0 && (
+        <section aria-labelledby="emulators-heading" className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+            <div>
+              <h2
+                id="emulators-heading"
+                className="text-xl font-semibold tracking-tight"
+              >
+                Emulators
+              </h2>
+              <p className="mt-1 text-sm text-dim">
+                For everything that does not have a native port yet. Same rule:
+                open source, no game content, pinned to upstream.
+              </p>
+            </div>
+            <Link href="/emulators" className="btn-ghost">
+              All {emulators.length} emulators
+            </Link>
+          </div>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {emulators.slice(0, 6).map((e) => (
+              <li key={e.emulator.slug} className="flex">
+                <EmulatorCard {...e} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

@@ -1,0 +1,45 @@
+{
+  "slug": "xemu",
+  "name": "xemu",
+  "systems": ["Xbox"],
+  "project": {
+    "repo": "xemu-project/xemu",
+    "homepage": "https://xemu.app"
+  },
+  "tagline": "An original Xbox emulator built on QEMU, running a large and growing part of the library with upscaling and online play.",
+  "description": [
+    "xemu emulates the original 2001 Xbox by building on QEMU, which gives it a solid low-level foundation. A large share of the library is playable, with internal resolution scaling, widescreen and System Link play over the internet.",
+    "It ships no games and none of the console's firmware. The MCPX boot ROM, the BIOS flash and the EEPROM must be dumped from your own Xbox, and games must be dumped from discs you own."
+  ],
+  "highlights": [
+    "Built on QEMU for a faithful low-level model",
+    "Resolution scaling and widescreen",
+    "System Link multiplayer over the internet",
+    "Frequent releases"
+  ],
+  "requirements": [
+    {
+      "label": "Firmware from your own Xbox",
+      "description": "The MCPX boot ROM, BIOS flash image and EEPROM dumped from an Xbox you own. xemu provides a blank hard disk image.",
+      "fingerprints": []
+    },
+    {
+      "label": "Disc images of your own games",
+      "description": "ISO dumps in the format the xemu documentation describes, made from discs you own.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive and open xemu.",
+    "In Machine, System, point it at your MCPX ROM, flash image and EEPROM, and let it create the blank hard disk image.",
+    "Choose Machine, Load Disc, and open a dump of a game you own."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^xemu-[0-9.]+-windows-x86_64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "arm64", "pattern": "^xemu-[0-9.]+-windows-arm64\\.zip$", "label": "Windows (ARM64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^xemu-[0-9.]+-macos-universal\\.zip$", "label": "macOS (Universal)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^xemu-[0-9.]+-x86_64\\.AppImage$", "label": "Linux AppImage (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "^xemu-[0-9.]+-aarch64\\.AppImage$", "label": "Linux AppImage (ARM64)" }
+  ],
+  "tags": ["microsoft", "xbox"]
+}

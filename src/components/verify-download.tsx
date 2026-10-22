@@ -152,10 +152,10 @@ export function VerifyDownload({ index }: { index: HashIndexEntry[] }) {
                 </p>
               )}
               <Link
-                href={`/games/${state.match.slug}`}
+                href={`/${state.match.kind === "emulator" ? "emulators" : "games"}/${state.match.slug}`}
                 className="btn-ghost mt-4"
               >
-                Open the game page for setup steps
+                Open the {state.match.kind} page for setup steps
               </Link>
             </>
           ) : (

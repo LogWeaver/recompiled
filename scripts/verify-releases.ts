@@ -1,35 +1,94 @@
 /**
  * Refreshes catalog/lock from upstream GitHub releases.
  *
- *   npm run verify-releases                     # all games
+ *   npm run verify-releases                     # every game and emulator
  *   npm run verify-releases -- --only ship      # slugs starting with "ship"
  *   npm run verify-releases -- --no-download    # never download assets
  *
- * For every game: resolve the repo (following renames), fetch the release the
- * game's channel points at, match assets against the game's asset rules, and
- * record each build's SHA-256. GitHub publishes a digest for most assets; when
- * it does not, the asset is downloaded and hashed here unless --no-download.
+ * For every entry (catalog/games and catalog/emulators): resolve the repo
+ * (following renames), fetch the release the entry's channel points at, match
+ * assets against the entry's asset rules, and record each build's SHA-256.
+ * GitHub publishes a digest for most assets; when it does not, the asset is
+ * downloaded and hashed here unless --no-download.
+ *
+ * Lockfiles are written to catalog/lock/<kind>/<slug>.json.
  *
  * Set GITHUB_TOKEN to raise the API rate limit. Unauthenticated is fine for a
  * catalog this size.
  *
- * A game's lockfile is only rewritten when something other than checkedAt or
- * the star count changed, so a quiet upstream leaves the working tree clean.
- * When a pinned release tag changes (or a game is new), the last line of
+ * A lockfile is only rewritten when something other than checkedAt or the
+ * star count changed, so a quiet upstream leaves the working tree clean.
+ * When a pinned release tag changes (or an entry is new), the last line of
  * output is a single machine-readable summary:
  *
- *   release-changes: [{"slug":"...","from":"1.0.0","to":"1.1.0"}]
+ *   release-changes: [{"kind":"game","slug":"...","from":"1.0.0","to":"1.1.0"}]
  *
- * "from" is null for a game that had no lockfile yet.
+ * "from" is null for an entry that had no lockfile yet.
  */
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { Game, Lock, type Build } from "../catalog/schema";
+import {
+  Emulator,
+  Game,
+  Lock,
+  type AssetRule,
+  type Build,
+  type EntryKind,
+  type ReleaseChannel,
+} from "../catalog/schema";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const GAMES_DIR = path.join(ROOT, "catalog", "games");
 const LOCK_DIR = path.join(ROOT, "catalog", "lock");
+
+/** The fields the verifier needs, common to games and emulators. */
+type Entry = {
+  kind: EntryKind;
+  slug: string;
+  title: string;
+  repo: string;
+  release: ReleaseChannel;
+  assets: AssetRule[];
+};
+
+type Source = {
+  kind: EntryKind;
+  dir: string;
+  parse: (raw: unknown) => Entry;
+};
+
+const SOURCES: Source[] = [
+  {
+    kind: "game",
+    dir: path.join(ROOT, "catalog", "games"),
+    parse: (raw) => {
+      const g = Game.parse(raw);
+      return {
+        kind: "game",
+        slug: g.slug,
+        title: g.title,
+        repo: g.project.repo,
+        release: g.release,
+        assets: g.assets,
+      };
+    },
+  },
+  {
+    kind: "emulator",
+    dir: path.join(ROOT, "catalog", "emulators"),
+    parse: (raw) => {
+      const e = Emulator.parse(raw);
+      return {
+        kind: "emulator",
+        slug: e.slug,
+        title: e.name,
+        repo: e.project.repo,
+        release: e.release,
+        assets: e.assets,
+      };
+    },
+  },
+];
 
 const args = process.argv.slice(2);
 const onlyIdx = args.indexOf("--only");
@@ -83,7 +142,7 @@ type ReleaseResponse = {
 
 async function fetchRelease(
   repo: string,
-  release: Game["release"],
+  release: ReleaseChannel,
 ): Promise<ReleaseResponse> {
   switch (release.channel) {
     case "latest":
@@ -143,20 +202,20 @@ function licenseLabel(license: RepoResponse["license"]): string | null {
 
 type VerifyResult = { lock: Lock; unmatchedRules: number };
 
-async function verifyGame(
-  game: Game,
+async function verifyEntry(
+  entry: Entry,
   existing: Lock | null,
 ): Promise<VerifyResult> {
-  const repo = await gh<RepoResponse>(`repos/${game.project.repo}`);
-  if (repo.full_name !== game.project.repo) {
-    console.log(`  note: ${game.project.repo} now lives at ${repo.full_name}`);
+  const repo = await gh<RepoResponse>(`repos/${entry.repo}`);
+  if (repo.full_name !== entry.repo) {
+    console.log(`  note: ${entry.repo} now lives at ${repo.full_name}`);
   }
-  const release = await fetchRelease(repo.full_name, game.release);
+  const release = await fetchRelease(repo.full_name, entry.release);
   const sameRelease = existing?.release.tag === release.tag_name;
 
   const builds: Build[] = [];
   let unmatchedRules = 0;
-  for (const rule of game.assets) {
+  for (const rule of entry.assets) {
     const re = new RegExp(rule.pattern);
     const matches = release.assets.filter((a) => re.test(a.name));
     if (matches.length === 0) {
@@ -203,7 +262,8 @@ async function verifyGame(
   }
 
   const lock = Lock.parse({
-    slug: game.slug,
+    kind: entry.kind,
+    slug: entry.slug,
     repo: repo.full_name,
     repoUrl: repo.html_url,
     license: licenseLabel(repo.license),
@@ -228,9 +288,13 @@ function materiallyChanged(prev: Lock | null, next: Lock): boolean {
   return JSON.stringify(normalised) !== JSON.stringify(prev);
 }
 
-async function readLock(slug: string): Promise<Lock | null> {
+function lockPath(kind: EntryKind, slug: string): string {
+  return path.join(LOCK_DIR, `${kind}s`, `${slug}.json`);
+}
+
+async function readLock(kind: EntryKind, slug: string): Promise<Lock | null> {
   try {
-    const raw = await readFile(path.join(LOCK_DIR, `${slug}.json`), "utf8");
+    const raw = await readFile(lockPath(kind, slug), "utf8");
     return Lock.parse(JSON.parse(raw));
   } catch {
     return null;
@@ -238,61 +302,77 @@ async function readLock(slug: string): Promise<Lock | null> {
 }
 
 async function main() {
-  await mkdir(LOCK_DIR, { recursive: true });
-  const files = (await readdir(GAMES_DIR))
-    .filter((f) => f.endsWith(".json"))
-    .sort();
   let failures = 0;
-  const releaseChanges: { slug: string; from: string | null; to: string }[] =
-    [];
+  const releaseChanges: {
+    kind: EntryKind;
+    slug: string;
+    from: string | null;
+    to: string;
+  }[] = [];
 
-  for (const file of files) {
-    const raw = JSON.parse(await readFile(path.join(GAMES_DIR, file), "utf8"));
-    const parsed = Game.safeParse(raw);
-    if (!parsed.success) {
-      failures++;
-      console.error(`x ${file}: invalid entry\n${parsed.error.message}`);
-      continue;
-    }
-    const game = parsed.data;
-    if (game.slug !== path.basename(file, ".json")) {
-      failures++;
-      console.error(`x ${file}: slug "${game.slug}" does not match file name`);
-      continue;
-    }
-    if (only && !game.slug.startsWith(only)) continue;
-
-    console.log(`> ${game.title} (${game.project.repo})`);
+  for (const source of SOURCES) {
+    await mkdir(path.join(LOCK_DIR, `${source.kind}s`), { recursive: true });
+    let files: string[];
     try {
-      const existing = await readLock(game.slug);
-      const { lock, unmatchedRules } = await verifyGame(game, existing);
-      if (materiallyChanged(existing, lock)) {
-        await writeFile(
-          path.join(LOCK_DIR, `${game.slug}.json`),
-          JSON.stringify(lock, null, 2) + "\n",
-        );
+      files = (await readdir(source.dir))
+        .filter((f) => f.endsWith(".json"))
+        .sort();
+    } catch {
+      continue; // no entries of this kind yet
+    }
+
+    for (const file of files) {
+      const raw = JSON.parse(await readFile(path.join(source.dir, file), "utf8"));
+      let entry: Entry;
+      try {
+        entry = source.parse(raw);
+      } catch (err) {
+        failures++;
+        console.error(`x ${file}: invalid entry\n${(err as Error).message}`);
+        continue;
       }
-      if (existing?.release.tag !== lock.release.tag) {
-        releaseChanges.push({
-          slug: game.slug,
-          from: existing?.release.tag ?? null,
-          to: lock.release.tag,
-        });
-      }
-      const verified = lock.builds.filter((b) => b.sha256).length;
-      console.log(
-        `  ${lock.release.tag}: ${lock.builds.length} builds, ${verified} with SHA-256`,
-      );
-      if (lock.builds.length === 0) failures++;
-      if (unmatchedRules > 0) {
+      if (entry.slug !== path.basename(file, ".json")) {
         failures++;
         console.error(
-          `x ${game.slug}: ${unmatchedRules} asset rule(s) matched nothing in ${lock.release.tag}`,
+          `x ${file}: slug "${entry.slug}" does not match file name`,
         );
+        continue;
       }
-    } catch (err) {
-      failures++;
-      console.error(`x ${game.slug}: ${(err as Error).message}`);
+      if (only && !entry.slug.startsWith(only)) continue;
+
+      console.log(`> ${entry.title} (${entry.repo})`);
+      try {
+        const existing = await readLock(entry.kind, entry.slug);
+        const { lock, unmatchedRules } = await verifyEntry(entry, existing);
+        if (materiallyChanged(existing, lock)) {
+          await writeFile(
+            lockPath(entry.kind, entry.slug),
+            JSON.stringify(lock, null, 2) + "\n",
+          );
+        }
+        if (existing?.release.tag !== lock.release.tag) {
+          releaseChanges.push({
+            kind: entry.kind,
+            slug: entry.slug,
+            from: existing?.release.tag ?? null,
+            to: lock.release.tag,
+          });
+        }
+        const verified = lock.builds.filter((b) => b.sha256).length;
+        console.log(
+          `  ${lock.release.tag}: ${lock.builds.length} builds, ${verified} with SHA-256`,
+        );
+        if (lock.builds.length === 0) failures++;
+        if (unmatchedRules > 0) {
+          failures++;
+          console.error(
+            `x ${entry.slug}: ${unmatchedRules} asset rule(s) matched nothing in ${lock.release.tag}`,
+          );
+        }
+      } catch (err) {
+        failures++;
+        console.error(`x ${entry.slug}: ${(err as Error).message}`);
+      }
     }
   }
 

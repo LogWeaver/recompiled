@@ -1,0 +1,40 @@
+{
+  "slug": "cemu",
+  "name": "Cemu",
+  "systems": ["Wii U"],
+  "project": {
+    "repo": "cemu-project/Cemu",
+    "homepage": "https://cemu.info",
+    "license": "MPL-2.0"
+  },
+  "tagline": "The Wii U emulator that went open source in 2022, running the library at high resolution with a rich graphics pack system.",
+  "description": [
+    "Cemu runs nearly the whole Wii U library and is known for its graphics packs: community patches that add resolution options, framerate unlocks and quality tweaks per game. It went open source in 2022 and now ships for Windows, macOS and Linux.",
+    "No games or keys are included. You dump games from your own Wii U, and encrypted dumps need the keys from your own console."
+  ],
+  "highlights": [
+    "Near-complete Wii U compatibility",
+    "Graphics packs for resolution, framerate and quality options",
+    "Vulkan and OpenGL renderers",
+    "Open source since 2022"
+  ],
+  "requirements": [
+    {
+      "label": "Dumps and keys from your own Wii U",
+      "description": "Game dumps made with your own console. Encrypted dumps need the console keys written to keys.txt.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive and open Cemu.",
+    "Follow the setup wizard, then add the folder holding your dumps.",
+    "If your dumps are encrypted, add the keys from your own console to keys.txt next to the executable.",
+    "Download graphics packs from the Options menu for per-game resolution settings."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^cemu-.*-windows-x64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "macos", "arch": "x64", "pattern": "^cemu-.*-macos-.*-x64\\.dmg$", "label": "macOS (Intel)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^Cemu-.*-x86_64\\.AppImage$", "label": "Linux AppImage (x64)" }
+  ],
+  "tags": ["nintendo", "wii-u"]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "flycast",
+  "name": "Flycast",
+  "systems": ["Dreamcast", "Naomi", "Atomiswave"],
+  "project": {
+    "repo": "flyinghead/flycast",
+    "license": "GPL-2.0"
+  },
+  "tagline": "The Dreamcast emulator, plus the Naomi and Atomiswave arcade boards built on the same hardware, with upscaling and online play.",
+  "description": [
+    "Flycast is the actively developed Dreamcast emulator, covering the console and the Naomi, Naomi 2 and Atomiswave arcade systems that share its hardware. It renders at high resolution, supports widescreen hacks and texture packs, and does online play for the games that had it.",
+    "No games are included. Dreamcast runs with its built-in replacement BIOS; the arcade boards need firmware dumped from your own hardware."
+  ],
+  "highlights": [
+    "Dreamcast plus Naomi, Naomi 2 and Atomiswave",
+    "Resolution upscaling, widescreen and texture packs",
+    "Online multiplayer for supported games",
+    "Works without a console BIOS for Dreamcast"
+  ],
+  "requirements": [
+    {
+      "label": "Disc dumps of your own games",
+      "description": "GDI or CHD dumps of discs you own. Naomi and Atomiswave need the BIOS dumped from your own arcade hardware.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive and open Flycast.",
+    "Add the folder holding your dumps under Settings, General, Content Location.",
+    "Pick a game from the list to start it."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^flycast-win64-.*\\.zip$", "label": "Windows (x64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^flycast-macOS-.*\\.zip$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^flycast-x86_64-.*\\.AppImage$", "label": "Linux AppImage (x64)" }
+  ],
+  "tags": ["sega", "dreamcast", "arcade"]
+}

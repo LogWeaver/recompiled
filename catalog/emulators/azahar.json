@@ -1,0 +1,40 @@
+{
+  "slug": "azahar",
+  "name": "Azahar",
+  "systems": ["Nintendo 3DS"],
+  "project": {
+    "repo": "azahar-emu/azahar",
+    "homepage": "https://azahar-emu.org/",
+    "license": "GPL-3.0"
+  },
+  "tagline": "The Nintendo 3DS emulator that continued where Citra stopped, merging the best forks and keeping strictly to your own dumps and keys.",
+  "description": [
+    "Azahar picked up 3DS emulation after Citra was discontinued, merging the Lime3DS and PabloMK7 forks into one project. It runs the large majority of the 3DS library with resolution scaling, custom textures and the usual conveniences.",
+    "No games, firmware or keys are included. Dumps come from your own 3DS, and encrypted dumps need the AES keys dumped from your own console. The project is deliberately strict about this."
+  ],
+  "highlights": [
+    "Continuation of Citra with the major forks merged",
+    "Resolution scaling, custom textures and layouts",
+    "System applications with your own console data",
+    "Active development"
+  ],
+  "requirements": [
+    {
+      "label": "Dumps from your own 3DS",
+      "description": "Game dumps made with your own console. Encrypted dumps also need the AES keys dumped from that console.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive (or run the installer) and open Azahar.",
+    "If your dumps are encrypted, place the keys dumped from your own console where the setup guide indicates.",
+    "Add the folder holding your dumps and double-click a game to start it."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^azahar-windows-msvc-[0-9.]+\\.zip$", "label": "Windows (x64, portable)" },
+    { "platform": "windows", "arch": "x64", "pattern": "^azahar-windows-msvc-[0-9.]+-installer\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^azahar-macos-universal-[0-9.]+\\.zip$", "label": "macOS (Universal)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^azahar\\.AppImage$", "label": "Linux AppImage (x64)" }
+  ],
+  "tags": ["nintendo", "handheld", "3ds"]
+}

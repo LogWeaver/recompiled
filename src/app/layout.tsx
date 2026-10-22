@@ -50,7 +50,13 @@ export default function RootLayout({
                 href="/"
                 className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
               >
-                Catalog
+                Games
+              </Link>
+              <Link
+                href="/emulators"
+                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
+              >
+                Emulators
               </Link>
               <Link
                 href="/verify"
@@ -75,10 +81,10 @@ export default function RootLayout({
         <footer className="border-t border-line/80">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-dim sm:flex-row sm:items-start sm:justify-between sm:px-6">
             <p className="max-w-xl">
-              Recompiled distributes open-source port binaries mirrored from
-              each project&apos;s official releases. It never hosts ROMs, discs
-              or extracted game assets and never links to them. You need your
-              own copy of every game listed here.
+              Recompiled distributes open-source port and emulator binaries
+              mirrored from each project&apos;s official releases. It never
+              hosts ROMs, discs, firmware, keys or extracted game assets and
+              never links to them. You need your own copy of every game.
             </p>
             <p className="shrink-0 text-faint">
               Not affiliated with any game publisher or upstream project.

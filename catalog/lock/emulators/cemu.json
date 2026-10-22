@@ -1,0 +1,48 @@
+{
+  "kind": "emulator",
+  "slug": "cemu",
+  "repo": "cemu-project/Cemu",
+  "repoUrl": "https://github.com/cemu-project/Cemu",
+  "license": "MPL-2.0",
+  "stars": 10017,
+  "checkedAt": "2026-10-22T04:09:00.191Z",
+  "release": {
+    "tag": "v2.6",
+    "name": "Cemu 2.6",
+    "publishedAt": "2025-02-06T13:18:18Z",
+    "url": "https://github.com/cemu-project/Cemu/releases/tag/v2.6",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "cemu-2.6-windows-x64.zip",
+      "url": "https://github.com/cemu-project/Cemu/releases/download/v2.6/cemu-2.6-windows-x64.zip",
+      "size": 26374093,
+      "sha256": "a6bcc2bc42a362d10213819948f3152fae7d47f70067f25939b51d3ddcfb0896",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "macos",
+      "arch": "x64",
+      "label": "macOS (Intel)",
+      "assetName": "cemu-2.6-macos-12-x64.dmg",
+      "url": "https://github.com/cemu-project/Cemu/releases/download/v2.6/cemu-2.6-macos-12-x64.dmg",
+      "size": 36588188,
+      "sha256": "698c4b298f94983e4d6c30e9687ba8ff05094dd3930837c5104cddc0b0a49e4e",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage (x64)",
+      "assetName": "Cemu-2.6-x86_64.AppImage",
+      "url": "https://github.com/cemu-project/Cemu/releases/download/v2.6/Cemu-2.6-x86_64.AppImage",
+      "size": 61423960,
+      "sha256": "0c20c4aeb800bb13d9bab9474ef45a6f8fcde6402cad9b32ac2a1bbd03186313",
+      "hashSource": "github-digest"
+    }
+  ]
+}

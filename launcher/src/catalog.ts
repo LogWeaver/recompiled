@@ -9,7 +9,7 @@ const gameFiles = import.meta.glob("../../catalog/games/*.json", {
   import: "default",
 }) as Record<string, Game>;
 
-const lockFiles = import.meta.glob("../../catalog/lock/*.json", {
+const lockFiles = import.meta.glob("../../catalog/lock/games/*.json", {
   eager: true,
   import: "default",
 }) as Record<string, Lock>;

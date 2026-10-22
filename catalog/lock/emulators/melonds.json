@@ -1,0 +1,68 @@
+{
+  "kind": "emulator",
+  "slug": "melonds",
+  "repo": "melonDS-emu/melonDS",
+  "repoUrl": "https://github.com/melonDS-emu/melonDS",
+  "license": "GPL-3.0",
+  "stars": 5138,
+  "checkedAt": "2026-10-22T04:09:01.194Z",
+  "release": {
+    "tag": "1.1",
+    "name": "1.1",
+    "publishedAt": "2025-11-18T10:14:11Z",
+    "url": "https://github.com/melonDS-emu/melonDS/releases/tag/1.1",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "melonDS-1.1-windows-x86_64.zip",
+      "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-windows-x86_64.zip",
+      "size": 19484283,
+      "sha256": "9f3f8a244103be20b5b657af5b0ed1b2a66bb20a7181476a6d294c9a53d4f8c8",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "arm64",
+      "label": "Windows (ARM64)",
+      "assetName": "melonDS-1.1-windows-aarch64.zip",
+      "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-windows-aarch64.zip",
+      "size": 12552465,
+      "sha256": "9bd4c3efb529540f7577e905439ca6acd372d16b5fbbff31cca8ae3fd60026ce",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS (Universal)",
+      "assetName": "melonDS-1.1-macOS-universal.zip",
+      "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-macOS-universal.zip",
+      "size": 24378474,
+      "sha256": "79843a5e5cab93188bd11942bff5440b9505ee91c6f526f7e90c22e3cff6718d",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage (x64)",
+      "assetName": "melonDS-1.1-appimage-x86_64.zip",
+      "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-appimage-x86_64.zip",
+      "size": 34289284,
+      "sha256": "bf377420a2e95f2cd2cdda17d5372b51c2534f858b038db9ec6d129554875124",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "label": "Linux AppImage (ARM64)",
+      "assetName": "melonDS-1.1-appimage-aarch64.zip",
+      "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-appimage-aarch64.zip",
+      "size": 33391635,
+      "sha256": "c537ae018d6dcedfe9da0317a1d5c0163e69201e23abfa163fa2a63e437ace09",
+      "hashSource": "github-digest"
+    }
+  ]
+}

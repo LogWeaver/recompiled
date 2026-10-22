@@ -1,0 +1,42 @@
+{
+  "slug": "mgba",
+  "name": "mGBA",
+  "systems": ["Game Boy Advance", "Game Boy Color", "Game Boy"],
+  "project": {
+    "repo": "mgba-emu/mgba",
+    "homepage": "https://mgba.io/",
+    "license": "MPL-2.0"
+  },
+  "tagline": "The reference Game Boy Advance emulator: accurate, fast, and small enough to run on almost anything.",
+  "description": [
+    "mGBA is the Game Boy Advance emulator most other projects measure themselves against. It is accurate enough for development work, light enough for a decade-old laptop, and ships with save states, fast forward, cheat support, link cable emulation and a debugger.",
+    "It contains no games. You load ROM dumps of your own cartridges. A BIOS dump from your own console is optional and only changes the boot animation and a few edge cases."
+  ],
+  "highlights": [
+    "Highly accurate GBA, GBC and GB emulation",
+    "Runs well on low-end hardware",
+    "Save states, rewind, fast forward and cheats",
+    "Local link cable and Game Boy Printer emulation",
+    "Shader and upscaling support"
+  ],
+  "requirements": [
+    {
+      "label": "ROM dumps of your own cartridges",
+      "description": "Dumped from cartridges you own. A GBA BIOS dumped from your own console is optional.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive (or run the installer) and open mGBA.",
+    "Choose File, then Load ROM, and pick a dump of a cartridge you own.",
+    "Optionally point Tools, Settings, BIOS at a BIOS dumped from your own console."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^mGBA-.*-win64\\.7z$", "label": "Windows (x64, portable)" },
+    { "platform": "windows", "arch": "x64", "pattern": "^mGBA-.*-win64-installer\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^mGBA-.*-macos\\.dmg$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^mGBA-.*-appimage-x64\\.appimage$", "label": "Linux AppImage (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "^mGBA-.*-appimage-arm64\\.appimage$", "label": "Linux AppImage (ARM64)" }
+  ],
+  "tags": ["nintendo", "handheld", "gba"]
+}

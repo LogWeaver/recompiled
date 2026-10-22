@@ -99,13 +99,33 @@ export default function HowItWorks() {
         <h2 className="text-xl font-semibold tracking-tight">
           Listing policy
         </h2>
-        <p className="mt-3 text-ink/85">A project is listed when all of these hold:</p>
+        <p className="mt-3 text-ink/85">A port is listed when all of these hold:</p>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink/85">
           <li>Its source is public under an open license and it distributes no copyrighted game data.</li>
           <li>It produces a playable build, not only a matching decompilation that outputs a ROM.</li>
           <li>It publishes binaries as upstream releases we can pin, or we can build it from a tagged commit.</li>
           <li>It is not the subject of a takedown.</li>
         </ul>
+
+        <h3 className="mt-8 font-medium">Emulators</h3>
+        <p className="mt-2 text-ink/85">
+          An emulator is listed under the same rule, with one addition: it must
+          ship no console firmware, BIOS images or decryption keys, and must
+          not download them. Where a system needs those, the page says so and
+          they come from hardware you own. An emulator whose project has been
+          shut down by a rights holder is not listed, whatever its forks claim.
+        </p>
+
+        <h3 className="mt-8 font-medium">Patches and ROM hacks</h3>
+        <p className="mt-2 text-ink/85">
+          Not listed yet. Hacks such as the Pokémon difficulty mods are shared
+          as patches you apply to your own ROM, which fits the bring-your-own
+          model well, but two things have to be true before any appear here:
+          the patch must be published by its author as a pinnable release, and
+          the site must apply it in your browser against a fingerprinted ROM so
+          no pre-patched file ever exists on our side. Until both are built,
+          none are listed.
+        </p>
       </section>
 
       <section className="mt-12">

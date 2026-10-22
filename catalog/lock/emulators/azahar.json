@@ -1,0 +1,58 @@
+{
+  "kind": "emulator",
+  "slug": "azahar",
+  "repo": "azahar-emu/azahar",
+  "repoUrl": "https://github.com/azahar-emu/azahar",
+  "license": "GPL-3.0",
+  "stars": 8431,
+  "checkedAt": "2026-10-22T04:08:28.576Z",
+  "release": {
+    "tag": "2126.2",
+    "name": "Azahar 2126.2",
+    "publishedAt": "2026-10-08T23:12:19Z",
+    "url": "https://github.com/azahar-emu/azahar/releases/tag/2126.2",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64, portable)",
+      "assetName": "azahar-windows-msvc-2126.2.zip",
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-windows-msvc-2126.2.zip",
+      "size": 43941048,
+      "sha256": "4412eac8d13123c8840f11890fc26e5b0e4c76d16aa28a608941377b948a9db0",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows installer (x64)",
+      "assetName": "azahar-windows-msvc-2126.2-installer.exe",
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-windows-msvc-2126.2-installer.exe",
+      "size": 32868095,
+      "sha256": "54ab4fdd20e859e6cf59f4b6dd47c7ddb0b4913090c463928e32a78eac1d1807",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS (Universal)",
+      "assetName": "azahar-macos-universal-2126.2.zip",
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-macos-universal-2126.2.zip",
+      "size": 114421135,
+      "sha256": "582ff52594807fc11438a8ed1596bd6db8622b0e07a856372f6bd709dc9995e7",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage (x64)",
+      "assetName": "azahar.AppImage",
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar.AppImage",
+      "size": 103684600,
+      "sha256": "af037f8b775198f636b14bcfe63fb401b02246ebfefe1025bb905ce042556960",
+      "hashSource": "github-digest"
+    }
+  ]
+}

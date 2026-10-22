@@ -1,0 +1,45 @@
+{
+  "slug": "duckstation",
+  "name": "DuckStation",
+  "systems": ["PlayStation"],
+  "project": {
+    "repo": "stenzek/duckstation"
+  },
+  "tagline": "A fast, accurate PlayStation emulator with upscaling, texture replacement and a polished interface, published as a rolling release.",
+  "description": [
+    "DuckStation is the PlayStation emulator most people reach for on PC: accurate enough to pass the demanding test suites, fast enough for weak hardware, and with internal resolution scaling, PGXP geometry correction and widescreen hacks that make 1995 games look remarkably good.",
+    "It ships no games and no firmware. You need the BIOS dumped from your own PlayStation and disc images of discs you own. Note that upstream publishes under a single rolling tag that is replaced with each update, so the pinned hash tracks the most recent refresh."
+  ],
+  "highlights": [
+    "High accuracy with hardware and software renderers",
+    "Internal resolution upscaling and PGXP geometry correction",
+    "Texture replacement and widescreen",
+    "Rolling releases straight from upstream"
+  ],
+  "requirements": [
+    {
+      "label": "PlayStation BIOS from your own console",
+      "description": "DuckStation will not start a game without a BIOS image dumped from a PlayStation you own.",
+      "fingerprints": []
+    },
+    {
+      "label": "Disc images of your own games",
+      "description": "BIN/CUE, CHD or similar dumps of discs you own.",
+      "fingerprints": []
+    }
+  ],
+  "setup": [
+    "Extract the archive (or run the installer) and open DuckStation.",
+    "Follow the setup wizard: point it at the folder holding your BIOS dump and the folder holding your disc images.",
+    "Pick a game from the grid to start it."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^duckstation-windows-x64-release\\.zip$", "label": "Windows (x64, portable)" },
+    { "platform": "windows", "arch": "x64", "pattern": "^duckstation-windows-x64-installer\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "windows", "arch": "arm64", "pattern": "^duckstation-windows-arm64-release\\.zip$", "label": "Windows (ARM64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^duckstation-mac-release\\.zip$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^DuckStation-x64\\.AppImage$", "label": "Linux AppImage (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "^DuckStation-arm64\\.AppImage$", "label": "Linux AppImage (ARM64)" }
+  ],
+  "tags": ["sony", "ps1", "rolling-builds"]
+}

@@ -1,0 +1,68 @@
+{
+  "kind": "emulator",
+  "slug": "mgba",
+  "repo": "mgba-emu/mgba",
+  "repoUrl": "https://github.com/mgba-emu/mgba",
+  "license": "MPL-2.0",
+  "stars": 7519,
+  "checkedAt": "2026-10-22T04:09:27.748Z",
+  "release": {
+    "tag": "0.10.5",
+    "name": "",
+    "publishedAt": "2025-03-09T03:59:39Z",
+    "url": "https://github.com/mgba-emu/mgba/releases/tag/0.10.5",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64, portable)",
+      "assetName": "mGBA-0.10.5-win64.7z",
+      "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-win64.7z",
+      "size": 14156919,
+      "sha256": "b497a57c7d9093834dadc64f33a90f7c411439c21fdb8a0143255a45ea37563a",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows installer (x64)",
+      "assetName": "mGBA-0.10.5-win64-installer.exe",
+      "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-win64-installer.exe",
+      "size": 16612388,
+      "sha256": "edd0454b8fe69f20dc2f0b47f2cfc32a14e3848550762ffbb3d782e649669c6b",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS",
+      "assetName": "mGBA-0.10.5-macos.dmg",
+      "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-macos.dmg",
+      "size": 33363374,
+      "sha256": "443b490ec728293dfcde1cb9db160f73d94c457cb1864f3ce0407e60e174b09c",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage (x64)",
+      "assetName": "mGBA-0.10.5-appimage-x64.appimage",
+      "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-x64.appimage",
+      "size": 25208000,
+      "sha256": "fdf0a5c1588e1606c38315735cf48a9f9dca3573f32a3947ebc956f8297e85cd",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "label": "Linux AppImage (ARM64)",
+      "assetName": "mGBA-0.10.5-appimage-arm64.appimage",
+      "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-arm64.appimage",
+      "size": 24576384,
+      "sha256": "de3cbf437be1d5324c3853baba0dafea3311322a23829355d583308947e058e8",
+      "hashSource": "downloaded"
+    }
+  ]
+}

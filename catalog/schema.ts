@@ -119,6 +119,32 @@ export const Game = z.object({
 });
 export type Game = z.infer<typeof Game>;
 
+/**
+ * An emulator: open-source software that runs a whole system's library from
+ * the player's own dumps. Listed under the same rule as ports: no game
+ * content, no copyrighted firmware or keys, pinned to upstream releases.
+ */
+export const Emulator = z.object({
+  slug: Game.shape.slug,
+  name: z.string().min(1),
+  /** Systems it runs, as shown to players, e.g. "Game Boy Advance". */
+  systems: z.array(z.string().min(1)).min(1),
+  project: Project.pick({ repo: true, homepage: true, license: true }),
+  tagline: z.string().min(1),
+  description: z.array(z.string().min(1)).min(1),
+  highlights: z.array(z.string().min(1)).default([]),
+  /** Dumps, firmware or keys the player must supply themselves. */
+  requirements: z.array(RequiredFile).default([]),
+  setup: z.array(z.string().min(1)).min(1),
+  assets: z.array(AssetRule).min(1),
+  release: ReleaseChannel.default({ channel: "latest" }),
+  tags: z.array(z.string().min(1)).default([]),
+});
+export type Emulator = z.infer<typeof Emulator>;
+
+export const EntryKind = z.enum(["game", "emulator"]);
+export type EntryKind = z.infer<typeof EntryKind>;
+
 export const HashSource = z.enum([
   /** GitHub published the digest alongside the asset. */
   "github-digest",
@@ -142,6 +168,7 @@ export const Build = z.object({
 export type Build = z.infer<typeof Build>;
 
 export const Lock = z.object({
+  kind: EntryKind,
   slug: Game.shape.slug,
   /** Resolved "owner/name" after following GitHub renames. */
   repo: Project.shape.repo,
