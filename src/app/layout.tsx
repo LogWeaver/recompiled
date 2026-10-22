@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import type { Viewport } from "next";
 import { JsonLd, SITE_URL } from "@/components/json-ld";
+import { BRAND, Mark } from "@/components/logo";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: BRAND.ink,
+  colorScheme: "dark",
+};
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -76,11 +83,8 @@ export default function RootLayout({
               href="/"
               className="flex items-center gap-2 font-semibold tracking-tight"
             >
-              <span
-                aria-hidden
-                className="inline-block h-5 w-5 rounded-sm bg-gradient-to-br from-accent to-accent-2 shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset]"
-              />
-              Recompiled
+              <Mark size={22} id="rc-mark-header" />
+              {BRAND.name}
             </Link>
             <nav className="flex items-center gap-1 text-sm text-dim">
               <Link
@@ -122,7 +126,13 @@ export default function RootLayout({
         </main>
 
         <footer className="border-t border-line/80">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-dim sm:flex-row sm:items-start sm:justify-between sm:px-6">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-dim sm:flex-row sm:items-start sm:justify-between sm:px-6">
+            <div className="flex items-center gap-2 text-ink">
+              <Mark size={18} id="rc-mark-footer" />
+              <span className="font-semibold">{BRAND.name}</span>
+              <span className="text-faint">·</span>
+              <span className="text-dim">{BRAND.tagline}</span>
+            </div>
             <p className="max-w-xl">
               Recompiled distributes open-source port and emulator binaries
               mirrored from each project&apos;s official releases. It never
