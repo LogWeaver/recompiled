@@ -13,13 +13,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Verified, safe, one-click downloads for decompiled and recompiled games. Port binaries only, pinned to upstream releases with published hashes. You bring your own game.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://recompiled.gg"),
   title: {
     default: "Recompiled",
     template: "%s · Recompiled",
   },
-  description:
-    "Verified, safe, one-click downloads for decompiled and recompiled games. Port binaries only, pinned to upstream releases with published hashes. You bring your own game.",
+  description,
+  openGraph: {
+    siteName: "Recompiled",
+    type: "website",
+    url: "https://recompiled.gg",
+    title: "Recompiled",
+    description,
+  },
+  twitter: {
+    card: "summary",
+    title: "Recompiled",
+    description,
+  },
 };
 
 export default function RootLayout({

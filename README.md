@@ -1,6 +1,7 @@
 # Recompiled
 
 **Verified, safe, one-click downloads for decompiled and recompiled games.**
+Lives at [recompiled.gg](https://recompiled.gg).
 
 The decompilation scene is producing native PC ports of classic games at a pace nobody predicted: Ship of Harkinian, 2 Ship 2 Harkinian, Zelda 64: Recompiled, Starship, Spaghetti Kart, Sonic Unleashed Recompiled, Perfect Dark, the RSDK Sonic decomps, LEGO Island, OpenGOAL, and more every month. Each one lives on its own GitHub, ships its own release format, and has its own "where do I put my ROM" ritual. Players bounce between Discord pins, wikis, and sketchy mirror sites.
 
