@@ -86,6 +86,7 @@ async function GameContent({ params }: Props) {
   );
 
   const pageUrl = `${SITE_URL}/games/${game.slug}`;
+  const closedSource = game.project.sourceAccess === "closed";
   const operatingSystems = Array.from(
     new Set((lock?.builds ?? []).map((b) => PLATFORM_LABEL[b.platform])),
   );
@@ -144,10 +145,26 @@ async function GameContent({ params }: Props) {
           <Badge tone={maturityTone[game.project.maturity]}>
             {MATURITY_LABEL[game.project.maturity]}
           </Badge>
+          {closedSource && <Badge tone="warn">Unaudited: closed source</Badge>}
         </div>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
           {game.title}
         </h1>
+        {closedSource && (
+          <div className="mt-4 max-w-3xl rounded-xl border border-warn/30 bg-warn/5 p-4 text-sm">
+            <p className="font-medium text-warn">
+              This project does not publish its source code.
+            </p>
+            <p className="mt-1 text-dim">
+              The download below is still the project&apos;s own release, pinned
+              to a SHA-256 you can check, so you can be sure you have the file
+              they published. What nobody outside the project can do is read
+              what that file does. Treat it the way you would any closed-source
+              program from a community you trust, and keep your own backups of
+              anything it touches.
+            </p>
+          </div>
+        )}
         <p className="mt-2 text-lg text-dim">
           <span className="text-ink">{game.project.name}</span>
           {" · "}originally by {game.originalDeveloper}

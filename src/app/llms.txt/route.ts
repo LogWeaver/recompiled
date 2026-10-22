@@ -34,8 +34,12 @@ export function GET() {
 
   for (const { game, lock } of games) {
     const platforms = Array.from(new Set((lock?.builds ?? []).map((b) => PLATFORM_LABEL[b.platform]))).join(", ");
+    const audit =
+      game.project.sourceAccess === "closed"
+        ? " Closed source: listed with an Unaudited badge; the hash pin applies but the code cannot be reviewed."
+        : "";
     lines.push(
-      `- [${game.title} via ${game.project.name}](${SITE_URL}/games/${game.slug}): ${KIND_LABEL[game.project.kind]} of the ${game.originalYear} ${ORIGIN_LABEL[game.originalPlatform]} game. ${game.tagline} Platforms: ${platforms || "pending"}. Requires: ${game.requirements.map((r) => r.label).join("; ")}.`,
+      `- [${game.title} via ${game.project.name}](${SITE_URL}/games/${game.slug}): ${KIND_LABEL[game.project.kind]} of the ${game.originalYear} ${ORIGIN_LABEL[game.originalPlatform]} game. ${game.tagline} Platforms: ${platforms || "pending"}. Requires: ${game.requirements.map((r) => r.label).join("; ")}.${audit}`,
     );
   }
 
@@ -57,7 +61,7 @@ export function GET() {
     "",
     "## Policy",
     "",
-    "Listed projects are open source, ship no copyrighted game data, firmware or keys, publish releases that can be pinned, and are not subject to a takedown. Patches and ROM hacks are not listed until patch-only, in-browser application against a fingerprinted ROM exists.",
+    "Listed projects ship no copyrighted game data, firmware or keys, require the player's own copy, publish releases that can be pinned, and are not subject to a takedown. Open source is the norm; a closed-source community launcher may be listed with an Unaudited badge, meaning the hash pin applies but the code cannot be reviewed. Patches and ROM hacks are not listed until patch-only, in-browser application against a fingerprinted ROM exists.",
     "",
   );
 

@@ -1,0 +1,46 @@
+{
+  "slug": "halo-3-project-reclaimer",
+  "title": "Halo 3",
+  "originalPlatform": "xbox360",
+  "originalYear": 2007,
+  "originalDeveloper": "Bungie",
+  "project": {
+    "name": "Project Reclaimer",
+    "repo": "ProjectReclaimer/project-reclaimer-releases",
+    "homepage": "https://projectreclaimer.dev",
+    "kind": "launcher",
+    "maturity": "beta",
+    "sourceAccess": "closed"
+  },
+  "tagline": "A free community multiplayer client for Halo 3 that runs from your own Steam copy of the Master Chief Collection, with 64-player custom games, dedicated servers and mod support.",
+  "description": [
+    "Project Reclaimer is a standalone client for Halo 3 multiplayer built on the Master Chief Collection's own files. It lifts the player cap far past the original sixteen, with custom games up to 64 players, runs dedicated servers on Windows and Linux with voting playlists, supports four-player split screen over the internet, and loads mods.",
+    "It includes no game files; every player needs Halo: The Master Chief Collection on Steam with Halo 3 campaign and multiplayer installed. The project publishes only binaries, so it carries an Unaudited badge here: the download is pinned to the hash the project published, but nobody outside the project can review the code. Versions must match between players and servers, so expect to update when the server you play on does."
+  ],
+  "highlights": [
+    "Custom games with up to 64 players",
+    "Dedicated servers on Windows and Linux with voting playlists",
+    "Four-player split screen over the internet",
+    "Mod support",
+    "Publishes SHA-256 sums for every release"
+  ],
+  "requirements": [
+    {
+      "label": "Halo: The Master Chief Collection on Steam, with Halo 3 installed",
+      "description": "Your own Steam copy, with both the Halo 3 campaign and multiplayer components installed. The client reads the game from that installation and ships nothing of its own.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/ProjectReclaimer/project-reclaimer-releases/blob/HEAD/README.md"
+    }
+  ],
+  "setup": [
+    "Install Halo: The Master Chief Collection from Steam and make sure Halo 3 campaign and multiplayer are both installed.",
+    "Download the client executable and confirm its hash matches the one shown here (the project also publishes SHA256SUMS.txt with each release).",
+    "Double-click the client to start the game and browse servers.",
+    "Keep the client on the same version as the servers you play on; a mismatched version cannot join."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^project-reclaimer-client-v.*\\.exe$", "label": "Windows client" },
+    { "platform": "windows", "arch": "x64", "pattern": "^project-reclaimer-dedicated-v.*\\.exe$", "label": "Windows dedicated server" }
+  ],
+  "tags": ["halo", "bungie", "multiplayer", "closed-source", "community-launcher"]
+}

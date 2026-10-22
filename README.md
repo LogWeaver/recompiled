@@ -74,10 +74,17 @@ Mirrors with signed manifests, mod/patch catalogs per game (Ship of Harkinian's 
 
 A project is listed when all of the following hold:
 
-- Source is public under an OSI license or a clearly permissive license, and the project distributes no copyrighted game data.
+- It distributes no copyrighted game data and requires the player's own copy.
 - It produces a playable build (not just a matching decompilation that outputs a ROM).
 - Binaries are published as upstream releases we can pin, or we build them ourselves from a tagged commit in CI (planned).
 - It has not been the subject of a takedown. If one happens, the entry is delisted the same day.
+
+Open source is the norm and is part of what "safe" means. A closed-source
+community launcher (for example Project Reclaimer for Halo 3) may be listed
+when it meets every rule above; its entry sets `project.sourceAccess` to
+`"closed"` and the site shows an **Unaudited** badge on the card, the page and
+in `llms.txt`. The hash pin still applies; the badge says the code cannot be
+reviewed.
 
 **Emulators** are listed under the same rule plus one more: the emulator ships
 no console firmware, BIOS images or decryption keys and does not download

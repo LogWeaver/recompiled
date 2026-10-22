@@ -33,6 +33,8 @@ export const ProjectKind = z.enum([
   "decompilation",
   "static-recompilation",
   "reimplementation",
+  /** A community client or launcher that runs the player's own retail copy. */
+  "launcher",
 ]);
 export type ProjectKind = z.infer<typeof ProjectKind>;
 
@@ -95,6 +97,12 @@ export const Project = z.object({
   license: z.string().optional(),
   kind: ProjectKind,
   maturity: Maturity,
+  /**
+   * "open": source is public and can be reviewed. "closed": only binaries are
+   * published; the hash pin still applies but the site shows an Unaudited
+   * badge because nobody outside the project can read what the binary does.
+   */
+  sourceAccess: z.enum(["open", "closed"]).default("open"),
 });
 export type Project = z.infer<typeof Project>;
 

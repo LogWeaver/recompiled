@@ -28,7 +28,7 @@ const faq = [
   },
   {
     q: "Why is a project missing?",
-    a: "Either it has not been added yet, it produces a ROM rather than a playable build, it ships copyrighted data, its source is not public, or it has been taken down. The listing policy on this page is the full rule.",
+    a: "Either it has not been added yet, it produces a ROM rather than a playable build, it ships copyrighted data, or it has been taken down. Closed-source community launchers can be listed, but carry an Unaudited badge. The listing policy on this page is the full rule.",
   },
 ];
 
@@ -137,11 +137,25 @@ export default function HowItWorks() {
         </h2>
         <p className="mt-3 text-ink/85">A port is listed when all of these hold:</p>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink/85">
-          <li>Its source is public under an open license and it distributes no copyrighted game data.</li>
+          <li>It distributes no copyrighted game data and requires the player&apos;s own copy.</li>
           <li>It produces a playable build, not only a matching decompilation that outputs a ROM.</li>
           <li>It publishes binaries as upstream releases we can pin, or we can build it from a tagged commit.</li>
           <li>It is not the subject of a takedown.</li>
         </ul>
+
+        <h3 className="mt-8 font-medium">Open source, and the Unaudited badge</h3>
+        <p className="mt-2 text-ink/85">
+          Nearly everything here is open source, and that is part of what
+          &quot;safe&quot; means: anyone can read what the program does. A
+          small number of community launchers publish only binaries. They can
+          be listed when they meet every rule above, and they carry an{" "}
+          <span className="rounded-full border border-warn/30 bg-warn/10 px-2 py-0.5 text-xs font-medium text-warn">
+            Unaudited
+          </span>{" "}
+          badge wherever they appear. The hash pin still proves you have the
+          file the project published. The badge is there because nobody
+          outside the project can review it.
+        </p>
 
         <h3 className="mt-8 font-medium">Emulators</h3>
         <p className="mt-2 text-ink/85">

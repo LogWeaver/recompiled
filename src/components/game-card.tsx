@@ -31,9 +31,14 @@ export function GameCard({ game, lock }: CardData) {
         <span>
           {ORIGIN_LABEL[game.originalPlatform]} · {game.originalYear}
         </span>
-        <Badge tone={maturityTone[game.project.maturity]}>
-          {MATURITY_LABEL[game.project.maturity]}
-        </Badge>
+        <span className="flex items-center gap-1.5">
+          {game.project.sourceAccess === "closed" && (
+            <Badge tone="warn">Unaudited</Badge>
+          )}
+          <Badge tone={maturityTone[game.project.maturity]}>
+            {MATURITY_LABEL[game.project.maturity]}
+          </Badge>
+        </span>
       </div>
 
       <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight group-hover:text-accent">

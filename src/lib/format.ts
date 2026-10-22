@@ -25,6 +25,7 @@ export const KIND_LABEL: Record<ProjectKind, string> = {
   decompilation: "Decompilation",
   "static-recompilation": "Static recompilation",
   reimplementation: "Reimplementation",
+  launcher: "Community launcher",
 };
 
 export const MATURITY_LABEL: Record<Maturity, string> = {
