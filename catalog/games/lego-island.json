@@ -1,0 +1,48 @@
+{
+  "slug": "lego-island",
+  "title": "LEGO Island",
+  "originalPlatform": "pc",
+  "originalYear": 1997,
+  "originalDeveloper": "Mindscape",
+  "project": {
+    "name": "isle",
+    "repo": "isledecomp/isle",
+    "license": "LGPL-3.0",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "A byte-matching decompilation of LEGO Island: replace the 1997 executables with rebuilt ones that run on modern Windows.",
+  "description": [
+    "The isle project decompiled LEGO Island so thoroughly that its builds match the retail binaries byte for byte. From that base the team fixes the crashes and compatibility problems that make the original hard to run today, and the code is open for bigger changes.",
+    "The download is just the three rebuilt program files. Everything else comes from your own LEGO Island installation."
+  ],
+  "highlights": [
+    "Matches the original executables byte for byte",
+    "Runs on modern Windows without the original compatibility headaches",
+    "Continuous builds straight from the decompilation",
+    "Open code for mods and fixes"
+  ],
+  "requirements": [
+    {
+      "label": "Your LEGO Island installation",
+      "description": "Install the game from your own CD first. The decompilation targets the English release; the fingerprints identify the original program files it replaces.",
+      "fingerprints": [
+        { "label": "ISLE.EXE (original)", "algorithm": "md5", "value": "f6da12249e03eed1c74810cd23beb9f5" },
+        { "label": "LEGO1.DLL (original)", "algorithm": "md5", "value": "4e2f6d969ea2ef8655ba3fc221a0c8fe" },
+        { "label": "CONFIG.EXE (original)", "algorithm": "md5", "value": "92d958a64a273662c591c88b09100f4a" }
+      ],
+      "fingerprintSource": "https://github.com/isledecomp/isle/blob/HEAD/README.md",
+      "note": "These are MD5 hashes of the retail files, useful for confirming you have the supported English version before replacing them."
+    }
+  ],
+  "setup": [
+    "Install LEGO Island from your CD.",
+    "In the installation folder, back up ISLE.EXE, LEGO1.DLL and CONFIG.EXE.",
+    "Download the three rebuilt files and copy them into the installation folder, replacing the originals.",
+    "Run CONFIG.EXE to set graphics options, then ISLE.EXE to play."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x86", "pattern": "^(ISLE\\.EXE|LEGO1\\.DLL|CONFIG\\.EXE)$", "label": "Windows (replacement file)" }
+  ],
+  "tags": ["lego", "windows-95", "byte-matching", "rolling-builds"]
+}

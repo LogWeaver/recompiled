@@ -1,0 +1,44 @@
+{
+  "slug": "fallout2-ce",
+  "title": "Fallout 2",
+  "originalPlatform": "pc",
+  "originalYear": 1998,
+  "originalDeveloper": "Black Isle Studios",
+  "project": {
+    "name": "Fallout 2 Community Edition",
+    "repo": "alexbatalov/fallout2-ce",
+    "license": "Sustainable Use License",
+    "kind": "reimplementation",
+    "maturity": "stable"
+  },
+  "tagline": "Fallout 2 reverse-engineered into a modern engine: drop one executable into your install and play at any resolution on any OS.",
+  "description": [
+    "Fallout 2 Community Edition is a full reverse engineering of the original executable into portable C++. It plays the original game faithfully while fixing engine bugs and running natively on Windows, macOS, Linux, Android and iOS.",
+    "No game content is included. You copy the Community Edition executable into your own Fallout 2 installation, where it uses the original data files."
+  ],
+  "highlights": [
+    "Native on Windows, macOS, Linux and mobile",
+    "High resolution and widescreen",
+    "Engine bugs fixed while gameplay stays untouched",
+    "Compatible with existing saves and most mods"
+  ],
+  "requirements": [
+    {
+      "label": "Your Fallout 2 installation",
+      "description": "Fallout 2 from GOG, Steam or Epic, installed. The Community Edition uses its master.dat, critter.dat, patch000.dat and data folder.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/alexbatalov/fallout2-ce/blob/HEAD/README.md"
+    }
+  ],
+  "setup": [
+    "Install Fallout 2 from GOG, Steam or Epic.",
+    "Extract the downloaded archive and copy fallout2-ce.exe into your Fallout 2 installation folder.",
+    "Run fallout2-ce.exe instead of the original executable."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^fallout2-ce-windows-x64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^fallout2-ce-macos\\.dmg$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^fallout2-ce-linux-x64\\.tar\\.gz$", "label": "Linux (x64)" }
+  ],
+  "tags": ["fallout", "rpg", "interplay"]
+}

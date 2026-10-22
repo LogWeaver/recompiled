@@ -1,0 +1,48 @@
+{
+  "slug": "spaghetti-kart",
+  "title": "Mario Kart 64",
+  "originalPlatform": "n64",
+  "originalYear": 1996,
+  "originalDeveloper": "Nintendo EAD",
+  "project": {
+    "name": "Spaghetti Kart",
+    "repo": "HarbourMasters/SpaghettiKart",
+    "homepage": "https://harbourmasters.github.io/SpaghettiKart/",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "Mario Kart 64 running natively on PC, from the Harbour Masters, with widescreen and a smooth framerate.",
+  "description": [
+    "Spaghetti Kart is the Harbour Masters port of Mario Kart 64, built from the decompilation. Four-player split screen without the N64 slowdown, widescreen, and the usual Harbour Masters enhancement menu.",
+    "No game data is included. A small tool in the download reads your own US ROM once and writes the asset archive the game runs from."
+  ],
+  "highlights": [
+    "Widescreen and high framerate",
+    "Split screen without the original frame drops",
+    "Modern controller support and remapping"
+  ],
+  "requirements": [
+    {
+      "label": "Mario Kart 64 ROM (US)",
+      "description": "The US release dumped from your own cartridge, in .z64 format. It is the only supported version.",
+      "fingerprints": [
+        { "label": "US", "algorithm": "sha1", "value": "579c48e211ae952530ffc8738709f078d5dd215e" }
+      ],
+      "fingerprintSource": "https://github.com/HarbourMasters/SpaghettiKart/blob/HEAD/README.md",
+      "note": "Hash is SHA-1 of the ROM in .z64 (big-endian) byte order. A .n64 dump must be byte-swapped to .z64 first."
+    }
+  ],
+  "setup": [
+    "Make sure your ROM is in .z64 format.",
+    "Extract every file from the downloaded archive into a folder of your choosing.",
+    "Run Spaghettify.exe (spaghetti.appimage on Linux) and select your US ROM. It generates mk64.o2r next to the executable and the game starts.",
+    "Settings and enhancements are in the in-game menu."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^spaghetti-windows\\.zip$", "label": "Windows (x64)" },
+    { "platform": "macos", "arch": "arm64", "pattern": "^spaghetti-mac-arm64\\.zip$", "label": "macOS (Apple silicon)" },
+    { "platform": "macos", "arch": "x64", "pattern": "^spaghetti-mac-intel-x64\\.zip$", "label": "macOS (Intel)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^spaghetti-linux\\.zip$", "label": "Linux (x64)" }
+  ],
+  "tags": ["mario-kart", "nintendo", "harbour-masters", "racing", "multiplayer"]
+}

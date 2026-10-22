@@ -1,0 +1,47 @@
+{
+  "slug": "2-ship-2-harkinian",
+  "repo": "2ship2harkinian/2ship2harkinian",
+  "repoUrl": "https://github.com/2ship2harkinian/2ship2harkinian",
+  "license": "CC0-1.0",
+  "stars": 2359,
+  "checkedAt": "2026-10-22T01:53:10.153Z",
+  "release": {
+    "tag": "5.0.1",
+    "name": "Battler Bravo 5.0.1",
+    "publishedAt": "2026-08-25T17:54:43Z",
+    "url": "https://github.com/2ship2harkinian/2ship2harkinian/releases/tag/5.0.1",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "2Ship-Battler-Bravo-Win64.zip",
+      "url": "https://github.com/2ship2harkinian/2ship2harkinian/releases/download/5.0.1/2Ship-Battler-Bravo-Win64.zip",
+      "size": 44976935,
+      "sha256": "a46664a01623ad5d7cc82d29a9889699f6a98c9501c7a959a089f34380c1f078",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS",
+      "assetName": "2Ship-Battler-Bravo-Mac.zip",
+      "url": "https://github.com/2ship2harkinian/2ship2harkinian/releases/download/5.0.1/2Ship-Battler-Bravo-Mac.zip",
+      "size": 26742222,
+      "sha256": "b6019b4339d06ce0a476299a5be7b35629dff2fb779acb3da219da3cfcf1f84a",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "2Ship-Battler-Bravo-Linux.zip",
+      "url": "https://github.com/2ship2harkinian/2ship2harkinian/releases/download/5.0.1/2Ship-Battler-Bravo-Linux.zip",
+      "size": 16262941,
+      "sha256": "6cdd4fe06f3f9b095e99c86fef70b9265cc921fb6faa7ba1e18e94e90ed0b345",
+      "hashSource": "github-digest"
+    }
+  ]
+}

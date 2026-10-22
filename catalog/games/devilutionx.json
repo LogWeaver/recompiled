@@ -1,0 +1,44 @@
+{
+  "slug": "devilutionx",
+  "title": "Diablo",
+  "originalPlatform": "pc",
+  "originalYear": 1996,
+  "originalDeveloper": "Blizzard North",
+  "project": {
+    "name": "DevilutionX",
+    "repo": "diasurgical/DevilutionX",
+    "license": "Sustainable Use License",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "The original Diablo and Hellfire, reconstructed from the executable and running on everything from modern PCs to handhelds.",
+  "description": [
+    "DevilutionX grew out of Devilution, a reverse-engineered reconstruction of the Diablo source code. It runs the original game and the Hellfire expansion at modern resolutions with controller support, quality-of-life fixes and working multiplayer, on more platforms than any other project in this catalog.",
+    "No game content is included. You copy the data file from your own Diablo CD or digital copy into the folder. The free shareware data file also works for the demo content."
+  ],
+  "highlights": [
+    "Diablo and Hellfire",
+    "Any resolution, upscaling and controller support",
+    "Working multiplayer across platforms",
+    "Dozens of supported platforms including Steam Deck and Switch"
+  ],
+  "requirements": [
+    {
+      "label": "DIABDAT.MPQ from your copy of Diablo",
+      "description": "On the original CD, or extractable from the GOG or Battle.net installation. For Hellfire, copy the hellfire MPQ files too. The shareware spawn.mpq works for the demo portion.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/diasurgical/DevilutionX/blob/HEAD/README.md"
+    }
+  ],
+  "setup": [
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Copy DIABDAT.MPQ from your CD or Diablo installation into that folder.",
+    "Run devilutionx.exe (or the matching binary on macOS and Linux)."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^devilutionx-windows-x86_64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^devilutionx-macOS-universal\\.dmg$", "label": "macOS (Universal)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^devilutionx-linux-x86_64\\.appimage$", "label": "Linux AppImage (x64)" }
+  ],
+  "tags": ["diablo", "blizzard", "arpg", "multiplayer"]
+}

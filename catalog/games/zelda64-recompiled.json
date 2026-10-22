@@ -1,0 +1,51 @@
+{
+  "slug": "zelda64-recompiled",
+  "title": "The Legend of Zelda: Majora's Mask",
+  "originalPlatform": "n64",
+  "originalYear": 2000,
+  "originalDeveloper": "Nintendo EAD",
+  "project": {
+    "name": "Zelda 64: Recompiled",
+    "repo": "Zelda64Recomp/Zelda64Recomp",
+    "license": "GPL-3.0",
+    "kind": "static-recompilation",
+    "maturity": "stable"
+  },
+  "tagline": "Majora's Mask statically recompiled for PC: point it at your ROM and play at any framerate with every N64 effect intact.",
+  "description": [
+    "Zelda 64: Recompiled is the project that introduced static recompilation to the N64 scene. Instead of hand-decompiling the game, the N64 machine code is translated to C and compiled natively, then paired with the RT64 renderer so framebuffer effects, the Lens of Truth and the grayscale cutscenes all look exactly as they did on hardware.",
+    "There is no extraction step. The download is the complete port; you select your North American ROM from the main menu and the game loads assets from it directly."
+  ],
+  "highlights": [
+    "Every N64 graphical effect rendered accurately through RT64",
+    "Runs at your monitor refresh rate; framerate does not affect gameplay",
+    "Widescreen, gyro aiming and dual-analog camera",
+    "Autosave and instant load times",
+    "Steam Deck ready"
+  ],
+  "requirements": [
+    {
+      "label": "Majora's Mask ROM (North American)",
+      "description": "The NTSC-U Nintendo 64 release, dumped from your own cartridge. Other regions are not supported yet.",
+      "fingerprints": [
+        { "label": "NTSC-U 1.0", "algorithm": "sha1", "value": "d6133ace5afaa0882cf214cf88daba39e266c078" }
+      ],
+      "fingerprintSource": "https://github.com/Zelda64Recomp/Zelda64Recomp/blob/HEAD/BUILDING.md",
+      "note": "Hash is SHA-1 of the ROM in .z64 (big-endian) byte order."
+    }
+  ],
+  "setup": [
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Run Zelda64Recompiled.exe (or the matching binary on macOS and Linux).",
+    "In the main menu choose your ROM. It is read in place; nothing is extracted.",
+    "Open the in-game menu to set graphics, controls and framerate."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "-Windows\\.zip$", "label": "Windows (x64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "-macOS\\.zip$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "-Linux-X64\\.zip$", "label": "Linux (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "-Linux-ARM64\\.zip$", "label": "Linux (ARM64)" },
+    { "platform": "linux", "arch": "x64", "pattern": "-Linux-Flatpak-X64\\.zip$", "label": "Linux Flatpak (x64)" }
+  ],
+  "tags": ["zelda", "nintendo", "recomp", "n64recomp"]
+}

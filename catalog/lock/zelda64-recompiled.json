@@ -1,0 +1,67 @@
+{
+  "slug": "zelda64-recompiled",
+  "repo": "Zelda64Recomp/Zelda64Recomp",
+  "repoUrl": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+  "license": "GPL-3.0",
+  "stars": 7496,
+  "checkedAt": "2026-10-22T01:55:35.873Z",
+  "release": {
+    "tag": "v1.2.2",
+    "name": "v1.2.2",
+    "publishedAt": "2025-08-27T00:58:35Z",
+    "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "Zelda64Recompiled-v1.2.2-Windows.zip",
+      "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-Windows.zip",
+      "size": 28940501,
+      "sha256": "d02b95f1cf5e4d44d6587fa6136c6db521f61aa41ba8700c05f91bea8b0a26d0",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS",
+      "assetName": "Zelda64Recompiled-v1.2.2-macOS.zip",
+      "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-macOS.zip",
+      "size": 32315959,
+      "sha256": "f369815d7ba2a1139a6fab8a0aa51c52e5f064dcfcce649eb888fdef9f648689",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "Zelda64Recompiled-v1.2.2-Linux-X64.zip",
+      "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-Linux-X64.zip",
+      "size": 18638525,
+      "sha256": "de8b19cdb4e3ad0c10fd6d8127f7a6cc2a9eba106d89c753439178b718887c42",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "label": "Linux (ARM64)",
+      "assetName": "Zelda64Recompiled-v1.2.2-Linux-ARM64.zip",
+      "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-Linux-ARM64.zip",
+      "size": 19228944,
+      "sha256": "2e49b96aced578363065e1764ca96eaa5590cb6f7e80efd10e8ce1a08462b933",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux Flatpak (x64)",
+      "assetName": "Zelda64Recompiled-v1.2.2-Linux-Flatpak-X64.zip",
+      "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-Linux-Flatpak-X64.zip",
+      "size": 13024507,
+      "sha256": "79efc38a5469d524b09c024f97509a3ff0c61466db4a74630c112f4901804e10",
+      "hashSource": "github-digest"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "opengoal",
+  "title": "Jak and Daxter: The Precursor Legacy",
+  "originalPlatform": "ps2",
+  "originalYear": 2001,
+  "originalDeveloper": "Naughty Dog",
+  "project": {
+    "name": "OpenGOAL",
+    "repo": "open-goal/launcher",
+    "homepage": "https://opengoal.dev",
+    "license": "ISC",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "Jak and Daxter (and Jak II) decompiled from GOAL, Naughty Dog's own Lisp dialect, and rebuilt as a native PC game with a one-click launcher.",
+  "description": [
+    "OpenGOAL is one of the most ambitious decompilations in the scene. Naughty Dog wrote the Jak games in GOAL, a custom Lisp, so the team had to rebuild the compiler itself before they could rebuild the games. Jak and Daxter and Jak II are complete; Jak 3 is in progress.",
+    "The OpenGOAL Launcher is the easy path: install it, point it at an ISO of your own disc, and it extracts the assets, compiles the game and keeps it updated. The launcher contains no game data."
+  ],
+  "highlights": [
+    "Jak and Daxter and Jak II fully playable",
+    "Native resolution, widescreen and high framerate",
+    "Mod support with texture replacement and custom levels",
+    "The launcher handles extraction, compilation and updates"
+  ],
+  "requirements": [
+    {
+      "label": "An ISO of your Jak and Daxter disc",
+      "description": "Dumped from your own PlayStation 2 copy. The NTSC-U black label release is the best supported. Jak II needs its own ISO.",
+      "fingerprints": [],
+      "fingerprintSource": "https://opengoal.dev/docs/usage/installation/",
+      "note": "The launcher validates the ISO itself and tells you which release it recognised."
+    }
+  ],
+  "setup": [
+    "Install the OpenGOAL Launcher.",
+    "Open it, choose the game, and click Install.",
+    "Select your ISO when asked. Extraction and compilation take a few minutes.",
+    "Click Play. The launcher offers updates as new versions ship."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^OpenGOAL-Launcher_.*_x64_en-US\\.msi$", "label": "Windows installer (x64)" },
+    { "platform": "macos", "arch": "arm64", "pattern": "^OpenGOAL-Launcher_.*_aarch64\\.dmg$", "label": "macOS (Apple silicon)" },
+    { "platform": "macos", "arch": "x64", "pattern": "^OpenGOAL-Launcher_.*_x64\\.dmg$", "label": "macOS (Intel)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^OpenGOAL-Launcher_.*_amd64\\.AppImage$", "label": "Linux AppImage (x64)" }
+  ],
+  "tags": ["jak-and-daxter", "naughty-dog", "ps2", "mods"]
+}

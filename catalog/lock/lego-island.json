@@ -1,0 +1,47 @@
+{
+  "slug": "lego-island",
+  "repo": "isledecomp/isle",
+  "repoUrl": "https://github.com/isledecomp/isle",
+  "license": "LGPL-3.0",
+  "stars": 3497,
+  "checkedAt": "2026-10-22T01:53:19.775Z",
+  "release": {
+    "tag": "continuous",
+    "name": "Continuous build",
+    "publishedAt": "2026-09-18T23:29:27Z",
+    "url": "https://github.com/isledecomp/isle/releases/tag/continuous",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows (replacement file)",
+      "assetName": "CONFIG.EXE",
+      "url": "https://github.com/isledecomp/isle/releases/download/continuous/CONFIG.EXE",
+      "size": 95744,
+      "sha256": "864766d024d78330fed5e1f6efb2faf815f1b1c3405713a9718059dc9a54e52c",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows (replacement file)",
+      "assetName": "ISLE.EXE",
+      "url": "https://github.com/isledecomp/isle/releases/download/continuous/ISLE.EXE",
+      "size": 86528,
+      "sha256": "5cf57c284973fce9d14f5677a2e4435fd989c5e938970764d00c8932ed5128ca",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows (replacement file)",
+      "assetName": "LEGO1.DLL",
+      "url": "https://github.com/isledecomp/isle/releases/download/continuous/LEGO1.DLL",
+      "size": 1135616,
+      "sha256": "14645225bbe81212e9bc1919cd8a692b81b8622abb6561280d99b0fc4151ce17",
+      "hashSource": "github-digest"
+    }
+  ]
+}

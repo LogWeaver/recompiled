@@ -1,0 +1,67 @@
+{
+  "slug": "perfect-dark",
+  "repo": "perfect-dark-pc-port/perfect_dark",
+  "repoUrl": "https://github.com/perfect-dark-pc-port/perfect_dark",
+  "license": "MIT",
+  "stars": 2071,
+  "checkedAt": "2026-10-22T01:53:20.512Z",
+  "release": {
+    "tag": "ci-dev-build",
+    "name": "Latest automatic build (port branch)",
+    "publishedAt": "2024-05-14T09:41:23Z",
+    "url": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/tag/ci-dev-build",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "pd-x86_64-windows.zip",
+      "url": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/download/ci-dev-build/pd-x86_64-windows.zip",
+      "size": 25739820,
+      "sha256": "56e6a2f8bad36bd90f0d396c1d525b953adcc1a20157f594b90a7530d58258d3",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows (32-bit)",
+      "assetName": "pd-i686-windows.zip",
+      "url": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/download/ci-dev-build/pd-i686-windows.zip",
+      "size": 25147137,
+      "sha256": "685eb52755e4f71269a1af7ccc76f5f5921c211a4624572e3e0b91bd0afe4ab7",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "arm64",
+      "label": "macOS (Apple silicon)",
+      "assetName": "pd-arm64-osx.tar.xz",
+      "url": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/download/ci-dev-build/pd-arm64-osx.tar.xz",
+      "size": 3500000,
+      "sha256": "36a649bc011031286b65260a60bbb5317eb2d938371ff7ed63a3a40bef2ecbe2",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "x64",
+      "label": "macOS (Intel)",
+      "assetName": "pd-x86_64-osx.tar.xz",
+      "url": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/download/ci-dev-build/pd-x86_64-osx.tar.xz",
+      "size": 2905352,
+      "sha256": "6f684e8946370d39e6d7bba2da693f695faa865789ee160848311211801fa9dd",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "pd-x86_64-linux.tar.gz",
+      "url": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/download/ci-dev-build/pd-x86_64-linux.tar.gz",
+      "size": 22213594,
+      "sha256": "0f28fd59b488e0a919aae4350083059faebd462fce52df7bfdc9a4aec26f92ae",
+      "hashSource": "github-digest"
+    }
+  ]
+}

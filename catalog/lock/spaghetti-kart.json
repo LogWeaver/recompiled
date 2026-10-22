@@ -1,0 +1,57 @@
+{
+  "slug": "spaghetti-kart",
+  "repo": "HarbourMasters/SpaghettiKart",
+  "repoUrl": "https://github.com/HarbourMasters/SpaghettiKart",
+  "license": null,
+  "stars": 2436,
+  "checkedAt": "2026-10-22T01:54:59.891Z",
+  "release": {
+    "tag": "1.0.0",
+    "name": "Bolognese Alfa 1.0.0",
+    "publishedAt": "2026-02-25T02:26:04Z",
+    "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/tag/1.0.0",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "spaghetti-windows.zip",
+      "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/download/1.0.0/spaghetti-windows.zip",
+      "size": 7806456,
+      "sha256": "bf7bd7cdb5f412c7b370af92949b9431ce7503968631f8cacd607933fb32aff3",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "arm64",
+      "label": "macOS (Apple silicon)",
+      "assetName": "spaghetti-mac-arm64.zip",
+      "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/download/1.0.0/spaghetti-mac-arm64.zip",
+      "size": 7542558,
+      "sha256": "d40314ed0cd8932c359239fb6dcd8554d4dd48e85be3c460c044004a88a03e80",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "x64",
+      "label": "macOS (Intel)",
+      "assetName": "spaghetti-mac-intel-x64.zip",
+      "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/download/1.0.0/spaghetti-mac-intel-x64.zip",
+      "size": 7858520,
+      "sha256": "6ca0cf6747cf3081a65a7324a6c0c891be75465966fa4872fb57f9e58966cd90",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "spaghetti-linux.zip",
+      "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/download/1.0.0/spaghetti-linux.zip",
+      "size": 12395451,
+      "sha256": "54e249bd4aa71e55c63239c9c1c0eb522b07497d85f2ede193907059e4de250c",
+      "hashSource": "github-digest"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Recompiled",
+    template: "%s · Recompiled",
+  },
+  description:
+    "Verified, safe, one-click downloads for decompiled and recompiled games. Port binaries only, pinned to upstream releases with published hashes. You bring your own game.",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">
+        <header className="sticky top-0 z-20 border-b border-line/80 bg-canvas/80 backdrop-blur">
+          <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-semibold tracking-tight"
+            >
+              <span
+                aria-hidden
+                className="inline-block h-5 w-5 rounded-sm bg-gradient-to-br from-accent to-accent-2 shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset]"
+              />
+              Recompiled
+            </Link>
+            <nav className="flex items-center gap-1 text-sm text-dim">
+              <Link
+                href="/"
+                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
+              >
+                Catalog
+              </Link>
+              <Link
+                href="/verify"
+                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
+              >
+                Verify a download
+              </Link>
+              <Link
+                href="/how-it-works"
+                className="rounded-md px-3 py-1.5 hover:bg-panel-2 hover:text-ink"
+              >
+                How it works
+              </Link>
+            </nav>
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+          {children}
+        </main>
+
+        <footer className="border-t border-line/80">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-dim sm:flex-row sm:items-start sm:justify-between sm:px-6">
+            <p className="max-w-xl">
+              Recompiled distributes open-source port binaries mirrored from
+              each project&apos;s official releases. It never hosts ROMs, discs
+              or extracted game assets and never links to them. You need your
+              own copy of every game listed here.
+            </p>
+            <p className="shrink-0 text-faint">
+              Not affiliated with any game publisher or upstream project.
+            </p>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

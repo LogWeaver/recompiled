@@ -1,0 +1,53 @@
+{
+  "slug": "perfect-dark",
+  "title": "Perfect Dark",
+  "originalPlatform": "n64",
+  "originalYear": 2000,
+  "originalDeveloper": "Rare",
+  "project": {
+    "name": "Perfect Dark PC port",
+    "repo": "perfect-dark-pc-port/perfect_dark",
+    "license": "MIT",
+    "kind": "decompilation",
+    "maturity": "beta"
+  },
+  "tagline": "Rare's N64 shooter rebuilt for modern PCs from the decompilation, with mouse look, widescreen and a high framerate.",
+  "description": [
+    "The Perfect Dark PC port compiles the n64decomp project for modern platforms. It plays like Perfect Dark was always meant to: proper mouse and keyboard, widescreen, and a framerate the original hardware could never reach, with the campaign, co-op, counter-op and multiplayer all intact.",
+    "Builds are published continuously from the development branch. The download contains no game data; you drop your own ROM into a folder next to the executable."
+  ],
+  "highlights": [
+    "Mouse look and modern FPS controls",
+    "Widescreen and high framerate",
+    "Campaign, co-op, counter-op and split screen",
+    "Rolling builds straight from upstream development"
+  ],
+  "requirements": [
+    {
+      "label": "Perfect Dark ROM",
+      "description": "A ROM dumped from your own cartridge. The NTSC US 1.1 (ntsc-final) release is the primary target; US 1.0, JPN and PAL work with their matching executables.",
+      "fingerprints": [
+        { "label": "ntsc-final (US 1.1 / Rev 1)", "algorithm": "md5", "value": "e03b088b6ac9e0080440efed07c1e40f" },
+        { "label": "ntsc-1.0 (US 1.0)", "algorithm": "md5", "value": "7f4171b0c8d17815be37913f535e4e93" },
+        { "label": "jpn-final", "algorithm": "md5", "value": "538d2b75945eae069b29c46193e74790" },
+        { "label": "pal-final", "algorithm": "md5", "value": "d9b5cd305d228424891ce38e71bc9213" }
+      ],
+      "fingerprintSource": "https://github.com/perfect-dark-pc-port/perfect_dark/blob/HEAD/README.md",
+      "note": "Hashes are MD5 of the ROM in .z64 (big-endian) byte order."
+    }
+  ],
+  "setup": [
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Create a folder named data next to the pd executable (pd.x86_64.exe on 64-bit Windows) if it is not already there.",
+    "Copy your NTSC ROM into it and name the file pd.ntsc-final.z64.",
+    "Run the pd executable. For a PAL or JPN ROM, name it pd.pal-final.z64 or pd.jpn-final.z64 and run the pd.pal or pd.jpn executable instead."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^pd-x86_64-windows\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "x86", "pattern": "^pd-i686-windows\\.zip$", "label": "Windows (32-bit)" },
+    { "platform": "macos", "arch": "arm64", "pattern": "^pd-arm64-osx\\.tar\\.xz$", "label": "macOS (Apple silicon)" },
+    { "platform": "macos", "arch": "x64", "pattern": "^pd-x86_64-osx\\.tar\\.xz$", "label": "macOS (Intel)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^pd-x86_64-linux\\.tar\\.gz$", "label": "Linux (x64)" }
+  ],
+  "tags": ["rare", "fps", "multiplayer", "rolling-builds"]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "fallout2-ce",
+  "repo": "alexbatalov/fallout2-ce",
+  "repoUrl": "https://github.com/alexbatalov/fallout2-ce",
+  "license": "Other",
+  "stars": 2470,
+  "checkedAt": "2026-10-22T01:53:19.326Z",
+  "release": {
+    "tag": "v1.3.0",
+    "name": "April 2024 (version 1.3)",
+    "publishedAt": "2024-04-21T10:16:02Z",
+    "url": "https://github.com/alexbatalov/fallout2-ce/releases/tag/v1.3.0",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "fallout2-ce-windows-x64.zip",
+      "url": "https://github.com/alexbatalov/fallout2-ce/releases/download/v1.3.0/fallout2-ce-windows-x64.zip",
+      "size": 1407974,
+      "sha256": "44d47c87e19e8a9508e4ebe89be915f2fdff4a0b2b78c3b9dbad9fe8a89e8f8b",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS",
+      "assetName": "fallout2-ce-macos.dmg",
+      "url": "https://github.com/alexbatalov/fallout2-ce/releases/download/v1.3.0/fallout2-ce-macos.dmg",
+      "size": 4910819,
+      "sha256": "a1687701c8a482e57ac41acb798da8706c509fca75944466a55eaf00c53a7db3",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "fallout2-ce-linux-x64.tar.gz",
+      "url": "https://github.com/alexbatalov/fallout2-ce/releases/download/v1.3.0/fallout2-ce-linux-x64.tar.gz",
+      "size": 5360178,
+      "sha256": "6d7fcd57e07bdb135538179b89c28bf386d24408b2f03e67048bd6ed527a0899",
+      "hashSource": "downloaded"
+    }
+  ]
+}

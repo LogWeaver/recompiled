@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  --color-canvas: #0a0c11;
+  --color-panel: #11141c;
+  --color-panel-2: #181c27;
+  --color-line: #242938;
+  --color-line-2: #2f3647;
+  --color-ink: #e9ecf3;
+  --color-dim: #8e97ab;
+  --color-faint: #5d667a;
+  --color-accent: #8da2ff;
+  --color-accent-2: #5f7bff;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-canvas);
+}
+
+body {
+  background:
+    radial-gradient(
+      1200px 600px at 50% -200px,
+      rgba(95, 123, 255, 0.14),
+      transparent 60%
+    ),
+    var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(141, 162, 255, 0.35);
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent-2 px-4 py-2 text-sm font-medium text-white transition hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm text-dim transition hover:border-line-2 hover:text-ink;
+  }
+  .chip {
+    @apply rounded-full border border-line px-3 py-1 text-xs text-dim transition hover:border-line-2 hover:text-ink;
+  }
+  .chip-active {
+    @apply border-accent/60 bg-accent/10 text-ink;
+  }
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hash {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.01em;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.4s ease-out both;
+}

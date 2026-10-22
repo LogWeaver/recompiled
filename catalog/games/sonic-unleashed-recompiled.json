@@ -1,0 +1,46 @@
+{
+  "slug": "sonic-unleashed-recompiled",
+  "title": "Sonic Unleashed",
+  "originalPlatform": "xbox360",
+  "originalYear": 2008,
+  "originalDeveloper": "Sonic Team",
+  "project": {
+    "name": "Unleashed Recompiled",
+    "repo": "hedge-dev/UnleashedRecomp",
+    "license": "GPL-3.0",
+    "kind": "static-recompilation",
+    "maturity": "stable"
+  },
+  "tagline": "The Xbox 360 version of Sonic Unleashed statically recompiled into a native PC game, with a guided installer that reads your own copy.",
+  "description": [
+    "Unleashed Recompiled is the first Xbox 360 static recompilation to reach players. The 360 executable is translated to C and compiled for PC, then paired with a rebuilt renderer that was checked frame by frame against original hardware. The result is Sonic Unleashed at any resolution and framerate, with a brand-new options menu designed in the style of the game.",
+    "No game data is included. The built-in installation wizard asks for the files from your own Xbox 360 copy, checks their integrity, and installs the game."
+  ],
+  "highlights": [
+    "Native PC performance at any resolution and framerate",
+    "Visuals matched against original hardware",
+    "New options menu in the style of the original game",
+    "Guided installer with integrity checks",
+    "Mod support through the Hedge Mod Manager ecosystem"
+  ],
+  "requirements": [
+    {
+      "label": "Your Xbox 360 copy of Sonic Unleashed",
+      "description": "The game dumped from your own retail disc or digital purchase, plus its title update. The DLC packs are optional. The project publishes a step-by-step guide to dumping these from an Xbox 360.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/hedge-dev/UnleashedRecomp/blob/HEAD/README.md",
+      "note": "The installer verifies the files itself, so no manual hash check is needed."
+    }
+  ],
+  "setup": [
+    "Follow the upstream guide to dump the game, title update and any DLC from your Xbox 360.",
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Run UnleashedRecomp.exe. The installation wizard asks for your dumped files and verifies them.",
+    "Play. Options are available from the title screen and pause menu."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^UnleashedRecomp-Windows\\.zip$", "label": "Windows (x64)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^UnleashedRecomp-Flatpak\\.zip$", "label": "Linux Flatpak (x64)" }
+  ],
+  "tags": ["sonic", "sega", "recomp", "xenonrecomp"]
+}

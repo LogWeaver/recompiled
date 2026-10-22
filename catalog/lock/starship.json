@@ -1,0 +1,37 @@
+{
+  "slug": "starship",
+  "repo": "HarbourMasters/Starship",
+  "repoUrl": "https://github.com/HarbourMasters/Starship",
+  "license": "CC0-1.0",
+  "stars": 2111,
+  "checkedAt": "2026-10-22T01:55:35.164Z",
+  "release": {
+    "tag": "v2.0.0",
+    "name": "Starship - Barnard Alfa",
+    "publishedAt": "2025-05-25T03:43:32Z",
+    "url": "https://github.com/HarbourMasters/Starship/releases/tag/v2.0.0",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "Starship-Barnard-Alfa-Windows.zip",
+      "url": "https://github.com/HarbourMasters/Starship/releases/download/v2.0.0/Starship-Barnard-Alfa-Windows.zip",
+      "size": 4218590,
+      "sha256": "42444eeccda0406cb40826ebce0b6f7a46338a9dc25c8e9d9a536807d504ae6a",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "Starship-Barnard-Alfa-Linux.zip",
+      "url": "https://github.com/HarbourMasters/Starship/releases/download/v2.0.0/Starship-Barnard-Alfa-Linux.zip",
+      "size": 79980135,
+      "sha256": "85dd03d3ad8abd881aa3aa2b49ded336627b44b8ac8333e3c41b5bf7c4336289",
+      "hashSource": "downloaded"
+    }
+  ]
+}

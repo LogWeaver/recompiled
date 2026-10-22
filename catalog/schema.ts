@@ -1,0 +1,162 @@
+import { z } from "zod";
+
+/**
+ * Catalog schema.
+ *
+ * `catalog/games/*.json` are hand-maintained descriptions of each port:
+ * what the game is, which upstream project produces it, which game data the
+ * player must already own, and how to recognise upstream release assets.
+ *
+ * `catalog/lock/*.json` are machine-written by `scripts/verify-releases.ts`:
+ * the pinned upstream release and the SHA-256 of every build we advertise.
+ * The site only ever serves hashes from the lockfile.
+ */
+
+export const Platform = z.enum(["windows", "macos", "linux"]);
+export type Platform = z.infer<typeof Platform>;
+
+export const Arch = z.enum(["x64", "arm64", "x86", "universal"]);
+export type Arch = z.infer<typeof Arch>;
+
+export const OriginPlatform = z.enum([
+  "n64",
+  "ps1",
+  "ps2",
+  "xbox360",
+  "pc",
+  "genesis",
+  "gba",
+]);
+export type OriginPlatform = z.infer<typeof OriginPlatform>;
+
+export const ProjectKind = z.enum([
+  "decompilation",
+  "static-recompilation",
+  "reimplementation",
+]);
+export type ProjectKind = z.infer<typeof ProjectKind>;
+
+export const Maturity = z.enum(["stable", "beta", "in-development"]);
+export type Maturity = z.infer<typeof Maturity>;
+
+export const HashAlgorithm = z.enum(["sha1", "sha256", "md5"]);
+export type HashAlgorithm = z.infer<typeof HashAlgorithm>;
+
+const hex = z.string().regex(/^[0-9a-f]+$/, "hash must be lowercase hex");
+
+/** A known-good fingerprint of a file the player must supply. */
+export const Fingerprint = z.object({
+  label: z.string().min(1),
+  algorithm: HashAlgorithm,
+  value: hex,
+});
+export type Fingerprint = z.infer<typeof Fingerprint>;
+
+/** Something the player must already own for this port to work. */
+export const RequiredFile = z.object({
+  label: z.string().min(1),
+  description: z.string().min(1),
+  /** Empty when upstream does not publish fingerprints. */
+  fingerprints: z.array(Fingerprint).default([]),
+  /** Where the fingerprints were taken from, so they can be re-checked. */
+  fingerprintSource: z.string().url().optional(),
+  /** Anything the player should know when checking by hand. */
+  note: z.string().optional(),
+});
+export type RequiredFile = z.infer<typeof RequiredFile>;
+
+/** How to recognise a release asset for a platform. */
+export const AssetRule = z.object({
+  platform: Platform,
+  arch: Arch.optional(),
+  /** JavaScript regular expression tested against the asset file name. */
+  pattern: z.string().min(1),
+  /** Shown to players, e.g. "Windows (x64)" or "Linux AppImage". */
+  label: z.string().optional(),
+});
+export type AssetRule = z.infer<typeof AssetRule>;
+
+export const ReleaseChannel = z.discriminatedUnion("channel", [
+  /** The newest non-prerelease release. */
+  z.object({ channel: z.literal("latest") }),
+  /** The newest release including prereleases. */
+  z.object({ channel: z.literal("prerelease") }),
+  /** A fixed tag, for projects that publish rolling builds under one tag. */
+  z.object({ channel: z.literal("tag"), tag: z.string().min(1) }),
+]);
+export type ReleaseChannel = z.infer<typeof ReleaseChannel>;
+
+export const Project = z.object({
+  name: z.string().min(1),
+  /** "owner/name" on GitHub. Renames are followed and recorded in the lock. */
+  repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, "expected owner/name"),
+  homepage: z.string().url().optional(),
+  /** SPDX id or a short description such as "Sustainable Use License". */
+  license: z.string().optional(),
+  kind: ProjectKind,
+  maturity: Maturity,
+});
+export type Project = z.infer<typeof Project>;
+
+export const Game = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  title: z.string().min(1),
+  originalPlatform: OriginPlatform,
+  originalYear: z.number().int().min(1970).max(2100),
+  originalDeveloper: z.string().min(1),
+  project: Project,
+  /** One sentence shown on cards. */
+  tagline: z.string().min(1),
+  /** A few short paragraphs. */
+  description: z.array(z.string().min(1)).min(1),
+  highlights: z.array(z.string().min(1)).default([]),
+  requirements: z.array(RequiredFile).min(1),
+  /** Plain-language steps from "downloaded the archive" to "playing". */
+  setup: z.array(z.string().min(1)).min(1),
+  assets: z.array(AssetRule).min(1),
+  release: ReleaseChannel.default({ channel: "latest" }),
+  tags: z.array(z.string().min(1)).default([]),
+});
+export type Game = z.infer<typeof Game>;
+
+export const HashSource = z.enum([
+  /** GitHub published the digest alongside the asset. */
+  "github-digest",
+  /** We downloaded the asset and hashed it ourselves. */
+  "downloaded",
+  /** No digest available and download was skipped. Not shown as verified. */
+  "unavailable",
+]);
+export type HashSource = z.infer<typeof HashSource>;
+
+export const Build = z.object({
+  platform: Platform,
+  arch: Arch.optional(),
+  label: z.string().optional(),
+  assetName: z.string().min(1),
+  url: z.string().url(),
+  size: z.number().int().nonnegative(),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable(),
+  hashSource: HashSource,
+});
+export type Build = z.infer<typeof Build>;
+
+export const Lock = z.object({
+  slug: Game.shape.slug,
+  /** Resolved "owner/name" after following GitHub renames. */
+  repo: Project.shape.repo,
+  repoUrl: z.string().url(),
+  /** The license GitHub detects on the upstream repo, if any. */
+  license: z.string().nullable(),
+  stars: z.number().int().nonnegative(),
+  checkedAt: z.string().datetime(),
+  release: z.object({
+    tag: z.string().min(1),
+    name: z.string().nullable(),
+    publishedAt: z.string().datetime().nullable(),
+    url: z.string().url(),
+    prerelease: z.boolean(),
+  }),
+  builds: z.array(Build),
+});
+export type Lock = z.infer<typeof Lock>;

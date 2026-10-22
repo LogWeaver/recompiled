@@ -1,0 +1,47 @@
+{
+  "slug": "sonic-mania",
+  "repo": "RSDKModding/Sonic-Mania-Decompilation",
+  "repoUrl": "https://github.com/RSDKModding/Sonic-Mania-Decompilation",
+  "license": "Other",
+  "stars": 821,
+  "checkedAt": "2026-10-22T01:53:38.317Z",
+  "release": {
+    "tag": "v1.1.1",
+    "name": "v1.1.1",
+    "publishedAt": "2025-11-01T23:53:19Z",
+    "url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/releases/tag/v1.1.1",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "mania-windows-x64.zip",
+      "url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/releases/download/v1.1.1/mania-windows-x64.zip",
+      "size": 2944446,
+      "sha256": "7a0698087e3ffdb1eff2e4f8dfe8b17bdfcef879cf07dc2a9294d241bbdcc356",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows (32-bit)",
+      "assetName": "mania-windows.zip",
+      "url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/releases/download/v1.1.1/mania-windows.zip",
+      "size": 2218492,
+      "sha256": "b0587fc03d750a12f581d553f765f6d238fca53ebbdb0da750cd8008af9d00e7",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "mania-linux.zip",
+      "url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/releases/download/v1.1.1/mania-linux.zip",
+      "size": 3700618,
+      "sha256": "de4b3400602f60e9a90102a5ef8478e399cd43610ae9abb25ee120c881352176",
+      "hashSource": "github-digest"
+    }
+  ]
+}

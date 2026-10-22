@@ -1,0 +1,47 @@
+{
+  "slug": "devilutionx",
+  "repo": "diasurgical/DevilutionX",
+  "repoUrl": "https://github.com/diasurgical/DevilutionX",
+  "license": "Other",
+  "stars": 9920,
+  "checkedAt": "2026-10-22T01:53:10.462Z",
+  "release": {
+    "tag": "1.5.5",
+    "name": "1.5.5",
+    "publishedAt": "2025-10-30T17:00:17Z",
+    "url": "https://github.com/diasurgical/DevilutionX/releases/tag/1.5.5",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "devilutionx-windows-x86_64.zip",
+      "url": "https://github.com/diasurgical/DevilutionX/releases/download/1.5.5/devilutionx-windows-x86_64.zip",
+      "size": 10482049,
+      "sha256": "a20cfb62cd611f76aac78f9bf09a28f57794fbfe63ae6da9245deca446680b2b",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS (Universal)",
+      "assetName": "devilutionx-macOS-universal.dmg",
+      "url": "https://github.com/diasurgical/DevilutionX/releases/download/1.5.5/devilutionx-macOS-universal.dmg",
+      "size": 26642310,
+      "sha256": "10ecd55caf4239d087bc91bce7538943705399b0b2abcff71c347ddbf01d30c6",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage (x64)",
+      "assetName": "devilutionx-linux-x86_64.appimage",
+      "url": "https://github.com/diasurgical/DevilutionX/releases/download/1.5.5/devilutionx-linux-x86_64.appimage",
+      "size": 14158328,
+      "sha256": "38a88b3e1f127ec8436949a1766937838ba6596a15686773c69c7e0482816c61",
+      "hashSource": "github-digest"
+    }
+  ]
+}

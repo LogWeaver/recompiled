@@ -1,0 +1,46 @@
+{
+  "slug": "redriver2",
+  "title": "Driver 2",
+  "originalPlatform": "ps1",
+  "originalYear": 2000,
+  "originalDeveloper": "Reflections Interactive",
+  "project": {
+    "name": "REDRIVER2",
+    "repo": "OpenDriver2/REDRIVER2",
+    "homepage": "https://opendriver2.github.io/",
+    "license": "MIT",
+    "kind": "decompilation",
+    "maturity": "beta"
+  },
+  "tagline": "Driver 2 translated from PlayStation MIPS back to C and running natively on PC, with the original bugs fixed and no emulation involved.",
+  "description": [
+    "REDRIVER2 is a complete reverse engineering of Driver 2 from the PlayStation binary and its leftover debugging symbols. The game runs as native code through a thin compatibility layer, which means real widescreen, high framerates and fixes to bugs that shipped on the disc.",
+    "The download contains no game data. You dump both of your Driver 2 discs and the setup wizard installs the game from those images."
+  ],
+  "highlights": [
+    "Native code, no emulation",
+    "Widescreen and high framerate",
+    "Original bugs fixed and unfinished features completed",
+    "Basic modding with texture and model replacement"
+  ],
+  "requirements": [
+    {
+      "label": "Disc images of both Driver 2 CDs",
+      "description": "ISO or BIN/CUE dumps of your own two discs. PAL English (SLES-02993, SLES-12993) and NTSC US (SLUS-01161, SLUS-01318) in their initial and Platinum/Greatest Hits revisions are fully supported.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/OpenDriver2/REDRIVER2/wiki/Installation-instructions"
+    }
+  ],
+  "setup": [
+    "Dump both Driver 2 discs to ISO or BIN/CUE images.",
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Download the OpenDriver2 Launcher from the project and place it in the same folder. It needs a Java runtime.",
+    "Run the Launcher, open the Setup wizard, choose the CD1 and CD2 images and click Install.",
+    "Click Launch game. Check the control mapping page on the project wiki for input setup."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x86", "pattern": "^REDRIVER2_Win32_Release\\.zip$", "label": "Windows (32-bit)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^REDRIVER2_Linux_Release\\.tar\\.gz$", "label": "Linux (x64)" }
+  ],
+  "tags": ["driver", "reflections", "ps1", "driving"]
+}

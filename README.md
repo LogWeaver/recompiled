@@ -1,0 +1,110 @@
+# Recompiled
+
+**Verified, safe, one-click downloads for decompiled and recompiled games.**
+
+The decompilation scene is producing native PC ports of classic games at a pace nobody predicted: Ship of Harkinian, 2 Ship 2 Harkinian, Zelda 64: Recompiled, Starship, Spaghetti Kart, Sonic Unleashed Recompiled, Perfect Dark, the RSDK Sonic decomps, LEGO Island, OpenGOAL, and more every month. Each one lives on its own GitHub, ships its own release format, and has its own "where do I put my ROM" ritual. Players bounce between Discord pins, wikis, and sketchy mirror sites.
+
+This project is the layer on top: **one catalog, one trust model, one download button.**
+
+## What this is (and is not)
+
+Every project we list follows the same legal shape: the port code is open source and contains none of the original game's copyrighted assets. The player supplies their own legally obtained ROM or game files, and the port extracts assets from it locally. That is what keeps these projects alive while others (re3, Portal 64) were taken down.
+
+We follow exactly that model and never cross it:
+
+- **We distribute port binaries only**, mirrored from the upstream project's official releases. Never ROMs, never ISOs, never extracted asset archives, never "pre-patched" bundles.
+- **We fingerprint the player's own files locally.** The player picks their ROM; we hash it in the browser or launcher and tell them whether it is a version the port supports. The file never leaves their machine.
+- **We never link to sources for game data.** Game pages say what you need and how to check it, nothing more.
+
+## The trust model
+
+"Verified" has a precise meaning here, not a badge:
+
+1. **Provenance.** Every build in the catalog points at a specific upstream GitHub release asset: repo, tag, asset name, and the upstream URL.
+2. **Pinned hash.** A verification job fetches each release, records the SHA-256 of every platform asset (using GitHub's asset digest, or by downloading and hashing when none is published), and writes it to a lockfile committed in this repo. The site serves hashes from the lockfile, never live.
+3. **Reproducible check.** Players can drop a downloaded file onto the "Verify a download" page and the browser hashes it with Web Crypto and compares. Nothing uploads.
+4. **Scan on ingest.** Before a hash is promoted to the published lockfile, the asset is scanned (planned: VirusTotal plus a quarantine window, so a compromised upstream release is caught before players see it).
+5. **Change review.** Lockfile updates land as pull requests, so a new upstream release is reviewed by a human before the catalog advertises it.
+
+## Architecture
+
+```
+gaming platform v1/
+  src/
+    app/               Next.js catalog site (App Router, TypeScript, Tailwind)
+      page.tsx           Home: hero, stats, searchable catalog grid
+      games/[slug]/      Game page: about, requirements + ROM check, setup, downloads
+      verify/            Hash any downloaded file locally and match it to the catalog
+      how-it-works/      The trust model, in plain language
+    components/        Cards, download panel, ROM checker, dropzone, hash display
+    lib/
+      catalog.ts         Server-side loader for games + lockfiles (sync, so pages prerender)
+      hash.ts            Browser-side MD5/SHA-1/SHA-256 via hash-wasm, chunked, never uploads
+      format.ts          Labels and formatting helpers
+  catalog/
+    schema.ts          Zod schema for game entries and lockfiles
+    games/*.json       One hand-maintained entry per game (what it is, upstream, requirements)
+    lock/*.json        Machine-written: per-game pinned release, asset hashes, sizes
+  scripts/
+    verify-releases.ts Pulls upstream releases and writes the lockfile
+  launcher/            (Phase 2) Tauri desktop app: download, verify, ROM check, extract, play
+```
+
+### Phase 1: the catalog site (this repo today)
+
+- Browse by platform of origin (N64, PS1, PS2, Xbox 360, PC) and by project maturity.
+- Game page: what it is, upstream project and license, the exact game data you need, a verified download per OS with hash and size, and plain-language setup steps.
+- "Verify a download" page: hash any file locally and match it against the catalog.
+- "Check your ROM" on each game page: hash your own ROM locally and see whether this port supports that revision.
+
+### Phase 2: the launcher
+
+A small Tauri desktop app that turns the game page into a single action: download the verified build, confirm the hash, ask for the ROM, confirm its fingerprint, run the port's extractor, launch. Also handles updates (new lockfile entry appears, launcher offers it).
+
+### Phase 3: community and distribution
+
+Mirrors with signed manifests, mod/patch catalogs per game (Ship of Harkinian's mod ecosystem alone justifies this), per-game compatibility reports, and creator pages so the upstream teams get credit and donations.
+
+## Catalog policy
+
+A project is listed when all of the following hold:
+
+- Source is public under an OSI license or a clearly permissive license, and the project distributes no copyrighted game data.
+- It produces a playable build (not just a matching decompilation that outputs a ROM).
+- Binaries are published as upstream releases we can pin, or we build them ourselves from a tagged commit in CI (planned).
+- It has not been the subject of a takedown. If one happens, the entry is delisted the same day.
+
+## Development
+
+Requires Node 22. On this machine it was installed with fnm (Fast Node
+Manager) and lives at `%APPDATA%\fnm\node-versions\v22.23.4\installation`.
+It is not on the PATH of a fresh shell yet. To fix that permanently, add this
+line to your PowerShell profile (`notepad $PROFILE`):
+
+```powershell
+fnm env --use-on-cd | Out-String | Invoke-Expression
+```
+
+Then, from the project root:
+
+```bash
+npm install
+npm run verify-releases   # refresh catalog/lock from upstream GitHub releases
+npm run typecheck
+npm run lint
+npm run dev               # start the catalog site on http://localhost:3000
+npm run build             # production build; every page prerenders statically
+```
+
+The `verify-releases` script downloads assets that GitHub publishes without a
+digest (a few hundred MB on a fresh run) so it can hash them itself. Pass
+`--no-download` to skip that, or `--only <slug-prefix>` to refresh one game.
+
+## Adding a game
+
+1. Create `catalog/games/<slug>.json` following `catalog/schema.ts`. Take ROM
+   fingerprints only from the upstream project's own docs and record where
+   they came from in `fingerprintSource`.
+2. Run `npm run verify-releases -- --only <slug>` and check the warnings: every
+   asset rule should match at least one release asset.
+3. Commit the new game entry together with the generated lockfile.

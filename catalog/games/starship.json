@@ -1,0 +1,47 @@
+{
+  "slug": "starship",
+  "title": "Star Fox 64",
+  "originalPlatform": "n64",
+  "originalYear": 1997,
+  "originalDeveloper": "Nintendo EAD",
+  "project": {
+    "name": "Starship",
+    "repo": "HarbourMasters/Starship",
+    "license": "CC0-1.0",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "Star Fox 64 on PC from the Harbour Masters, with widescreen, high framerate and swappable voice languages.",
+  "description": [
+    "Starship is the Harbour Masters port of Star Fox 64, built from the decompilation and running on the same framework as Ship of Harkinian. The arcade pacing of the original survives intact, now at your native resolution and refresh rate.",
+    "The download contains no game data. You supply a US ROM when the port first runs and it generates its asset archive from that."
+  ],
+  "highlights": [
+    "Widescreen and high framerate",
+    "Optional voice language replacement from EU or JP copies",
+    "Modern controller support and remapping"
+  ],
+  "requirements": [
+    {
+      "label": "Star Fox 64 ROM (US)",
+      "description": "A US 1.0 or US 1.1 ROM dumped from your own cartridge, in .z64 format. EU and JP ROMs cannot be used as the base, only as an optional voice pack.",
+      "fingerprints": [
+        { "label": "US 1.0", "algorithm": "sha1", "value": "d8b1088520f7c5f81433292a9258c1184afa1457" },
+        { "label": "US 1.1 (Rev A)", "algorithm": "sha1", "value": "09f0d105f476b00efa5303a3ebc42e60a7753b7a" }
+      ],
+      "fingerprintSource": "https://github.com/HarbourMasters/Starship/blob/HEAD/README.md",
+      "note": "Hashes are SHA-1 of the ROM in .z64 (big-endian) byte order. A .n64 dump must be byte-swapped to .z64 first."
+    }
+  ],
+  "setup": [
+    "Make sure your ROM is in .z64 format.",
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Run Starship.exe and select your US ROM when prompted. The asset archive is generated next to the executable.",
+    "Play. Settings and enhancements are in the in-game menu."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "-Windows\\.zip$", "label": "Windows (x64)" },
+    { "platform": "linux", "arch": "x64", "pattern": "-Linux\\.zip$", "label": "Linux (x64)" }
+  ],
+  "tags": ["star-fox", "nintendo", "harbour-masters", "rail-shooter"]
+}

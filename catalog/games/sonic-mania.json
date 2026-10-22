@@ -1,0 +1,45 @@
+{
+  "slug": "sonic-mania",
+  "title": "Sonic Mania",
+  "originalPlatform": "pc",
+  "originalYear": 2017,
+  "originalDeveloper": "Christian Whitehead, Headcannon, PagodaWest Games",
+  "project": {
+    "name": "Sonic Mania Decompilation",
+    "repo": "RSDKModding/Sonic-Mania-Decompilation",
+    "license": "Custom (see repository)",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "A complete decompilation of Sonic Mania that runs from your own copy's data file, opening the game up to mods and new platforms.",
+  "description": [
+    "The RSDK modding team decompiled Sonic Mania in full. The result is a drop-in replacement for the official executable that behaves identically but is open to modification: new platforms, bug fixes, and a mod loader with a thriving scene behind it.",
+    "The decompilation ships no game content. It reads the Data.rsdk file from your own Steam, Epic or other PC copy of Sonic Mania. Sonic Mania Plus content requires owning the Plus DLC."
+  ],
+  "highlights": [
+    "Behaves identically to the official release",
+    "Mod loader with a large mod library",
+    "Transfer saves from the official PC version by copying them over",
+    "Runs on platforms the official game never reached"
+  ],
+  "requirements": [
+    {
+      "label": "Data.rsdk from your copy of Sonic Mania",
+      "description": "Found in the installation folder of your Steam, Epic or other PC release of Sonic Mania. Without it the decompilation will not start.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/blob/HEAD/README.md"
+    }
+  ],
+  "setup": [
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Copy Data.rsdk from your Sonic Mania installation folder into that folder.",
+    "Optionally copy your save data from the official version into the same folder.",
+    "Run the executable."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^mania-windows-x64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "x86", "pattern": "^mania-windows\\.zip$", "label": "Windows (32-bit)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^mania-linux\\.zip$", "label": "Linux (x64)" }
+  ],
+  "tags": ["sonic", "sega", "rsdk", "mods"]
+}

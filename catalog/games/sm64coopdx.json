@@ -1,0 +1,50 @@
+{
+  "slug": "sm64coopdx",
+  "title": "Super Mario 64",
+  "originalPlatform": "n64",
+  "originalYear": 1996,
+  "originalDeveloper": "Nintendo EAD",
+  "project": {
+    "name": "sm64coopdx",
+    "repo": "coop-deluxe/sm64coopdx",
+    "homepage": "https://sm64coopdx.com",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "Super Mario 64 as a native PC game with online co-op and a Lua modding API, built on the decompilation.",
+  "description": [
+    "sm64coopdx continues sm64ex-coop: the Super Mario 64 decompilation compiled natively for PC and extended with online multiplayer for up to sixteen players, a Lua scripting API, and a large mod scene built on it.",
+    "The download contains no game data. You place your own US ROM next to the executable and the game extracts assets from it on first run."
+  ],
+  "highlights": [
+    "Online co-op with friends",
+    "Lua mod API with hundreds of community mods",
+    "Widescreen, high framerate and modern controls",
+    "Cross-platform play"
+  ],
+  "requirements": [
+    {
+      "label": "Super Mario 64 ROM (US)",
+      "description": "The North American release dumped from your own cartridge, in .z64 format.",
+      "fingerprints": [
+        { "label": "US", "algorithm": "sha1", "value": "9bef1128717f958171a4afac3ed78ee2bb4e86ce" }
+      ],
+      "fingerprintSource": "https://github.com/n64decomp/sm64/blob/HEAD/sm64.us.sha1",
+      "note": "Hash is SHA-1 of the ROM in .z64 (big-endian) byte order, as published by the sm64 decompilation project."
+    }
+  ],
+  "setup": [
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Copy your US ROM into that folder and name it baserom.us.z64.",
+    "Run sm64coopdx.exe (or the matching binary on macOS and Linux).",
+    "Host or join a game from the main menu."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^sm64coopdx_Windows\\.zip$", "label": "Windows (x64)" },
+    { "platform": "macos", "arch": "arm64", "pattern": "^sm64coopdx_macOS_ARM\\.zip$", "label": "macOS (Apple silicon)" },
+    { "platform": "macos", "arch": "x64", "pattern": "^sm64coopdx_macOS_Intel\\.zip$", "label": "macOS (Intel)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^sm64coopdx_Linux\\.zip$", "label": "Linux (x64)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^sm64coopdx_SteamOS\\.zip$", "label": "SteamOS / Steam Deck" }
+  ],
+  "tags": ["mario", "nintendo", "multiplayer", "mods", "lua"]
+}

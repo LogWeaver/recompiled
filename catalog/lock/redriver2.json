@@ -1,0 +1,37 @@
+{
+  "slug": "redriver2",
+  "repo": "OpenDriver2/REDRIVER2",
+  "repoUrl": "https://github.com/OpenDriver2/REDRIVER2",
+  "license": "MIT",
+  "stars": 1421,
+  "checkedAt": "2026-10-22T01:53:37.404Z",
+  "release": {
+    "tag": "7.4-rc2",
+    "name": "REDRIVER2 release candidate 2",
+    "publishedAt": "2022-02-04T19:01:30Z",
+    "url": "https://github.com/OpenDriver2/REDRIVER2/releases/tag/7.4-rc2",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows (32-bit)",
+      "assetName": "REDRIVER2_Win32_Release.zip",
+      "url": "https://github.com/OpenDriver2/REDRIVER2/releases/download/7.4-rc2/REDRIVER2_Win32_Release.zip",
+      "size": 9772801,
+      "sha256": "92c20bf6194af715a84c058783fa3095ed09d3aeeb4c41485b11c984d14d276c",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "REDRIVER2_Linux_Release.tar.gz",
+      "url": "https://github.com/OpenDriver2/REDRIVER2/releases/download/7.4-rc2/REDRIVER2_Linux_Release.tar.gz",
+      "size": 6191695,
+      "sha256": "a94fc9eddd6747116010c17797a31b3426328cdedb028bdd972d6f3fc1f4b3d6",
+      "hashSource": "downloaded"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+/**
+ * Refreshes catalog/lock from upstream GitHub releases.
+ *
+ *   npm run verify-releases                     # all games
+ *   npm run verify-releases -- --only ship      # slugs starting with "ship"
+ *   npm run verify-releases -- --no-download    # never download assets
+ *
+ * For every game: resolve the repo (following renames), fetch the release the
+ * game's channel points at, match assets against the game's asset rules, and
+ * record each build's SHA-256. GitHub publishes a digest for most assets; when
+ * it does not, the asset is downloaded and hashed here unless --no-download.
+ *
+ * Set GITHUB_TOKEN to raise the API rate limit. Unauthenticated is fine for a
+ * catalog this size.
+ */
+import { createHash } from "node:crypto";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { Game, Lock, type Build } from "../catalog/schema";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const GAMES_DIR = path.join(ROOT, "catalog", "games");
+const LOCK_DIR = path.join(ROOT, "catalog", "lock");
+
+const args = process.argv.slice(2);
+const onlyIdx = args.indexOf("--only");
+const only = onlyIdx >= 0 ? args[onlyIdx + 1] : undefined;
+const download = !args.includes("--no-download");
+
+const headers: Record<string, string> = {
+  Accept: "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28",
+  "User-Agent": "recompiled-catalog-verify",
+};
+if (process.env.GITHUB_TOKEN) {
+  headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+}
+
+async function gh<T>(endpoint: string): Promise<T> {
+  const res = await fetch(`https://api.github.com/${endpoint}`, { headers });
+  if (!res.ok) {
+    const remaining = res.headers.get("x-ratelimit-remaining");
+    const hint =
+      res.status === 403 && remaining === "0"
+        ? " (rate limited; set GITHUB_TOKEN)"
+        : "";
+    throw new Error(`GitHub ${res.status} for ${endpoint}${hint}`);
+  }
+  return (await res.json()) as T;
+}
+
+type RepoResponse = {
+  full_name: string;
+  html_url: string;
+  stargazers_count: number;
+  license: { spdx_id: string; name: string } | null;
+};
+
+type AssetResponse = {
+  name: string;
+  size: number;
+  digest: string | null;
+  browser_download_url: string;
+};
+
+type ReleaseResponse = {
+  tag_name: string;
+  name: string | null;
+  published_at: string | null;
+  html_url: string;
+  prerelease: boolean;
+  assets: AssetResponse[];
+};
+
+async function fetchRelease(
+  repo: string,
+  release: Game["release"],
+): Promise<ReleaseResponse> {
+  switch (release.channel) {
+    case "latest":
+      return gh<ReleaseResponse>(`repos/${repo}/releases/latest`);
+    case "tag":
+      return gh<ReleaseResponse>(`repos/${repo}/releases/tags/${release.tag}`);
+    case "prerelease": {
+      const list = await gh<ReleaseResponse[]>(
+        `repos/${repo}/releases?per_page=5`,
+      );
+      if (list.length === 0) throw new Error(`no releases for ${repo}`);
+      return list[0];
+    }
+  }
+}
+
+async function sha256Of(url: string, expectedSize: number): Promise<string> {
+  const res = await fetch(url, {
+    headers: { "User-Agent": headers["User-Agent"] },
+  });
+  if (!res.ok || !res.body) {
+    throw new Error(`download ${res.status} for ${url}`);
+  }
+  const hash = createHash("sha256");
+  let seen = 0;
+  const reader = res.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    hash.update(value);
+    seen += value.byteLength;
+  }
+  if (seen !== expectedSize) {
+    throw new Error(
+      `size mismatch for ${url}: got ${seen}, expected ${expectedSize}`,
+    );
+  }
+  return hash.digest("hex");
+}
+
+function parseDigest(digest: string | null): string | null {
+  if (!digest) return null;
+  const m = /^sha256:([0-9a-f]{64})$/.exec(digest);
+  return m ? m[1] : null;
+}
+
+function fmtSize(bytes: number): string {
+  if (bytes >= 1 << 30) return `${(bytes / (1 << 30)).toFixed(1)} GB`;
+  if (bytes >= 1 << 20) return `${(bytes / (1 << 20)).toFixed(1)} MB`;
+  return `${Math.ceil(bytes / 1024)} KB`;
+}
+
+function licenseLabel(license: RepoResponse["license"]): string | null {
+  if (!license) return null;
+  return license.spdx_id === "NOASSERTION" ? license.name : license.spdx_id;
+}
+
+async function verifyGame(game: Game, existing: Lock | null): Promise<Lock> {
+  const repo = await gh<RepoResponse>(`repos/${game.project.repo}`);
+  if (repo.full_name !== game.project.repo) {
+    console.log(`  note: ${game.project.repo} now lives at ${repo.full_name}`);
+  }
+  const release = await fetchRelease(repo.full_name, game.release);
+  const sameRelease = existing?.release.tag === release.tag_name;
+
+  const builds: Build[] = [];
+  for (const rule of game.assets) {
+    const re = new RegExp(rule.pattern);
+    const matches = release.assets.filter((a) => re.test(a.name));
+    if (matches.length === 0) {
+      console.warn(
+        `  warn: no asset matched /${rule.pattern}/ for ${rule.platform}`,
+      );
+    }
+    for (const asset of matches) {
+      let sha256 = parseDigest(asset.digest);
+      let hashSource: Build["hashSource"] = sha256
+        ? "github-digest"
+        : "unavailable";
+
+      // Reuse a hash already computed for this exact asset in this release.
+      const prior = sameRelease
+        ? existing?.builds.find(
+            (b) =>
+              b.assetName === asset.name && b.size === asset.size && b.sha256,
+          )
+        : undefined;
+      if (!sha256 && prior?.sha256) {
+        sha256 = prior.sha256;
+        hashSource = prior.hashSource;
+      }
+
+      if (!sha256 && download) {
+        console.log(`  hashing ${asset.name} (${fmtSize(asset.size)})`);
+        sha256 = await sha256Of(asset.browser_download_url, asset.size);
+        hashSource = "downloaded";
+      }
+
+      builds.push({
+        platform: rule.platform,
+        arch: rule.arch,
+        label: rule.label,
+        assetName: asset.name,
+        url: asset.browser_download_url,
+        size: asset.size,
+        sha256,
+        hashSource,
+      });
+    }
+  }
+
+  return Lock.parse({
+    slug: game.slug,
+    repo: repo.full_name,
+    repoUrl: repo.html_url,
+    license: licenseLabel(repo.license),
+    stars: repo.stargazers_count,
+    checkedAt: new Date().toISOString(),
+    release: {
+      tag: release.tag_name,
+      name: release.name,
+      publishedAt: release.published_at,
+      url: release.html_url,
+      prerelease: release.prerelease,
+    },
+    builds,
+  });
+}
+
+async function readLock(slug: string): Promise<Lock | null> {
+  try {
+    const raw = await readFile(path.join(LOCK_DIR, `${slug}.json`), "utf8");
+    return Lock.parse(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
+async function main() {
+  await mkdir(LOCK_DIR, { recursive: true });
+  const files = (await readdir(GAMES_DIR))
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+  let failures = 0;
+
+  for (const file of files) {
+    const raw = JSON.parse(await readFile(path.join(GAMES_DIR, file), "utf8"));
+    const parsed = Game.safeParse(raw);
+    if (!parsed.success) {
+      failures++;
+      console.error(`x ${file}: invalid entry\n${parsed.error.message}`);
+      continue;
+    }
+    const game = parsed.data;
+    if (game.slug !== path.basename(file, ".json")) {
+      failures++;
+      console.error(`x ${file}: slug "${game.slug}" does not match file name`);
+      continue;
+    }
+    if (only && !game.slug.startsWith(only)) continue;
+
+    console.log(`> ${game.title} (${game.project.repo})`);
+    try {
+      const lock = await verifyGame(game, await readLock(game.slug));
+      await writeFile(
+        path.join(LOCK_DIR, `${game.slug}.json`),
+        JSON.stringify(lock, null, 2) + "\n",
+      );
+      const verified = lock.builds.filter((b) => b.sha256).length;
+      console.log(
+        `  ${lock.release.tag}: ${lock.builds.length} builds, ${verified} with SHA-256`,
+      );
+      if (lock.builds.length === 0) failures++;
+    } catch (err) {
+      failures++;
+      console.error(`x ${game.slug}: ${(err as Error).message}`);
+    }
+  }
+
+  if (failures > 0) {
+    console.error(`\n${failures} problem(s)`);
+    process.exit(1);
+  }
+  console.log("\nlockfile up to date");
+}
+
+main();

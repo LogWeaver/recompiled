@@ -1,0 +1,46 @@
+{
+  "slug": "trx",
+  "title": "Tomb Raider I, II and III",
+  "originalPlatform": "pc",
+  "originalYear": 1996,
+  "originalDeveloper": "Core Design",
+  "project": {
+    "name": "TRX",
+    "repo": "LostArtefacts/TRX",
+    "homepage": "https://lostartefacts.dev/",
+    "license": "GPL-3.0",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "The first three Tomb Raiders rebuilt from a decompilation of the PC executables, with modern controls, fixes and an installer that finds your copy.",
+  "description": [
+    "TRX grew out of Tomb1Main, a decompilation of the Tomb Raider PC executable. It now covers Tomb Raider I, II and III, fixing decades-old bugs, adding modern input and display options, and restoring content, all while keeping the games feeling like themselves.",
+    "The download contains no game data. The installer reads your own Steam or GOG copy of each game and sets TRX up alongside it."
+  ],
+  "highlights": [
+    "Tomb Raider I, II and III in one project",
+    "Modern controller and keyboard options, widescreen, high framerate",
+    "Hundreds of original bugs fixed",
+    "Installer detects your Steam or GOG installation"
+  ],
+  "requirements": [
+    {
+      "label": "Your copies of Tomb Raider I, II and/or III",
+      "description": "The PC releases from Steam or GOG, installed. TRX reads the game data from them.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/LostArtefacts/TRX/blob/HEAD/README.md"
+    }
+  ],
+  "setup": [
+    "Install Tomb Raider I, II or III from Steam or GOG.",
+    "Run the TRX installer and point it at your installation when asked.",
+    "Launch TRX from the folder it created. Configure options from the in-game menu."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^TRX-.*-Windows_Installer\\.exe$", "label": "Windows installer" },
+    { "platform": "windows", "arch": "x64", "pattern": "^TRX-.*-Windows\\.zip$", "label": "Windows (zip)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^TRX-.*-Mac\\.dmg$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^TRX-.*-Linux\\.zip$", "label": "Linux (x64)" }
+  ],
+  "tags": ["tomb-raider", "core-design", "action-adventure"]
+}
