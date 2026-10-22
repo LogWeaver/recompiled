@@ -1,0 +1,9 @@
+# Only the catalog site deploys to Vercel. The launcher is a separate
+# desktop app with its own toolchain and multi-gigabyte build output.
+launcher
+node_modules
+.next
+.git
+.github
+.claude
+AGENTS.md
