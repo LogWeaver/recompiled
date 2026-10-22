@@ -61,6 +61,8 @@ gaming platform v1/
 
 A small Tauri desktop app that turns the game page into a single action: download the verified build, confirm the hash, ask for the ROM, confirm its fingerprint, run the port's extractor, launch. Also handles updates (new lockfile entry appears, launcher offers it).
 
+It lives in [`launcher/`](launcher/README.md) and reads the same `catalog/` files at build time. Run it with `cd launcher && npm run tauri dev` (needs Rust and the Tauri prerequisites; see its README).
+
 ### Phase 3: community and distribution
 
 Mirrors with signed manifests, mod/patch catalogs per game (Ship of Harkinian's mod ecosystem alone justifies this), per-game compatibility reports, and creator pages so the upstream teams get credit and donations.
