@@ -4,6 +4,7 @@ import {
   Emulator,
   Game,
   Lock,
+  Tool,
   Patch,
   PatchLock,
   type Build,
@@ -14,6 +15,7 @@ import {
   type Patch as PatchT,
   type PatchLock as PatchLockT,
   type Platform,
+  type Tool as ToolT,
 } from "../../catalog/schema";
 import { isHidden } from "./release-state";
 
@@ -46,6 +48,11 @@ export type EmulatorEntry = {
   lock: LockT | null;
 };
 
+export type ToolEntry = {
+  tool: ToolT;
+  lock: LockT | null;
+};
+
 export type PatchEntry = {
   patch: PatchT;
   lock: PatchLockT | null;
@@ -54,12 +61,14 @@ export type PatchEntry = {
 const ROOT = process.cwd();
 const GAMES_DIR = path.join(ROOT, "catalog", "games");
 const EMULATORS_DIR = path.join(ROOT, "catalog", "emulators");
+const TOOLS_DIR = path.join(ROOT, "catalog", "tools");
 const PATCHES_DIR = path.join(ROOT, "catalog", "patches");
 const LOCK_DIR = path.join(ROOT, "catalog", "lock");
 const LOCK_SUBDIR: Record<EntryKind, string> = {
   game: "games",
   emulator: "emulators",
   patch: "patches",
+  tool: "tools",
 };
 
 function readJsonDir(dir: string): unknown[] {
@@ -75,7 +84,7 @@ function readLockRaw(kind: EntryKind, slug: string): unknown | null {
   return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null;
 }
 
-function readLock(kind: "game" | "emulator", slug: string): LockT | null {
+function readLock(kind: "game" | "emulator" | "tool", slug: string): LockT | null {
   const raw = readLockRaw(kind, slug);
   return raw === null ? null : Lock.parse(raw);
 }
@@ -87,6 +96,7 @@ function readPatchLock(slug: string): PatchLockT | null {
 
 let games: CatalogEntry[] | null = null;
 let emulators: EmulatorEntry[] | null = null;
+let tools: ToolEntry[] | null = null;
 let patches: PatchEntry[] | null = null;
 const memoise = process.env.NODE_ENV === "production";
 
@@ -110,6 +120,26 @@ export function getEmulators(): EmulatorEntry[] {
     })
     .sort((a, b) => a.emulator.name.localeCompare(b.emulator.name));
   return emulators;
+}
+
+/**
+ * Tools published by this project (the desktop launcher). A tool has no page
+ * of its own; the home page offers it, and its lock is missing until the
+ * first release is tagged.
+ */
+export function getTools(): ToolEntry[] {
+  if (tools && memoise) return tools;
+  tools = readJsonDir(TOOLS_DIR)
+    .map((raw): ToolEntry => {
+      const tool = Tool.parse(raw);
+      return { tool, lock: readLock("tool", tool.slug) };
+    })
+    .sort((a, b) => a.tool.name.localeCompare(b.tool.name));
+  return tools;
+}
+
+export function getTool(slug: string): ToolEntry | undefined {
+  return getTools().find((e) => e.tool.slug === slug);
 }
 
 export function getPatches(): PatchEntry[] {
@@ -189,7 +219,7 @@ export type HashIndexEntry = {
 export function getHashIndex(): HashIndexEntry[] {
   const out: HashIndexEntry[] = [];
   const push = (
-    kind: "game" | "emulator",
+    kind: "game" | "emulator" | "tool",
     slug: string,
     title: string,
     project: string,
@@ -218,6 +248,9 @@ export function getHashIndex(): HashIndexEntry[] {
   }
   for (const { emulator, lock } of getEmulators()) {
     push("emulator", emulator.slug, emulator.name, emulator.name, lock);
+  }
+  for (const { tool, lock } of getTools()) {
+    push("tool", tool.slug, tool.name, tool.name, lock);
   }
   for (const { patch, lock } of getPatches()) {
     if (!lock) continue;

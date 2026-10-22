@@ -153,11 +153,18 @@ export function VerifyDownload({ index }: { index: HashIndexEntry[] }) {
                 </p>
               )}
               <Link
-                href={`/${state.match.kind}s/${state.match.slug}`}
+                href={
+                  state.match.kind === "tool"
+                    ? "/#launcher-heading"
+                    : `/${state.match.kind}s/${state.match.slug}`
+                }
                 className="btn-ghost mt-4"
               >
-                Open the {state.match.kind} page for{" "}
-                {state.match.kind === "patch" ? "the browser patcher" : "setup steps"}
+                {state.match.kind === "tool"
+                  ? "Open the launcher section"
+                  : `Open the ${state.match.kind} page for ${
+                      state.match.kind === "patch" ? "the browser patcher" : "setup steps"
+                    }`}
               </Link>
             </>
           ) : (

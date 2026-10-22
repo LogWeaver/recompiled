@@ -477,3 +477,34 @@ input[type="search"] {
     position: static;
   }
 }
+
+/* launcher self-update */
+.banner.info {
+  background: rgba(91, 157, 255, 0.1);
+  border-color: rgba(91, 157, 255, 0.4);
+}
+
+.update-banner {
+  margin: 12px 20px 0;
+}
+
+.update-banner .grow {
+  flex: 1;
+  min-width: 240px;
+}
+
+.update-notes {
+  white-space: pre-wrap;
+  max-height: 6em;
+  overflow: auto;
+  margin-top: 4px;
+}
+
+.update-progress {
+  margin-top: 6px;
+}
+
+button.small {
+  font-size: 12px;
+  padding: 4px 10px;
+}

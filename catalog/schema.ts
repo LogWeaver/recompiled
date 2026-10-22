@@ -90,6 +90,12 @@ export const ReleaseChannel = z.discriminatedUnion("channel", [
   z.object({ channel: z.literal("prerelease") }),
   /** A fixed tag, for projects that publish rolling builds under one tag. */
   z.object({ channel: z.literal("tag"), tag: z.string().min(1) }),
+  /**
+   * The newest release (prereleases included, drafts excluded) whose tag
+   * matches a JavaScript regular expression. For repositories that publish
+   * more than one thing, such as this one's `launcher-v*` releases.
+   */
+  z.object({ channel: z.literal("tag-pattern"), pattern: z.string().min(1) }),
 ]);
 export type ReleaseChannel = z.infer<typeof ReleaseChannel>;
 
@@ -154,6 +160,23 @@ export const Emulator = z.object({
   tags: z.array(z.string().min(1)).default([]),
 });
 export type Emulator = z.infer<typeof Emulator>;
+
+/**
+ * A tool: software published by this project itself, pinned exactly like a
+ * port so the site can offer it with a hash and "Verify a download" can
+ * recognise it. Today that is the desktop launcher (`catalog/tools`).
+ */
+export const Tool = z.object({
+  slug: Game.shape.slug,
+  name: z.string().min(1),
+  project: Project.pick({ repo: true, homepage: true, license: true }),
+  tagline: z.string().min(1),
+  description: z.array(z.string().min(1)).min(1),
+  assets: z.array(AssetRule).min(1),
+  release: ReleaseChannel.default({ channel: "latest" }),
+  tags: z.array(z.string().min(1)).default([]),
+});
+export type Tool = z.infer<typeof Tool>;
 
 /**
  * Patches: ROM hacks and fan translations.
@@ -235,7 +258,7 @@ export const Patch = z.object({
 });
 export type Patch = z.infer<typeof Patch>;
 
-export const EntryKind = z.enum(["game", "emulator", "patch"]);
+export const EntryKind = z.enum(["game", "emulator", "patch", "tool"]);
 export type EntryKind = z.infer<typeof EntryKind>;
 
 export const HashSource = z.enum([

@@ -62,14 +62,17 @@ gaming platform v1/
       zip.ts             Minimal zip reader for authors who ship their patch inside a zip
       release-state.ts   The quarantine rule: released, quarantined or hidden per build
       format.ts          Labels and formatting helpers
+      catalog.json/      The catalog as JSON (games, emulators, tools with their lockfiles) for the launcher
   catalog/
-    schema.ts          Zod schema for game, emulator and patch entries and their lockfiles
+    schema.ts          Zod schema for game, emulator, patch and tool entries and their lockfiles
     games/*.json       One hand-maintained entry per port (what it is, upstream, requirements)
     emulators/*.json   One hand-maintained entry per emulator (systems, upstream, requirements)
     patches/*.json     One hand-maintained entry per ROM hack or translation (base game, author, format)
+    tools/*.json       Software this project publishes itself (the launcher), pinned the same way
     lock/games/        Machine-written: per-port pinned release, asset hashes, sizes
     lock/emulators/    Same, per emulator
     lock/patches/      Same, per patch, plus the checksums the patch itself carries
+    lock/tools/        Same, per tool (absent until the first launcher release is published)
   scripts/
     verify-releases.ts Pulls upstream releases and writes the lockfile
     scan-releases.ts   Scans new builds on VirusTotal and records the verdict
@@ -89,7 +92,7 @@ gaming platform v1/
 
 A small Tauri desktop app that turns the game page into a single action: download the verified build, confirm the hash, ask for the ROM, confirm its fingerprint, run the port's extractor, launch. Also handles updates (new lockfile entry appears, launcher offers it).
 
-It lives in [`launcher/`](launcher/README.md) and reads the same `catalog/` files at build time. Run it with `cd launcher && npm run tauri dev` (needs Rust and the Tauri prerequisites; see its README).
+It lives in [`launcher/`](launcher/README.md). It bundles the same `catalog/` files at build time and refreshes them from `/catalog.json` on startup, so a new lockfile entry reaches installed launchers without a launcher release. The launcher updates itself from signed GitHub releases (`launcher-v*` tags, built by `.github/workflows/launcher-release.yml`), and the site offers it on the home page through a `tools` catalog entry pinned exactly like a port. Run it with `cd launcher && npm run tauri dev` (needs Rust and the Tauri prerequisites); the release procedure is in its README.
 
 ### Phase 3: community and distribution
 
@@ -167,7 +170,7 @@ with one line, `release-changes: [{"slug":"...","from":"...","to":"..."}]`.
 
 ### Continuous integration
 
-Two GitHub Actions workflows in `.github/workflows/` keep the lockfile honest:
+Three GitHub Actions workflows live in `.github/workflows/`. Two keep the lockfile honest:
 
 - **`ci.yml`** runs on every push and pull request: `npm ci`, typecheck, lint,
   tests, build, then `npm run verify-releases -- --no-download`. That last step fails
@@ -180,6 +183,12 @@ Two GitHub Actions workflows in `.github/workflows/` keep the lockfile honest:
   and new release tag, and flags a hash that changed under an unchanged tag.
   That pull request is the human review step from the trust model above; it is
   never merged automatically.
+
+The third, **`launcher-release.yml`**, builds and signs the desktop launcher
+for Windows, macOS and Linux when a `launcher-v<version>` tag is pushed and
+uploads it to a draft GitHub release together with the updater manifest. See
+[`launcher/README.md`](launcher/README.md#releasing) for the secrets it needs
+and the release procedure.
 
 One-time repository setup: under Settings, Actions, General, allow GitHub
 Actions to create pull requests. Pull requests opened with the default token do
@@ -207,7 +216,11 @@ comes next. Rule one there: never chase ROM queries.
 1. Create `catalog/games/<slug>.json` (or `catalog/emulators/<slug>.json`,
    or `catalog/patches/<slug>.json`) following `catalog/schema.ts`. Take ROM
    fingerprints only from the upstream project's own docs and record where
-   they came from in `fingerprintSource`.
+   they came from in `fingerprintSource`. The `release` channel is `latest`
+   by default; `prerelease`, a fixed `tag`, or `tag-pattern` (newest release
+   whose tag matches a regular expression, used for the launcher's
+   `launcher-v*` releases in a repository that may publish other things)
+   are also available.
 2. Run `npm run verify-releases -- --only <slug>` and check the warnings: every
    asset rule should match at least one release asset. For a patch the script
    also downloads the file, unpacks it if the rule names an `archiveEntry`

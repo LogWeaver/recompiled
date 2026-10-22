@@ -1,0 +1,212 @@
+name: Launcher release
+
+# Builds the desktop launcher (launcher/, Tauri 2) for Windows, macOS and
+# Linux and publishes a *draft* GitHub release with Tauri's updater manifest
+# (latest.json) and minisign signatures. The owner reviews the draft and
+# publishes it; nothing reaches installed launchers before that, because the
+# updater endpoint is releases/latest/download/latest.json, which only
+# resolves published, non-prerelease releases.
+#
+# Trigger: push a tag `launcher-v<version>` where <version> equals the
+# "version" in launcher/src-tauri/tauri.conf.json. Procedure and secrets:
+# launcher/README.md, "Releasing".
+#
+# Manual dispatch is a dry run: it builds every platform and stores the
+# bundles as workflow artifacts without touching releases.
+
+on:
+  push:
+    tags:
+      - "launcher-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: launcher-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # The tag is the version. Refuse early if it disagrees with the config, so
+  # the updater never sees a release whose manifest version is not the app's.
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+      publish: ${{ steps.read.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read and check the launcher version
+        id: read
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version launcher/src-tauri/tauri.conf.json)"
+          cargo_version="$(sed -nE 's/^version = "([^"]+)"/\1/p' launcher/src-tauri/Cargo.toml | head -n1)"
+          echo "tauri.conf.json: $version, Cargo.toml: $cargo_version, ref: $GITHUB_REF_NAME"
+          if [ "$version" != "$cargo_version" ]; then
+            echo "::error::launcher/src-tauri/tauri.conf.json ($version) and Cargo.toml ($cargo_version) disagree"
+            exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            if [ "$GITHUB_REF_NAME" != "launcher-v$version" ]; then
+              echo "::error::tag $GITHUB_REF_NAME does not match launcher version $version (expected launcher-v$version)"
+              exit 1
+            fi
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # NSIS installer (+ .sig for the updater). The portable zip is
+          # added in a later step from the plain executable.
+          - os: windows-latest
+            target: ""
+            bundles: nsis
+          # One universal .app/.dmg; tauri-action writes it to both the
+          # darwin-aarch64 and darwin-x86_64 keys of latest.json.
+          - os: macos-latest
+            target: universal-apple-darwin
+            bundles: app,dmg
+          # AppImage is what the updater replaces in place; .deb is for
+          # package-manager installs and is not self-updating.
+          - os: ubuntu-22.04
+            target: ""
+            bundles: appimage,deb
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: launcher/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          # A universal macOS binary is lipo'd from both native targets.
+          targets: ${{ matrix.target == 'universal-apple-darwin' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: launcher/src-tauri
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils
+
+      - name: Install frontend dependencies
+        working-directory: launcher
+        run: npm ci
+
+      - name: Build and upload bundles
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Updater signing (minisign). Generate the pair with
+          # `npm run tauri signer generate` and put the public key in
+          # tauri.conf.json; see launcher/README.md.
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          # --- OS code signing hooks (not wired; see launcher/README.md) ---
+          # macOS Developer ID signing + notarization, read by the Tauri CLI:
+          # APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          # APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          # APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          # APPLE_ID: ${{ secrets.APPLE_ID }}
+          # APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          # APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # Windows Authenticode: import the .pfx in a step before this one
+          # and set bundle.windows.certificateThumbprint (or signCommand) in
+          # tauri.conf.json; the CLI then signs the exe and the installer.
+        with:
+          projectPath: launcher
+          # On a tag: create (or reuse) the draft release for this tag and
+          # upload to it. On manual dispatch: build only.
+          tagName: ${{ needs.version.outputs.publish == 'true' && format('launcher-v{0}', needs.version.outputs.version) || '' }}
+          releaseName: Recompiled Launcher v${{ needs.version.outputs.version }}
+          releaseBody: |
+            Desktop launcher for recompiled.gg: download a port from the catalog, verify its SHA-256 against the lockfile, check your own game data and play.
+
+            Each file's SHA-256 is pinned in `catalog/lock/tools/recompiled-launcher.json` once the daily lockfile refresh sees this release, and `latest.json` lets installed launchers update themselves. The launcher never downloads or links to game data.
+          releaseDraft: true
+          prerelease: false
+          updaterJsonPreferNsis: true
+          uploadUpdaterJson: true
+          uploadWorkflowArtifacts: ${{ needs.version.outputs.publish != 'true' }}
+          args: ${{ matrix.target != '' && format('--target {0} ', matrix.target) || '' }}--bundles ${{ matrix.bundles }}
+
+      # The plain executable, zipped, for players who do not want an
+      # installer. Not self-updating (the updater replaces installs it made),
+      # so the launcher UI points portable users back here.
+      - name: Package Windows portable zip
+        if: runner.os == 'Windows'
+        id: portable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = "${{ needs.version.outputs.version }}"
+          $target = "${{ matrix.target }}"
+          $releaseDir = if ($target) { "launcher/src-tauri/target/$target/release" } else { "launcher/src-tauri/target/release" }
+          # Cargo names the binary after the crate (launcher.exe); give the
+          # portable copy the product name.
+          $exe = Get-ChildItem -Path $releaseDir -Filter *.exe -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (-not $exe) { throw "no executable found in $releaseDir" }
+          $stage = Join-Path $env:RUNNER_TEMP "portable"
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item $exe.FullName (Join-Path $stage "Recompiled Launcher.exe")
+          @(
+            "Recompiled Launcher $version (portable)",
+            "",
+            "Run the executable from any folder. Downloads and installed ports live under",
+            "%LOCALAPPDATA%\dev.recompiled.launcher. This build does not update itself;",
+            "fetch new versions from https://recompiled.gg or the GitHub releases page."
+          ) | Set-Content -Path (Join-Path $stage "README.txt") -Encoding utf8
+          $zip = Join-Path $env:RUNNER_TEMP "Recompiled-Launcher_${version}_x64-portable.zip"
+          Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip -Force
+          Get-FileHash $zip -Algorithm SHA256 | Format-List
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+
+      - name: Upload Windows portable zip to the release
+        if: runner.os == 'Windows' && needs.version.outputs.publish == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "launcher-v${{ needs.version.outputs.version }}" "${{ steps.portable.outputs.zip }}" --clobber
+
+      - name: Keep Windows portable zip as a workflow artifact
+        if: runner.os == 'Windows' && needs.version.outputs.publish != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: recompiled-launcher-windows-portable
+          path: ${{ steps.portable.outputs.zip }}
+
+  summary:
+    needs: [version, build]
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Next steps
+        run: |
+          {
+            echo "## Draft release launcher-v${{ needs.version.outputs.version }} is ready"
+            echo
+            echo "1. Open the draft on the releases page, check the asset list (setup.exe, portable zip, dmg, AppImage, deb, their .sig files and latest.json) and publish it."
+            echo "2. Published, \`releases/latest/download/latest.json\` resolves and installed launchers offer the update."
+            echo "3. The daily lockfile refresh (or \`npm run verify-releases -- --only recompiled-launcher\`) pins the hashes in \`catalog/lock/tools\`; merge that pull request and the site's \"Download the launcher\" panel goes live."
+          } >> "$GITHUB_STEP_SUMMARY"

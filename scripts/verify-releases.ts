@@ -39,6 +39,7 @@ import {
   Emulator,
   Game,
   Lock,
+  Tool,
   Patch,
   PatchLock,
   type AssetRule,
@@ -60,6 +61,7 @@ const LOCK_SUBDIR: Record<EntryKind, string> = {
   game: "games",
   emulator: "emulators",
   patch: "patches",
+  tool: "tools",
 };
 
 type EntryBase = {
@@ -71,7 +73,7 @@ type EntryBase = {
 
 /** The fields the verifier needs from each kind of entry. */
 type Entry =
-  | (EntryBase & { kind: "game" | "emulator"; assets: AssetRule[] })
+  | (EntryBase & { kind: "game" | "emulator" | "tool"; assets: AssetRule[] })
   | (EntryBase & { kind: "patch"; format: PatchFormat; assets: PatchAssetRule[] });
 
 type AnyLock = Lock | PatchLock;
@@ -110,6 +112,21 @@ const SOURCES: Source[] = [
         repo: e.project.repo,
         release: e.release,
         assets: e.assets,
+      };
+    },
+  },
+  {
+    kind: "tool",
+    dir: path.join(ROOT, "catalog", "tools"),
+    parse: (raw) => {
+      const t = Tool.parse(raw);
+      return {
+        kind: "tool",
+        slug: t.slug,
+        title: t.name,
+        repo: t.project.repo,
+        release: t.release,
+        assets: t.assets,
       };
     },
   },
@@ -178,8 +195,16 @@ type ReleaseResponse = {
   published_at: string | null;
   html_url: string;
   prerelease: boolean;
+  draft: boolean;
   assets: AssetResponse[];
 };
+
+/**
+ * A `tag-pattern` entry whose repository has no matching release yet. That
+ * is the normal state before a project's first release, so it is reported
+ * and skipped rather than failing the run.
+ */
+class NoMatchingRelease extends Error {}
 
 async function fetchRelease(
   repo: string,
@@ -196,6 +221,20 @@ async function fetchRelease(
       );
       if (list.length === 0) throw new Error(`no releases for ${repo}`);
       return list[0];
+    }
+    case "tag-pattern": {
+      // Newest first; drafts are only visible with a token and never count.
+      const re = new RegExp(release.pattern);
+      const list = await gh<ReleaseResponse[]>(
+        `repos/${repo}/releases?per_page=30`,
+      );
+      const match = list.find((r) => !r.draft && re.test(r.tag_name));
+      if (!match) {
+        throw new NoMatchingRelease(
+          `no release of ${repo} has a tag matching /${release.pattern}/ yet`,
+        );
+      }
+      return match;
     }
   }
 }
@@ -289,7 +328,7 @@ function matchAssets(
 }
 
 async function verifyBuilds(
-  entry: Extract<Entry, { kind: "game" | "emulator" }>,
+  entry: Extract<Entry, { kind: "game" | "emulator" | "tool" }>,
   release: ReleaseResponse,
   existing: Lock | null,
 ): Promise<{ builds: Build[]; unmatchedRules: number }> {
@@ -592,6 +631,10 @@ async function main() {
           );
         }
       } catch (err) {
+        if (err instanceof NoMatchingRelease) {
+          console.warn(`  skip: ${err.message}`);
+          continue;
+        }
         failures++;
         console.error(`x ${entry.slug}: ${(err as Error).message}`);
       }

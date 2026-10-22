@@ -1,0 +1,22 @@
+{
+  "slug": "recompiled-launcher",
+  "name": "Recompiled Launcher",
+  "project": {
+    "repo": "LogWeaver/recompiled",
+    "homepage": "https://recompiled.gg"
+  },
+  "tagline": "One desktop app that downloads a port from the catalog, verifies the hash, checks your own game data and launches it.",
+  "description": [
+    "The launcher is the catalog as an application. Pick a game, and it downloads the pinned upstream release, hashes it while the bytes arrive, extracts it into its own folder, checks the fingerprint of the ROM or game files you already own, and starts the port. It refreshes the catalog from recompiled.gg on startup and updates itself from signed releases.",
+    "It never downloads or links to game data. The launcher only ever fetches port binaries from the upstream project's GitHub release, and only keeps a download whose SHA-256 matches the lockfile."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "_x64-setup\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "windows", "arch": "x64", "pattern": "_x64-portable\\.zip$", "label": "Windows portable (x64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "_universal\\.dmg$", "label": "macOS (universal)" },
+    { "platform": "linux", "arch": "x64", "pattern": "_amd64\\.AppImage$", "label": "Linux AppImage (x64)" },
+    { "platform": "linux", "arch": "x64", "pattern": "_amd64\\.deb$", "label": "Linux .deb (x64)" }
+  ],
+  "release": { "channel": "tag-pattern", "pattern": "^launcher-v[0-9]+\\.[0-9]+\\.[0-9]+" },
+  "tags": ["launcher", "desktop", "recompiled"]
+}

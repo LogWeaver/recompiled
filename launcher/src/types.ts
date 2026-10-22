@@ -85,6 +85,25 @@ export interface CatalogEntry {
   lock: Lock | null;
 }
 
+/** Where the catalog the UI is showing came from. */
+export type CatalogSource = "remote" | "cached" | "bundled";
+
+/** The envelope served by https://recompiled.gg/catalog.json. */
+export interface RemoteCatalog {
+  schemaVersion: number;
+  /** Newest lockfile check across the catalog, ISO 8601, or null. */
+  catalogUpdatedAt: string | null;
+  games: CatalogEntry[];
+}
+
+export interface LoadedCatalog {
+  entries: CatalogEntry[];
+  source: CatalogSource;
+  updatedAt: string | null;
+  /** Why the live catalog could not be used, when it could not. */
+  problem: string | null;
+}
+
 // --- Rust side -------------------------------------------------------------
 
 export interface AppInfo {

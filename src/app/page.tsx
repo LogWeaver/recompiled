@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { CatalogGrid } from "@/components/catalog-grid";
 import { EmulatorCard } from "@/components/emulator-card";
+import { LauncherPanel } from "@/components/launcher-panel";
 import { PatchCard } from "@/components/patch-card";
-import { getCatalog, getEmulators, getPatches, getStats } from "@/lib/catalog";
+import { getCatalog, getEmulators, getPatches, getStats, getTool } from "@/lib/catalog";
 
 export default function Home() {
   const entries = getCatalog();
   const emulators = getEmulators();
   const patches = getPatches();
   const stats = getStats();
+  const launcher = getTool("recompiled-launcher");
 
   return (
     <>
@@ -76,6 +78,7 @@ export default function Home() {
         </section>
       )}
 
+      <LauncherPanel entry={launcher} />
       {patches.length > 0 && <PatchesSection patches={patches} />}
     </>
   );

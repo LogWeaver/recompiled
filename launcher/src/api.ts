@@ -8,9 +8,16 @@ import type {
   InstallInfo,
   Launched,
   Progress,
+  RemoteCatalog,
 } from "./types";
 
 export const appInfo = () => invoke<AppInfo>("app_info");
+
+/** Download https://recompiled.gg/catalog.json (validated and cached by the Rust side). */
+export const fetchCatalog = (url?: string) => invoke<RemoteCatalog>("fetch_catalog", { url });
+
+/** The catalog from the last successful fetch, or null. */
+export const cachedCatalog = () => invoke<RemoteCatalog | null>("cached_catalog");
 
 export const listInstalled = () => invoke<InstallInfo[]>("list_installed");
 
