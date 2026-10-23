@@ -1,0 +1,58 @@
+{
+  "kind": "game",
+  "slug": "fallout1-ce",
+  "repo": "alexbatalov/fallout1-ce",
+  "repoUrl": "https://github.com/alexbatalov/fallout1-ce",
+  "license": "Other",
+  "stars": 2948,
+  "checkedAt": "2026-10-22T08:33:39.479Z",
+  "release": {
+    "tag": "v1.1.0",
+    "name": "March 2024 (version 1.1)",
+    "publishedAt": "2024-03-03T19:08:06Z",
+    "url": "https://github.com/alexbatalov/fallout1-ce/releases/tag/v1.1.0",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "fallout-ce-windows-x64.zip",
+      "url": "https://github.com/alexbatalov/fallout1-ce/releases/download/v1.1.0/fallout-ce-windows-x64.zip",
+      "size": 1285574,
+      "sha256": "131bc8b72b964afaf77633b45f33f56ce81e1ca732b1b4e90b1ca293f0d7d288",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows (32-bit)",
+      "assetName": "fallout-ce-windows-x86.zip",
+      "url": "https://github.com/alexbatalov/fallout1-ce/releases/download/v1.1.0/fallout-ce-windows-x86.zip",
+      "size": 1107679,
+      "sha256": "a049d90b48f5b8838acb62b0cd8ac39d5a8688549aca845184c03e40601269b4",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS (Intel and Apple silicon)",
+      "assetName": "fallout-ce-macos.dmg",
+      "url": "https://github.com/alexbatalov/fallout1-ce/releases/download/v1.1.0/fallout-ce-macos.dmg",
+      "size": 5049524,
+      "sha256": "db8833e4fe452e5cdff16a4c37893be0a4e5f6b473abe5ae4839a3ba61c11a2c",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "fallout-ce-linux-x64.tar.gz",
+      "url": "https://github.com/alexbatalov/fallout1-ce/releases/download/v1.1.0/fallout-ce-linux-x64.tar.gz",
+      "size": 3645253,
+      "sha256": "54f89e43dc664df3357959eee3ee04f0e6ceeb9879be59a9b7beb918badf50ae",
+      "hashSource": "downloaded"
+    }
+  ]
+}

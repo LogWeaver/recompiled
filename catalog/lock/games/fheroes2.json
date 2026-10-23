@@ -1,0 +1,78 @@
+{
+  "kind": "game",
+  "slug": "fheroes2",
+  "repo": "ihhub/fheroes2",
+  "repoUrl": "https://github.com/ihhub/fheroes2",
+  "license": "GPL-2.0",
+  "stars": 3514,
+  "checkedAt": "2026-10-22T08:33:15.173Z",
+  "release": {
+    "tag": "1.1.17",
+    "name": "version 1.1.17",
+    "publishedAt": "2026-06-30T14:33:54Z",
+    "url": "https://github.com/ihhub/fheroes2/releases/tag/1.1.17",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows installer (x64)",
+      "assetName": "fheroes2_windows_x64_SDL2_installer.exe",
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_windows_x64_SDL2_installer.exe",
+      "size": 36132379,
+      "sha256": "648a2349579ad1ab125bfa21df30716536f991fe761c073a2db0e9e470e690d5",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows portable (x64)",
+      "assetName": "fheroes2_windows_x64_SDL2.zip",
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_windows_x64_SDL2.zip",
+      "size": 12520412,
+      "sha256": "aec387da1acd52cd422b49a6cf463829f790574dd2a970b7929a3d56f1096746",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows portable (32-bit)",
+      "assetName": "fheroes2_windows_x86_SDL2.zip",
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_windows_x86_SDL2.zip",
+      "size": 11894107,
+      "sha256": "dcfe6f3937e2c53061984696f8af10b69676fa3c90ab60b470c344eaa9059603",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "x64",
+      "label": "macOS (Intel; runs on Apple silicon via Rosetta)",
+      "assetName": "fheroes2_macos_x86-64_SDL2.zip",
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_macos_x86-64_SDL2.zip",
+      "size": 5060440,
+      "sha256": "8d2964fa4836623410d302e20dee99f55cc7620f7d3be77d086b38b86ded932b",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux, Ubuntu build (x64)",
+      "assetName": "fheroes2_ubuntu_x86-64_SDL2.zip",
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_ubuntu_x86-64_SDL2.zip",
+      "size": 5529615,
+      "sha256": "ba0bc878e939e1bb93876d059571fce5c907a818d1500c185b06bbf076c1a2d6",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "label": "Linux, Ubuntu build (ARM64)",
+      "assetName": "fheroes2_ubuntu_arm64_SDL2.zip",
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_ubuntu_arm64_SDL2.zip",
+      "size": 5287568,
+      "sha256": "77574d76b89e91c6f6b936ca02b170e634073c1f8adc00d0420ab3ccb4d484b6",
+      "hashSource": "github-digest"
+    }
+  ]
+}

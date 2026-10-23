@@ -1,0 +1,48 @@
+{
+  "slug": "fallout1-ce",
+  "title": "Fallout",
+  "originalPlatform": "pc",
+  "originalYear": 1997,
+  "originalDeveloper": "Interplay Productions",
+  "project": {
+    "name": "Fallout Community Edition",
+    "repo": "alexbatalov/fallout1-ce",
+    "license": "Sustainable Use License",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "The original Fallout reverse-engineered into a modern engine: drop one executable into your install and play at any resolution on Windows, macOS, Linux or mobile.",
+  "description": [
+    "Fallout Community Edition is a fully working re-implementation of Fallout with the same original gameplay, engine bug fixes and some quality-of-life improvements, that works mostly hassle-free on multiple platforms. It is the sibling of the Fallout 2 Community Edition already in this catalog, by the same author, and is based on the v1.1 Reference Edition of the game.",
+    "No game content is included. You must own the game; the Community Edition executable is a drop-in replacement that sits in your own Fallout folder and uses its master.dat, critter.dat and data folder. Window size and fullscreen are set in f1_res.ini."
+  ],
+  "highlights": [
+    "Native on Windows, macOS (Intel and Apple silicon), Linux, Android and iOS",
+    "Any window size or fullscreen via f1_res.ini",
+    "Engine bugs fixed, gameplay untouched",
+    "Drop-in replacement for falloutw.exe"
+  ],
+  "requirements": [
+    {
+      "label": "Your Fallout installation",
+      "description": "Fallout from GOG or Steam, installed. The Community Edition uses its master.dat, critter.dat and data folder. On macOS and Linux, use a Windows installation as the base or extract the GOG installer with innoextract; the MacPlay version's GameData folder also works on macOS.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/alexbatalov/fallout1-ce/blob/HEAD/README.md",
+      "note": "Depending on your copy, master.dat, critter.dat and data may be all lower-case or all upper-case. Either rename them or edit the matching entries in fallout.cfg. Music files (.ACM) must be upper-case."
+    }
+  ],
+  "setup": [
+    "Install Fallout from GOG or Steam.",
+    "Windows: extract the archive and copy fallout-ce.exe into your Fallout folder. It replaces falloutw.exe.",
+    "macOS: copy your Fallout folder somewhere like /Applications/Fallout (or extract the GOG installer with innoextract), then copy fallout-ce.app into it and run it. macOS 10.11 or later.",
+    "Linux: copy your Fallout folder somewhere, copy the fallout-ce binary into it, install libsdl2-2.0-0, and run ./fallout-ce.",
+    "If the game cannot find its data, check the file-name case against fallout.cfg, and set the window size in f1_res.ini."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^fallout-ce-windows-x64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "x86", "pattern": "^fallout-ce-windows-x86\\.zip$", "label": "Windows (32-bit)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^fallout-ce-macos\\.dmg$", "label": "macOS (Intel and Apple silicon)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^fallout-ce-linux-x64\\.tar\\.gz$", "label": "Linux (x64)" }
+  ],
+  "tags": ["fallout", "rpg", "interplay"]
+}

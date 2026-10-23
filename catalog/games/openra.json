@@ -1,0 +1,52 @@
+{
+  "slug": "openra",
+  "title": "Command & Conquer",
+  "originalPlatform": "pc",
+  "originalYear": 1995,
+  "originalDeveloper": "Westwood Studios",
+  "project": {
+    "name": "OpenRA",
+    "repo": "OpenRA/OpenRA",
+    "homepage": "https://www.openra.net",
+    "license": "GPL-3.0",
+    "kind": "reimplementation",
+    "maturity": "stable"
+  },
+  "tagline": "A free real-time strategy engine that reimagines Command & Conquer, Red Alert and Dune 2000, and fetches EA's freeware game files itself on first run.",
+  "description": [
+    "OpenRA is a libre, open-source real-time strategy engine for the early Westwood classics. It ships three mods: reimaginings of Command & Conquer: Tiberian Dawn, Command & Conquer: Red Alert and Dune 2000. It is a clean-room implementation built by reverse engineering the game files, with no code from the original executables.",
+    "It is deliberately not a clone. OpenRA rebalances the factions and units, adds fog of war, modern right-click controls (classic controls are an option), Lua-scripted missions and a built-in map and mod resource centre. EA has not endorsed and does not support it.",
+    "This is the one entry in the catalog where you supply nothing up front. EA released Command & Conquer and Red Alert as freeware, and on the first run OpenRA offers to download the stripped-down set of game files each mod needs, or to copy the full set, including music and videos, from your own installed copy or disc image."
+  ],
+  "highlights": [
+    "Tiberian Dawn, Red Alert and Dune 2000 in one download",
+    "Downloads the freeware game files itself; nothing to find",
+    "Modern RTS controls, fog of war, rebalanced factions",
+    "Online multiplayer with a built-in server browser",
+    "Windows, macOS and Linux"
+  ],
+  "requirements": [
+    {
+      "label": "Game files for each mod (OpenRA downloads them)",
+      "description": "EA released Command & Conquer and Red Alert as freeware, so when you first start a mod OpenRA downloads the base game files it needs (around 15 MB per game) from the project's own mirrors. Dune 2000 is handled the same way. Music and full-motion videos are optional; to get them, OpenRA can copy the complete assets from your own copy of the game: the Ultimate Collection on Origin or Steam, the Remastered Collection, or a disc image of the freeware or First Decade releases.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/OpenRA/OpenRA/wiki/FAQ",
+      "note": "You do not need to own anything to play. Only the optional music and videos need your own copy of the original game."
+    }
+  ],
+  "setup": [
+    "Run the downloaded installer, or extract the portable archive into a folder of your choosing. On macOS open the disk image and drag OpenRA to Applications; on Linux mark the AppImage executable and run it.",
+    "Start OpenRA and choose a mod: Red Alert, Tiberian Dawn or Dune 2000 (on Linux each mod is its own AppImage).",
+    "When the mod asks about game content, choose the quick install to download the freeware files, or use Manage Content and Detect Disc or Installation to copy everything from your own copy of the game.",
+    "Play. Multiplayer and the map resource centre are built in."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^OpenRA-release-\\d+-x64\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "windows", "arch": "x64", "pattern": "^OpenRA-release-\\d+-x64-winportable\\.zip$", "label": "Windows portable (x64)" },
+    { "platform": "macos", "pattern": "^OpenRA-release-\\d+\\.dmg$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^OpenRA-Red-Alert-x86_64\\.AppImage$", "label": "Linux AppImage: Red Alert (x64)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^OpenRA-Tiberian-Dawn-x86_64\\.AppImage$", "label": "Linux AppImage: Tiberian Dawn (x64)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^OpenRA-Dune-2000-x86_64\\.AppImage$", "label": "Linux AppImage: Dune 2000 (x64)" }
+  ],
+  "tags": ["command-and-conquer", "red-alert", "dune-2000", "rts", "westwood", "multiplayer", "freeware"]
+}

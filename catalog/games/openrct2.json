@@ -1,0 +1,50 @@
+{
+  "slug": "openrct2",
+  "title": "RollerCoaster Tycoon 2",
+  "originalPlatform": "pc",
+  "originalYear": 2002,
+  "originalDeveloper": "Chris Sawyer",
+  "project": {
+    "name": "OpenRCT2",
+    "repo": "OpenRCT2/OpenRCT2",
+    "homepage": "https://openrct2.io",
+    "license": "GPL-3.0",
+    "kind": "reimplementation",
+    "maturity": "stable"
+  },
+  "tagline": "RollerCoaster Tycoon 2 rebuilt as an open-source engine: modern platforms, higher limits, better AI and cooperative multiplayer, running from your own copy's files.",
+  "description": [
+    "OpenRCT2 is an open-source re-implementation of RollerCoaster Tycoon 2, the park construction and management game Chris Sawyer originally wrote in x86 assembly. It plays the original scenarios and sandbox parks and adds support for modern platforms, an improved interface, improved guest and staff AI, more editing tools, increased limits and cooperative multiplayer.",
+    "It also brings back mechanics from the first RollerCoaster Tycoon that RCT2 dropped, such as the in-game mountain tool, the \"have fun\" objective and launched coasters. If you own RollerCoaster Tycoon 1 and its expansions, OpenRCT2 can load those scenarios too.",
+    "No game content is included. OpenRCT2 reads the graphics, sounds and scenarios from your own RollerCoaster Tycoon 2 installation."
+  ],
+  "highlights": [
+    "Windows, macOS and Linux, including ARM Windows",
+    "Cooperative multiplayer",
+    "Improved guest and staff AI, more editing tools, higher limits",
+    "RCT1 scenarios and mechanics when you own RCT1 as well",
+    "Monthly releases and a large plug-in scene"
+  ],
+  "requirements": [
+    {
+      "label": "Your RollerCoaster Tycoon 2 installation",
+      "description": "RollerCoaster Tycoon 2 from Steam (the Triple Thrill Pack) or GOG, installed. OpenRCT2 needs the original game's files to play. If you also own the original RollerCoaster Tycoon and its expansions, you can point OpenRCT2 at them to play the RCT1 scenarios.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/OpenRCT2/OpenRCT2/blob/HEAD/README.md"
+    }
+  ],
+  "setup": [
+    "Install RollerCoaster Tycoon 2 from Steam or GOG.",
+    "Run the downloaded installer, or extract the portable archive into a folder of your choosing.",
+    "Start OpenRCT2. It needs the folder where RollerCoaster Tycoon 2 is installed; tell it where that is if it does not find it on its own.",
+    "Optionally point OpenRCT2 at your RollerCoaster Tycoon 1 installation to add the original scenarios."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^OpenRCT2-v[\\d.]+-windows-portable-x64\\.zip$", "label": "Windows portable (x64)" },
+    { "platform": "windows", "arch": "x64", "pattern": "^OpenRCT2-v[\\d.]+-windows-installer-x64\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "windows", "arch": "arm64", "pattern": "^OpenRCT2-v[\\d.]+-windows-portable-arm64\\.zip$", "label": "Windows portable (ARM64)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^OpenRCT2-v[\\d.]+-macos-universal\\.zip$", "label": "macOS (Universal)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^OpenRCT2-v[\\d.]+-linux-x86_64\\.AppImage$", "label": "Linux AppImage (x64)" }
+  ],
+  "tags": ["rollercoaster-tycoon", "tycoon", "simulation", "multiplayer", "mods"]
+}

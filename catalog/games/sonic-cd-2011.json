@@ -1,0 +1,49 @@
+{
+  "slug": "sonic-cd-2011",
+  "title": "Sonic CD (2011)",
+  "originalPlatform": "pc",
+  "originalYear": 2011,
+  "originalDeveloper": "Christian Whitehead",
+  "project": {
+    "name": "RSDKv3 Decompilation",
+    "repo": "RSDKModding/RSDKv3-Decompilation",
+    "license": "RSDKv3/v4 Decompilation Source Code License v2 (non-commercial)",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "A full decompilation of Retro Engine v3 and the 2011 remaster of Sonic CD: pixel-perfect, remappable, moddable, and run from your own copy's data.",
+  "description": [
+    "The RSDK modding team decompiled Retro Engine v3, the engine behind the 2011 remaster of Sonic CD. Compared with the official PC version it gives a sharp, pixel-perfect display, fully remappable controls through settings.ini, a window that respects Windows shortcuts, and native x64 as well as x86 builds. It also supports the updated mobile scripts, so features the official PC version never received can be played on PC.",
+    "Like its sibling decompilations it has a built-in mod loader and API with save-file redirection, a dev menu, and can load save data from Steam's userdata folder if you played the original Steam version.",
+    "No game content is included. Without the assets from an official release the decompilation will not run. The team's license requires every prebuilt binary to ship with the Origins Plus DLC content disabled by default."
+  ],
+  "highlights": [
+    "Pixel-perfect rendering with full palette support",
+    "Remappable controls and a settings.ini",
+    "Mod loader and mobile-script features on PC",
+    "Loads your Steam saves",
+    "Windows (x64 and 32-bit), macOS and Linux builds"
+  ],
+  "requirements": [
+    {
+      "label": "Data files from your copy of Sonic CD (2011)",
+      "description": "The game data from an official release: the original Steam release or Sonic Origins on Steam, Sonic Origins on the Epic Games Store or Switch, or the mobile releases on iOS and Android (delisted, but redownloadable from your purchase history if you bought them). You only need the assets, not a working install. The project's datapack guide explains which files to take from each source.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/RSDKModding/RSDKv3-Decompilation/blob/HEAD/README.md",
+      "note": "Only the FMV files from the original Steam release are supported; the mobile and Origins video files do not work."
+    }
+  ],
+  "setup": [
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Copy the data files from your own copy of Sonic CD into that folder, following the project's datapack guide for your source (Steam, Origins or mobile).",
+    "On Windows, set useSteamDir in settings.ini if you want to keep using the saves from your original Steam version.",
+    "Run the executable."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^v3-windows-x64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "x86", "pattern": "^v3-windows\\.zip$", "label": "Windows (32-bit)" },
+    { "platform": "macos", "pattern": "^v3-mac\\.zip$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^v3-linux\\.zip$", "label": "Linux (x64)" }
+  ],
+  "tags": ["sonic", "sega", "rsdk", "mods"]
+}

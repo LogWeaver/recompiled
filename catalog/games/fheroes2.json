@@ -1,0 +1,49 @@
+{
+  "slug": "fheroes2",
+  "title": "Heroes of Might and Magic II",
+  "originalPlatform": "pc",
+  "originalYear": 1996,
+  "originalDeveloper": "New World Computing",
+  "project": {
+    "name": "fheroes2",
+    "repo": "ihhub/fheroes2",
+    "homepage": "https://ihhub.github.io/fheroes2/",
+    "license": "GPL-2.0",
+    "kind": "reimplementation",
+    "maturity": "stable"
+  },
+  "tagline": "A from-scratch recreation of the Heroes of Might and Magic II engine with high-resolution graphics, better AI and hundreds of fixes, fed by your own copy or the free demo.",
+  "description": [
+    "fheroes2 is a recreation of the Heroes of Might and Magic II game engine, written from scratch. It reproduces the original game with significant improvements in gameplay, graphics and logic: high-resolution graphics, improved AI, numerous fixes and user interface improvements. Releases are frequent and the project keeps a detailed list of every change.",
+    "No game content is included. All rights to the original game and its resources belong to Ubisoft, and the project advises buying it on GOG or the Ubisoft Store. A bundled script extracts the resources from your copy. If you do not own the game, another bundled script downloads the free English demo and extracts its resources instead."
+  ],
+  "highlights": [
+    "High-resolution graphics and widescreen",
+    "Improved AI and countless gameplay fixes",
+    "Bundled scripts extract resources from your copy or the free demo",
+    "Windows installer and portable builds, macOS, Linux, Android, Vita and Switch"
+  ],
+  "requirements": [
+    {
+      "label": "Heroes of Might and Magic II (full game or free demo)",
+      "description": "The full game from GOG or the Ubisoft Store, or the free English demo. fheroes2 needs the ANIM, DATA, MAPS and MUSIC folders from the original game (some may be missing depending on your version). The Windows installer offers to extract them during setup; the ZIP builds ship an extract_homm2_resources script that searches for your installation, and a download_demo_version script that fetches the demo for you.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/ihhub/fheroes2/blob/HEAD/docs/INSTALL.md"
+    }
+  ],
+  "setup": [
+    "On Windows run the installer and, when prompted, choose to extract resources from your installed copy of the game or to download the demo. Or extract the ZIP archive and run extract_homm2_resources.bat (or download_demo_version.bat) from it.",
+    "On macOS or Linux, extract the ZIP archive and run script/homm2/extract_homm2_resources.sh with your game folder, or script/demo/download_demo_version.sh; GOG's installer can be unpacked with innoextract first. The macOS build also needs the SDL libraries from script/macos (brew bundle).",
+    "Alternatively copy the ANIM, DATA, MAPS and MUSIC folders from the original game into the fheroes2 folder (or ~/.fheroes2 on macOS and Linux) by hand.",
+    "Run fheroes2."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^fheroes2_windows_x64_SDL2_installer\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "windows", "arch": "x64", "pattern": "^fheroes2_windows_x64_SDL2\\.zip$", "label": "Windows portable (x64)" },
+    { "platform": "windows", "arch": "x86", "pattern": "^fheroes2_windows_x86_SDL2\\.zip$", "label": "Windows portable (32-bit)" },
+    { "platform": "macos", "arch": "x64", "pattern": "^fheroes2_macos_x86-64_SDL2\\.zip$", "label": "macOS (Intel; runs on Apple silicon via Rosetta)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^fheroes2_ubuntu_x86-64_SDL2\\.zip$", "label": "Linux, Ubuntu build (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "^fheroes2_ubuntu_arm64_SDL2\\.zip$", "label": "Linux, Ubuntu build (ARM64)" }
+  ],
+  "tags": ["heroes-of-might-and-magic", "homm2", "strategy", "turn-based"]
+}

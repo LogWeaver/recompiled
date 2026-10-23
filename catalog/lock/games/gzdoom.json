@@ -1,0 +1,57 @@
+{
+  "kind": "game",
+  "slug": "gzdoom",
+  "repo": "ZDoom/gzdoom",
+  "repoUrl": "https://github.com/ZDoom/gzdoom",
+  "license": "GPL-3.0",
+  "stars": 3119,
+  "checkedAt": "2026-10-22T08:33:33.517Z",
+  "release": {
+    "tag": "g4.14.2",
+    "name": "GZDoom g4.14.2",
+    "publishedAt": "2025-05-03T10:10:18Z",
+    "url": "https://github.com/ZDoom/gzdoom/releases/tag/g4.14.2",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "gzdoom-4-14-2-windows.zip",
+      "url": "https://github.com/ZDoom/gzdoom/releases/download/g4.14.2/gzdoom-4-14-2-windows.zip",
+      "size": 21879627,
+      "sha256": "6d01c5bb48610cebfa9dfd0b7705a1e20bfd56032a74484ac256d8c4e3c51bee",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "macos",
+      "label": "macOS",
+      "assetName": "gzdoom-4-14-2-macos.zip",
+      "url": "https://github.com/ZDoom/gzdoom/releases/download/g4.14.2/gzdoom-4-14-2-macos.zip",
+      "size": 36442242,
+      "sha256": "0f2e638574ce2a2b5adec3613cf3fc1c66f63468019d412bb8dc8787ee78fb05",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux .deb for Debian/Ubuntu (x64)",
+      "assetName": "gzdoom_4.14.2_amd64.deb",
+      "url": "https://github.com/ZDoom/gzdoom/releases/download/g4.14.2/gzdoom_4.14.2_amd64.deb",
+      "size": 19836908,
+      "sha256": "15762da40d310d3688fb8a44ded3759424aa51a24277a024488a5b8aea573e2f",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "label": "Linux .deb for Debian/Ubuntu (ARM64)",
+      "assetName": "gzdoom_4.14.2_arm64.deb",
+      "url": "https://github.com/ZDoom/gzdoom/releases/download/g4.14.2/gzdoom_4.14.2_arm64.deb",
+      "size": 18394048,
+      "sha256": "863b017a9dfb7ecac9f57250751333ee6685558de9fccc70607ead8d6c7c7317",
+      "hashSource": "downloaded"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "kind": "game",
+  "slug": "openra",
+  "repo": "OpenRA/OpenRA",
+  "repoUrl": "https://github.com/OpenRA/OpenRA",
+  "license": "GPL-3.0",
+  "stars": 17624,
+  "checkedAt": "2026-10-22T08:33:06.437Z",
+  "release": {
+    "tag": "release-20250330",
+    "name": "",
+    "publishedAt": "2025-03-30T17:36:43Z",
+    "url": "https://github.com/OpenRA/OpenRA/releases/tag/release-20250330",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows installer (x64)",
+      "assetName": "OpenRA-release-20250330-x64.exe",
+      "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330-x64.exe",
+      "size": 61266292,
+      "sha256": "4e447619992f4531005c404366268a8d66dc7e0f327b3b17cb02c9b0df1aaeee",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows portable (x64)",
+      "assetName": "OpenRA-release-20250330-x64-winportable.zip",
+      "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330-x64-winportable.zip",
+      "size": 73079233,
+      "sha256": "880d46098dbdafaabf26a1c2411f23d60abe0a5c78f5b9eaf23c1e45ce6cb6fc",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "macos",
+      "label": "macOS",
+      "assetName": "OpenRA-release-20250330.dmg",
+      "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330.dmg",
+      "size": 159559841,
+      "sha256": "2a78cd58603fd06ed6006ae5916065455a7ac7c1290dba1d06c0292bad4238ab",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage: Red Alert (x64)",
+      "assetName": "OpenRA-Red-Alert-x86_64.AppImage",
+      "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-Red-Alert-x86_64.AppImage",
+      "size": 44026360,
+      "sha256": "3cb71c7428188c8526dd8916993fc16fa17ba5f28a35968a8267f3db9f2186fe",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage: Tiberian Dawn (x64)",
+      "assetName": "OpenRA-Tiberian-Dawn-x86_64.AppImage",
+      "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-Tiberian-Dawn-x86_64.AppImage",
+      "size": 55323128,
+      "sha256": "b3d202d1bf701be5989c41c256d19bd2b1788694df01e343ade865cf1190706b",
+      "hashSource": "downloaded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux AppImage: Dune 2000 (x64)",
+      "assetName": "OpenRA-Dune-2000-x86_64.AppImage",
+      "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-Dune-2000-x86_64.AppImage",
+      "size": 47892984,
+      "sha256": "7585986bf0cd488debaec3fadf853c1901003eff945dbad5de95b0b6bd781a67",
+      "hashSource": "downloaded"
+    }
+  ]
+}

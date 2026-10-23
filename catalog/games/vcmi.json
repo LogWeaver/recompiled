@@ -1,0 +1,52 @@
+{
+  "slug": "vcmi",
+  "title": "Heroes of Might and Magic III",
+  "originalPlatform": "pc",
+  "originalYear": 1999,
+  "originalDeveloper": "New World Computing",
+  "project": {
+    "name": "VCMI",
+    "repo": "vcmi/vcmi",
+    "homepage": "https://vcmi.eu/",
+    "license": "GPL-2.0",
+    "kind": "reimplementation",
+    "maturity": "stable"
+  },
+  "tagline": "An open-source recreation of the Heroes of Might and Magic III engine that imports your own copy's data and extends the game with mods, new towns and modern resolutions.",
+  "description": [
+    "VCMI is an open-source recreation of the Heroes of Might and Magic III engine, giving it new and extended possibilities: high resolutions, a mod system with new towns and campaigns, a map editor, touch-screen support and ports to every major desktop and mobile platform. Major releases come around three times a year.",
+    "No game content is included. VCMI requires the original Heroes III data files. Its launcher imports them for you from the GOG offline installer or from an existing Heroes III installation (Complete or Shadow of Death edition).",
+    "Saves made with a different major version of VCMI are usually not loadable, so finish ongoing games before updating."
+  ],
+  "highlights": [
+    "High resolutions and widescreen",
+    "Launcher imports game data straight from the GOG installer",
+    "Mod support with new towns, campaigns and a map editor",
+    "Windows, macOS, Linux, Android and iOS",
+    "Heroes Chronicles supported"
+  ],
+  "requirements": [
+    {
+      "label": "Heroes III data files",
+      "description": "Heroes of Might and Magic III, Complete or Shadow of Death edition. The easiest source is the GOG offline backup installer, which comes as an .exe and a .bin file; the VCMI launcher reads both directly. An existing installation works too: the launcher detects it, or you copy its Data, Maps and Mp3 folders into Documents\\My Games\\vcmi.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/vcmi/vcmi/blob/HEAD/docs/players/Installation_Windows.md"
+    }
+  ],
+  "setup": [
+    "Run the downloaded installer (Windows), open the disk image (macOS) or mark the AppImage executable (Linux), then start VCMI Launcher.",
+    "Pick your language, then choose how to import Heroes III: select the GOG offline installer's .exe (the .bin is found automatically), or let the launcher detect an existing installation.",
+    "If detection fails, copy the Data, Maps and Mp3 folders from your Heroes III installation into Documents\\My Games\\vcmi and press Scan again.",
+    "Follow the launcher's remaining steps, optionally install the recommended mods, and press Start game."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^VCMI-Windows-x64\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "windows", "arch": "x64", "pattern": "^VCMI-Windows\\.zip$", "label": "Windows portable" },
+    { "platform": "windows", "arch": "arm64", "pattern": "^VCMI-Windows-arm64\\.exe$", "label": "Windows installer (ARM64)" },
+    { "platform": "macos", "arch": "arm64", "pattern": "^VCMI-macOS-arm\\.dmg$", "label": "macOS (Apple silicon)" },
+    { "platform": "macos", "arch": "x64", "pattern": "^VCMI-macOS-intel\\.dmg$", "label": "macOS (Intel)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^VCMI-Linux-x64\\.AppImage$", "label": "Linux AppImage (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "^VCMI-Linux-arm64\\.AppImage$", "label": "Linux AppImage (ARM64)" }
+  ],
+  "tags": ["heroes-of-might-and-magic", "homm3", "strategy", "turn-based", "mods", "multiplayer"]
+}

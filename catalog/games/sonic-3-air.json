@@ -1,0 +1,50 @@
+{
+  "slug": "sonic-3-air",
+  "title": "Sonic 3 & Knuckles",
+  "originalPlatform": "genesis",
+  "originalYear": 1994,
+  "originalDeveloper": "Sonic Team",
+  "project": {
+    "name": "Sonic 3 A.I.R.",
+    "repo": "Eukaryot/sonic3air",
+    "homepage": "https://sonic3air.org/",
+    "license": "GPL-3.0",
+    "kind": "reimplementation",
+    "maturity": "stable"
+  },
+  "tagline": "Angel Island Revisited: a fan-made remaster of Sonic 3 & Knuckles that runs the game from your Steam copy's ROM with widescreen, a remastered soundtrack and deep modding.",
+  "description": [
+    "Sonic 3 A.I.R. (Angel Island Revisited) is a non-profit fan remaster of Sonic 3 & Knuckles. It is built on the author's own Oxygen Engine, which emulates the aspects of Sega Genesis hardware the game needs while the game logic itself runs as scripts in the project's lemonscript language, so almost everything can be modded. Pause and act-select menus, options, Ghost Sync online features and a dev mode for mod development are all part of the stable release.",
+    "The project is not affiliated with SEGA or Sonic Team and makes no money; any commercial use without SEGA's consent is prohibited. The engine, scripts and tools are GPL-3.0.",
+    "No game content is included. A.I.R. needs the Sonic 3 & Knuckles ROM, and the file it looks for is the one that ships with the Steam release of Sonic 3 & Knuckles."
+  ],
+  "highlights": [
+    "Widescreen, 60 fps and a remastered soundtrack",
+    "Reads the ROM straight from the Steam copy of Sonic 3 & Knuckles",
+    "Extensive mod support with an in-game mod browser",
+    "Windows, macOS, Linux, Android and web builds",
+    "Game logic in scripts, so even the menus are moddable"
+  ],
+  "requirements": [
+    {
+      "label": "Sonic_Knuckles_wSonic3.bin from the Steam release of Sonic 3 & Knuckles",
+      "description": "The Sonic 3 & Knuckles ROM as shipped in the Steam release (the file named Sonic_Knuckles_wSonic3.bin, 4 MB). A.I.R. checks the file's size and its own checksum before it will start. If Sonic 3 & Knuckles is installed through Steam, A.I.R. can find the file itself.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/Eukaryot/sonic3air/blob/HEAD/Oxygen/sonic3air/source/sonic3air/ConfigurationImpl.cpp",
+      "note": "Upstream checks the ROM with a 64-bit checksum of its own rather than a standard hash, so there is no MD5 or SHA-256 to compare here. The expected size is 4,194,304 bytes."
+    }
+  ],
+  "setup": [
+    "Install Sonic 3 & Knuckles from Steam, or have the ROM file from it ready.",
+    "Extract the downloaded archive into a folder of your choosing (on macOS, open the disk image).",
+    "Run Sonic 3 A.I.R. On first start it looks for the Steam copy; if it cannot find it, point it at your Sonic_Knuckles_wSonic3.bin.",
+    "Play. Mods can be dropped into the mods folder or installed from the in-game mod menu."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^sonic3air_game_64bit\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "x86", "pattern": "^sonic3air_game\\.zip$", "label": "Windows (32-bit)" },
+    { "platform": "macos", "pattern": "^sonic3air_mac_\\d+\\.dmg$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^sonic3air_game\\.tar\\.gz$", "label": "Linux (x64)" }
+  ],
+  "tags": ["sonic", "sega", "genesis", "remaster", "mods"]
+}

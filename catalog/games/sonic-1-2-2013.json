@@ -1,0 +1,48 @@
+{
+  "slug": "sonic-1-2-2013",
+  "title": "Sonic the Hedgehog 1 & 2 (2013)",
+  "originalPlatform": "pc",
+  "originalYear": 2013,
+  "originalDeveloper": "Christian Whitehead, Headcannon",
+  "project": {
+    "name": "RSDKv4 Decompilation",
+    "repo": "RSDKModding/RSDKv4-Decompilation",
+    "license": "RSDKv3/v4 Decompilation Source Code License v2 (non-commercial)",
+    "kind": "decompilation",
+    "maturity": "stable"
+  },
+  "tagline": "A complete decompilation of Retro Engine v4 and the Sonic 1 and Sonic 2 (2013) remasters, playable on PC from the data files of your own copy.",
+  "description": [
+    "The RSDK modding team decompiled Retro Engine v4 in full, together with the menus from the 2013 remasters of Sonic 1 and Sonic 2. The result is a native PC version of the remasters that were originally made for phones and later folded into Sonic Origins, with a built-in mod loader and API, a script compiler, a settings.ini and a dev menu.",
+    "It adds things the official releases never had on PC: a custom menu and networking system so anyone can host and join Sonic 2's 2P VS mode, Egg Gauntlet Zone in Sonic 2's Time Attack when your copy includes it, and save-file redirection for mods.",
+    "No game content is included. Without the data files from an official release the decompilation will not run. The team's license requires every prebuilt binary to ship with the Origins Plus DLC content disabled by default."
+  ],
+  "highlights": [
+    "Sonic 1 and Sonic 2 (2013) natively on PC",
+    "Built-in mod loader with save redirection and custom achievements",
+    "Online 2P VS for Sonic 2 with your own server",
+    "Transfer mobile saves by copying one file",
+    "Windows (x64 and 32-bit) and Linux builds"
+  ],
+  "requirements": [
+    {
+      "label": "Data files from your copy of Sonic 1 and/or Sonic 2 (2013)",
+      "description": "The game data from an official release: Sonic Origins on Steam, the Epic Games Store or Switch, or the mobile releases on iOS and Android (delisted, but redownloadable from your purchase history if you bought them). You only need the assets, not a working install of the official game. The project's datapack guide explains which files to take from each source.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/RSDKModding/RSDKv4-Decompilation/blob/HEAD/README.md",
+      "note": "To carry over an Android save from before the \"forever\" update, copy SGame.bin from Android/data/com.sega.sonic1 (or sonic2) into the decompilation's folder as SData.bin."
+    }
+  ],
+  "setup": [
+    "Extract the downloaded archive into a folder of your choosing.",
+    "Copy the data files from your own copy of Sonic 1 or Sonic 2 into that folder, following the project's datapack guide for your source (Origins or mobile).",
+    "Optionally copy your mobile save in as SData.bin.",
+    "Run the executable. Settings live in settings.ini next to it."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^v4-windows-x64\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "x86", "pattern": "^v4-windows\\.zip$", "label": "Windows (32-bit)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^v4-linux\\.zip$", "label": "Linux (x64)" }
+  ],
+  "tags": ["sonic", "sega", "rsdk", "mods", "multiplayer"]
+}

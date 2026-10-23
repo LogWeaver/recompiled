@@ -1,0 +1,57 @@
+{
+  "kind": "game",
+  "slug": "sonic-3-air",
+  "repo": "Eukaryot/sonic3air",
+  "repoUrl": "https://github.com/Eukaryot/sonic3air",
+  "license": "GPL-3.0",
+  "stars": 663,
+  "checkedAt": "2026-10-22T08:33:34.539Z",
+  "release": {
+    "tag": "v26.03.28.0-stable",
+    "name": "Stable Update v26.03.28.0",
+    "publishedAt": "2026-03-28T15:37:07Z",
+    "url": "https://github.com/Eukaryot/sonic3air/releases/tag/v26.03.28.0-stable",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "sonic3air_game_64bit.zip",
+      "url": "https://github.com/Eukaryot/sonic3air/releases/download/v26.03.28.0-stable/sonic3air_game_64bit.zip",
+      "size": 17100662,
+      "sha256": "857f8608cf9ad930280dcd0ffd3ebd02a937180a37c78901c9adad882eaefbf7",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows (32-bit)",
+      "assetName": "sonic3air_game.zip",
+      "url": "https://github.com/Eukaryot/sonic3air/releases/download/v26.03.28.0-stable/sonic3air_game.zip",
+      "size": 16318469,
+      "sha256": "f9b2151aafaa167b95f5f27c4bb5c7b53e694c54df3055369aad7f21f4538fbf",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "label": "macOS",
+      "assetName": "sonic3air_mac_260328.dmg",
+      "url": "https://github.com/Eukaryot/sonic3air/releases/download/v26.03.28.0-stable/sonic3air_mac_260328.dmg",
+      "size": 24326656,
+      "sha256": "3631938e71df8c612bc9f5dc1a9b3ea12dce63d33f8160d122b6bea8d03fddaf",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "sonic3air_game.tar.gz",
+      "url": "https://github.com/Eukaryot/sonic3air/releases/download/v26.03.28.0-stable/sonic3air_game.tar.gz",
+      "size": 19877172,
+      "sha256": "b8e268e09eb0bd8241f9e1b75be5b1ee42b8e7f1dbcea1181e54068fe5a8d7b0",
+      "hashSource": "github-digest"
+    }
+  ]
+}

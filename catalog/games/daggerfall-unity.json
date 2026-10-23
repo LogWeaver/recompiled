@@ -1,0 +1,49 @@
+{
+  "slug": "daggerfall-unity",
+  "title": "The Elder Scrolls II: Daggerfall",
+  "originalPlatform": "pc",
+  "originalYear": 1996,
+  "originalDeveloper": "Bethesda Softworks",
+  "project": {
+    "name": "Daggerfall Unity",
+    "repo": "Interkarma/daggerfall-unity",
+    "homepage": "http://www.dfworkshop.net",
+    "license": "MIT",
+    "kind": "reimplementation",
+    "maturity": "stable"
+  },
+  "tagline": "Daggerfall recreated in the Unity engine with modern controls, huge draw distances and a massive mod scene, using the DOS game files Bethesda gives away for free.",
+  "description": [
+    "Daggerfall Unity is an open-source recreation of Daggerfall in the Unity engine by Daggerfall Workshop. It keeps the adventure and intrigue of the original with all its charm, adds hundreds of fixes and quality-of-life enhancements, and has extensive mod support with an active creator community.",
+    "It runs natively on Windows, Linux and macOS without emulation. Retro graphics are boosted by a modern engine and lighting at high widescreen resolutions, or you can play in a retro 320x200 or 640x400 mode with VGA palettes. Draw distances are huge even without mods, and mods can overhaul the graphics and gameplay entirely.",
+    "No game content is included, but this is the cheapest bring-your-own-copy in the catalog: Bethesda gives the DOS version of Daggerfall away free on Steam, and that provides every texture, model and sound Daggerfall Unity needs."
+  ],
+  "highlights": [
+    "The game data is free: DOS Daggerfall is a free download on Steam",
+    "High-resolution widescreen or optional retro VGA mode",
+    "Smooth first-person controls and huge draw distances",
+    "Hundreds of mods, from graphics overhauls to new quests and guilds",
+    "Windows, Linux and macOS without emulation"
+  ],
+  "requirements": [
+    {
+      "label": "DOS Daggerfall game files (free)",
+      "description": "A copy of DOS Daggerfall, which Bethesda provides free on Steam. Daggerfall Unity needs its DF/DAGGER folder (on Steam, under steamapps/common/The Elder Scrolls Daggerfall/DF/DAGGER). The Steam release has been updated to work out of the box; an older copy may be missing .VID files. On Linux or macOS, copy that folder over from the Steam install.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/Interkarma/daggerfall-unity/blob/HEAD/README.md"
+    }
+  ],
+  "setup": [
+    "Install The Elder Scrolls II: Daggerfall from Steam, where it is free.",
+    "Unzip the downloaded archive into its own folder, for example a folder named after the version. Never unzip a new version on top of an old one.",
+    "Run DaggerfallUnity (DaggerfallUnity.exe on Windows). When prompted, navigate to the DF/DAGGER folder of your Daggerfall installation; the launcher turns green when it has everything.",
+    "Set your resolution, press Test, then OK, and play."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^dfu_windows_64bit-v[\\d.]+\\.zip$", "label": "Windows (x64)" },
+    { "platform": "windows", "arch": "x86", "pattern": "^dfu_windows_32bit-v[\\d.]+\\.zip$", "label": "Windows (32-bit)" },
+    { "platform": "macos", "arch": "universal", "pattern": "^dfu_mac_universal-v[\\d.]+\\.zip$", "label": "macOS (Universal)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^dfu_linux_64bit-v[\\d.]+\\.zip$", "label": "Linux (x64)" }
+  ],
+  "tags": ["daggerfall", "elder-scrolls", "bethesda", "rpg", "mods", "free-game-data"]
+}

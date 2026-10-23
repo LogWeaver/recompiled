@@ -1,0 +1,49 @@
+{
+  "slug": "openmw",
+  "title": "The Elder Scrolls III: Morrowind",
+  "originalPlatform": "pc",
+  "originalYear": 2002,
+  "originalDeveloper": "Bethesda Softworks",
+  "project": {
+    "name": "OpenMW",
+    "repo": "OpenMW/openmw",
+    "homepage": "https://www.openmw.org",
+    "license": "GPL-3.0",
+    "kind": "reimplementation",
+    "maturity": "beta"
+  },
+  "tagline": "An open-source engine that plays Morrowind and both expansions from your own copy, with modern rendering, no engine bugs and its own construction set.",
+  "description": [
+    "OpenMW is an open-source, open-world RPG engine that supports playing Morrowind by Bethesda Softworks. The main quests of Morrowind, Tribunal and Bloodmoon are all completable; some issues with side quests are to be expected but rare. Even before its 1.0 release it adds features the original engine never had, such as improved graphics and user interfaces.",
+    "It also comes with OpenMW-CS, a replacement for Bethesda's Construction Set. Mods written for the original engine are hit-and-miss: OpenMW's script compiler checks more strictly than Morrowind does, and some mods rely on quirks or engine bugs, so compatibility is handled case by case.",
+    "No game content is included. You need to own Morrowind; OpenMW's launcher finds the installed data files on its own when both are installed properly, including a Morrowind installed under Wine. The GitHub repository is a mirror of the main project on GitLab, but releases are published on GitHub.",
+    "Officially supported platforms are Windows 10 or later, macOS 14.8 or later, and Linux. 32-bit systems are not supported."
+  ],
+  "highlights": [
+    "Morrowind, Tribunal and Bloodmoon main quests completable",
+    "Modern renderer with long draw distances and shaders",
+    "OpenMW-CS, a replacement for the Construction Set",
+    "Windows, macOS (Intel and Apple silicon) and Linux"
+  ],
+  "requirements": [
+    {
+      "label": "Your Morrowind installation",
+      "description": "Morrowind, installed from GOG, Steam or disc. OpenMW uses its data files (Morrowind.esm and the Data Files folder, plus Tribunal.esm and Bloodmoon.esm for the expansions). The launcher should pick up the location on its own when Morrowind is installed properly.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/OpenMW/openmw/blob/HEAD/README.md"
+    }
+  ],
+  "setup": [
+    "Install Morrowind from GOG, Steam or your disc.",
+    "On Windows run the downloaded installer. On macOS open the disk image and drag OpenMW to Applications. On Linux extract the archive into a folder of your choosing.",
+    "Start the OpenMW launcher. It should detect your Morrowind data files; if it does not, point it at Morrowind's Data Files folder.",
+    "Press Play. Saves from the original engine are not compatible; start a new game."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^OpenMW-[\\d.]+-Windows-x64\\.exe$", "label": "Windows installer (x64)" },
+    { "platform": "macos", "arch": "arm64", "pattern": "^OpenMW-[\\d.]+-macOS-arm64\\.dmg$", "label": "macOS (Apple silicon)" },
+    { "platform": "macos", "arch": "x64", "pattern": "^OpenMW-[\\d.]+-macOS-x86_64\\.dmg$", "label": "macOS (Intel)" },
+    { "platform": "linux", "arch": "x64", "pattern": "^openmw-[\\d.]+-Linux-64Bit\\.tar\\.gz$", "label": "Linux (x64)" }
+  ],
+  "tags": ["morrowind", "elder-scrolls", "bethesda", "rpg", "mods"]
+}

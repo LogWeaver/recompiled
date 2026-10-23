@@ -1,0 +1,50 @@
+{
+  "slug": "gzdoom",
+  "title": "Doom",
+  "originalPlatform": "pc",
+  "originalYear": 1993,
+  "originalDeveloper": "id Software",
+  "project": {
+    "name": "GZDoom",
+    "repo": "ZDoom/gzdoom",
+    "homepage": "https://zdoom.org",
+    "license": "GPL-3.0",
+    "kind": "reimplementation",
+    "maturity": "stable"
+  },
+  "tagline": "The modder-friendly OpenGL and Vulkan source port of the Doom engine that runs Doom, Doom II, Heretic, Hexen and Strife from your own game data, plus thousands of mods.",
+  "description": [
+    "GZDoom is a feature-centric source port for all Doom-engine games, based on ZDoom, adding an OpenGL and Vulkan renderer and powerful scripting capabilities. It is the port most of the Doom modding scene builds for: ZScript, DECORATE, dynamic lights, high resolutions, mouse look and modern controls, while still playing the original campaigns faithfully.",
+    "The source code is GPL-3.0; id Software released the Doom source in 1997 and GZDoom carries that lineage along with contributions from the ZDoom and GZDoom teams since 1998.",
+    "No game content is included. GZDoom needs the IWAD (the main data file) from your own copy of a supported game. It recognises the Doom and Doom II releases sold today on Steam and GOG, including the Unity, KEX and BFG editions, and the free Freedoom data if you own nothing."
+  ],
+  "highlights": [
+    "OpenGL and Vulkan rendering at any resolution",
+    "Doom, Doom II, Final Doom, Heretic, Hexen, Strife, Chex Quest and more",
+    "The home of the Doom mod scene: ZScript, DECORATE, dynamic lights",
+    "Free Freedoom data works if you own no game",
+    "Windows, macOS and Debian/Ubuntu Linux builds"
+  ],
+  "requirements": [
+    {
+      "label": "An IWAD from your copy of Doom, Doom II or another supported game",
+      "description": "The main data file of a supported game, for example doom.wad or doomu.wad (The Ultimate Doom), doom2.wad (Doom II), tnt.wad and plutonia.wad (Final Doom), heretic.wad, hexen.wad or strife1.wad. The Unity, KEX and BFG editions sold on Steam ship doomunity.wad, doomkex.wad, bfgdoom.wad and their Doom II counterparts, all of which GZDoom recognises. The shareware doom1.wad and the free Freedoom files (freedoom1.wad, freedoom2.wad) also work.",
+      "fingerprints": [],
+      "fingerprintSource": "https://github.com/ZDoom/gzdoom/blob/HEAD/wadsrc_extra/static/iwadinfo.txt",
+      "note": "GZDoom identifies IWADs by their contents, not just their name, and searches your Steam library folders on its own."
+    }
+  ],
+  "setup": [
+    "Extract the downloaded archive into a folder of your choosing (on Debian or Ubuntu, install the .deb package).",
+    "Copy the IWAD from your copy of the game into the GZDoom folder, or leave it where Steam installed it; GZDoom searches the Steam library folders itself.",
+    "Run gzdoom. If it finds more than one game it shows a picker; choose one and play.",
+    "To play a mod, drag its .wad or .pk3 onto the executable or add it with -file on the command line."
+  ],
+  "assets": [
+    { "platform": "windows", "arch": "x64", "pattern": "^gzdoom-[\\d-]+-windows\\.zip$", "label": "Windows (x64)" },
+    { "platform": "macos", "pattern": "^gzdoom-[\\d-]+-macos\\.zip$", "label": "macOS" },
+    { "platform": "linux", "arch": "x64", "pattern": "^gzdoom_[\\d.]+_amd64\\.deb$", "label": "Linux .deb for Debian/Ubuntu (x64)" },
+    { "platform": "linux", "arch": "arm64", "pattern": "^gzdoom_[\\d.]+_arm64\\.deb$", "label": "Linux .deb for Debian/Ubuntu (ARM64)" }
+  ],
+  "tags": ["doom", "id-software", "fps", "mods", "source-port"]
+}

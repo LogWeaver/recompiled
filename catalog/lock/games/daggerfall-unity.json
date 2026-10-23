@@ -1,0 +1,58 @@
+{
+  "kind": "game",
+  "slug": "daggerfall-unity",
+  "repo": "Interkarma/daggerfall-unity",
+  "repoUrl": "https://github.com/Interkarma/daggerfall-unity",
+  "license": "MIT",
+  "stars": 3542,
+  "checkedAt": "2026-10-22T08:33:16.979Z",
+  "release": {
+    "tag": "v1.1.1-cve-2025",
+    "name": "DFU 1.1.1 - Security Update",
+    "publishedAt": "2025-10-05T01:34:39Z",
+    "url": "https://github.com/Interkarma/daggerfall-unity/releases/tag/v1.1.1-cve-2025",
+    "prerelease": false
+  },
+  "builds": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "label": "Windows (x64)",
+      "assetName": "dfu_windows_64bit-v1.1.1.zip",
+      "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v1.1.1-cve-2025/dfu_windows_64bit-v1.1.1.zip",
+      "size": 50240819,
+      "sha256": "b4eb2620cdf31f973ed1105d06be8a31f21796915d65c253a93eeb02cb1d64bd",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "windows",
+      "arch": "x86",
+      "label": "Windows (32-bit)",
+      "assetName": "dfu_windows_32bit-v1.1.1.zip",
+      "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v1.1.1-cve-2025/dfu_windows_32bit-v1.1.1.zip",
+      "size": 47364196,
+      "sha256": "757b648b754e1a28c889c0ee473bd05da18e690a7f9fd6e8d2b4ab1ca36dd23a",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "macos",
+      "arch": "universal",
+      "label": "macOS (Universal)",
+      "assetName": "dfu_mac_universal-v1.1.1.zip",
+      "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v1.1.1-cve-2025/dfu_mac_universal-v1.1.1.zip",
+      "size": 52313190,
+      "sha256": "1edc4dd594b61686e187b84d99e295074670f07e3d308c29caa3378b6368bf56",
+      "hashSource": "github-digest"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "label": "Linux (x64)",
+      "assetName": "dfu_linux_64bit-v1.1.1.zip",
+      "url": "https://github.com/Interkarma/daggerfall-unity/releases/download/v1.1.1-cve-2025/dfu_linux_64bit-v1.1.1.zip",
+      "size": 58809717,
+      "sha256": "be3c476ae92972f42448757719266ad82c04868eb7b6f3a3c90fcfcf1490849a",
+      "hashSource": "github-digest"
+    }
+  ]
+}
