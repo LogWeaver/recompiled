@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/patches`, lastModified: latest, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/verify`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/how-it-works`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/legal`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/guides`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/guides/pokemon`, changeFrequency: "monthly", priority: 0.7 },
   ];

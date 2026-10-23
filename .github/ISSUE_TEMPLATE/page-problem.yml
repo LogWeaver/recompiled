@@ -1,0 +1,19 @@
+name: Wrong or outdated information
+description: A dead link, a wrong setup step, a missing supported revision, or anything else incorrect on a page.
+title: "[page] "
+labels: ["content", "triage"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://recompiled.gg/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the text if it is a wording problem. For a missing ROM revision, link the upstream documentation that lists it; fingerprints are only taken from the project's own sources.
+    validations:
+      required: true

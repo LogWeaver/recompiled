@@ -1,0 +1,40 @@
+name: Hash mismatch or suspicious download
+description: A file you downloaded does not match the pinned hash, or something about a build looks wrong.
+title: "[hash] "
+labels: ["hash-mismatch", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. A mismatch usually means an incomplete download, a rolling-tag project that republished its asset, or a file that did not come from the upstream release. Occasionally it is the thing this site exists to catch. Either way, do not run the file until this is resolved.
+  - type: input
+    id: page
+    attributes:
+      label: Catalog page
+      placeholder: https://recompiled.gg/games/...
+    validations:
+      required: true
+  - type: input
+    id: asset
+    attributes:
+      label: File name and version
+      placeholder: SoH-Dewey-Bravo-Win64.zip, 9.3.1
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Hash shown on the page
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: Hash the Verify page computed for your file
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Where the file came from and anything else relevant
+      description: The exact link you downloaded from, the file size, and whether the download finished cleanly.

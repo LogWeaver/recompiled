@@ -81,6 +81,7 @@ export function GET() {
     `- [Verify a download](${SITE_URL}/verify): hash a file locally and match it to the catalog.`,
     `- [Patches](${SITE_URL}/patches): ROM hacks and fan translations applied in the browser to the player's own dump.`,
     `- [How it works](${SITE_URL}/how-it-works): the trust model and listing policy.`,
+    `- [Legal](${SITE_URL}/legal): what is hosted and what is not, the takedown contact, and how delisting works.`,
     `- [Pokémon on PC guide](${SITE_URL}/guides/pokemon): which emulator runs each generation from your own cartridges, which ROM hacks are listed, and why others are not.`,
     "",
     "Release history, one page per entry listing every pinned release with its date, upstream release notes and per-build SHA-256, plus a page per release at /releases/<tag>. Older hashes stay so a download kept from an earlier release can still be verified.",

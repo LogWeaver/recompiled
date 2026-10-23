@@ -249,6 +249,8 @@ export type HashIndexEntry = {
   platform?: Platform;
   label?: string;
   size: number;
+  /** False when the hash belongs to an earlier release kept in the lockfile's history. */
+  current: boolean;
 };
 
 export function getHashIndex(): HashIndexEntry[] {
@@ -261,21 +263,26 @@ export function getHashIndex(): HashIndexEntry[] {
     lock: LockT | null,
   ) => {
     if (!lock) return;
-    for (const b of lock.builds) {
-      // A flagged build must not be reported as "matches the catalog".
-      if (!b.sha256 || isHidden(b)) continue;
-      out.push({
-        sha256: b.sha256,
-        kind,
-        slug,
-        title,
-        project,
-        tag: lock.release.tag,
-        assetName: b.assetName,
-        platform: b.platform,
-        label: b.label,
-        size: b.size,
-      });
+    // The pinned release first, then every release the lockfile remembers,
+    // so a file downloaded last month still verifies after an upstream update.
+    for (const record of getReleases(lock)) {
+      for (const b of record.builds) {
+        // A flagged build must not be reported as "matches the catalog".
+        if (!b.sha256 || isHidden(b)) continue;
+        out.push({
+          sha256: b.sha256,
+          kind,
+          slug,
+          title,
+          project,
+          tag: record.release.tag,
+          assetName: b.assetName,
+          platform: b.platform,
+          label: b.label,
+          size: b.size,
+          current: record.current,
+        });
+      }
     }
   };
   for (const { game, lock } of getCatalog()) {
@@ -301,6 +308,7 @@ export function getHashIndex(): HashIndexEntry[] {
         assetName: p.assetName,
         label: p.label ?? "Patch",
         size: p.size,
+        current: true,
       });
     }
   }

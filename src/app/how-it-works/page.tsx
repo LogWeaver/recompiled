@@ -55,11 +55,11 @@ const steps = [
   },
   {
     title: "Mirror",
-    body: "Once a hash has been reviewed and merged, the build is copied to storage Recompiled controls and hashed again on the way back. The upstream release stays the main download; the mirror is the second link beside it, with the same hash, so a deleted release or a GitHub outage does not take the download with it.",
+    body: "Once a hash has been reviewed and merged, the build is copied to storage Recompiled controls and hashed again on the way back. The upstream release stays the main download; the mirror is the second link beside it, with the same hash, so a deleted release or a GitHub outage does not take the download with it. Builds pinned before a mirror existed show the upstream link only until the next refresh copies them.",
   },
   {
     title: "Scan on ingest",
-    body: "Before a new build gets a download button, its exact bytes are checked against VirusTotal and the verdict is recorded next to the hash. A clean result releases it; an unfinished scan holds it in quarantine for 72 hours, with the countdown shown on the page; a file any engine flags is withheld entirely. A compromised upstream account cannot push malware straight to players.",
+    body: "Before a new build gets a download button, its exact bytes are checked against VirusTotal and the verdict is recorded next to the hash. A clean result releases it; an unfinished scan holds it in quarantine for 72 hours, with the countdown shown on the page; a file any engine flags is withheld entirely. A compromised upstream account cannot push malware straight to players. Builds pinned before scanning went live carry no verdict and are shown as they were; everything pinned since is scanned.",
   },
 ];
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Takedown or rights request
+    url: https://recompiled.gg/legal
+    about: Rights holders and project maintainers, start on the legal page; it says what is hosted here and how delisting works.
+  - name: Verify a download
+    url: https://recompiled.gg/verify
+    about: Check a file against the pinned hashes before reporting a mismatch.

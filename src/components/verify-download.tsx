@@ -127,10 +127,13 @@ export function VerifyDownload({ index }: { index: HashIndexEntry[] }) {
             <>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="ok">
-                  <CheckIcon className="h-3 w-3" /> Verified
+                  <CheckIcon className="h-3 w-3" />{" "}
+                  {state.match.current ? "Verified" : "Verified, earlier release"}
                 </Badge>
                 <span className="text-sm text-dim">
-                  matches a build pinned in the catalog
+                  {state.match.current
+                    ? "matches a build pinned in the catalog"
+                    : "matches a release the catalog pinned before the current one"}
                 </span>
               </div>
               <h3 className="mt-3 text-lg font-semibold tracking-tight">

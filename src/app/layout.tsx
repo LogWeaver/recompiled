@@ -3,8 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import type { Viewport } from "next";
 import { JsonLd, SITE_URL } from "@/components/json-ld";
+import { Analytics } from "@vercel/analytics/next";
 import { BRAND, Mark } from "@/components/logo";
 import { SiteNav } from "@/components/site-nav";
+import { REPO_URL, REPORT_URL } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -111,11 +113,23 @@ export default function RootLayout({
               files, and never links to them. You need your own copy of every
               game.
             </p>
-            <p className="shrink-0 text-faint">
-              Not affiliated with any game publisher or upstream project.
-            </p>
+            <div className="shrink-0 text-faint">
+              <p>Not affiliated with any game publisher or upstream project.</p>
+              <nav aria-label="Footer" className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                <Link href="/legal" className="hover:text-ink">
+                  Legal
+                </Link>
+                <a href={REPORT_URL} className="hover:text-ink">
+                  Report a problem
+                </a>
+                <a href={REPO_URL} className="hover:text-ink">
+                  Source
+                </a>
+              </nav>
+            </div>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
