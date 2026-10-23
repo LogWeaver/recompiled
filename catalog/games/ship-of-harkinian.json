@@ -64,5 +64,15 @@
     { "platform": "macos", "arch": "universal", "pattern": "-Mac\\.zip$", "label": "macOS" },
     { "platform": "linux", "arch": "x64", "pattern": "\\.appimage$", "label": "Linux AppImage" }
   ],
-  "tags": ["zelda", "nintendo", "harbour-masters", "randomizer", "mods"]
+  "tags": ["zelda", "nintendo", "harbour-masters", "randomizer", "mods"],
+  "faq": [
+    {
+      "q": "Does Ship of Harkinian include the randomizer?",
+      "a": "Yes. The randomizer is built into Ship of Harkinian; there is nothing extra to download. Seed generation and its settings live in the in-game menu, opened with Esc. Mods and texture packs are a separate thing: custom .otr archives that go in the mods folder."
+    },
+    {
+      "q": "Does Ship of Harkinian support Master Quest?",
+      "a": "Yes. Master Quest dumps are in the project's supported-hash list (PAL MQ, NTSC MQ US and NTSC MQ JP, plus the Debug builds), and the port extracts them to a separate oot-mq.o2r archive beside the regular oot.o2r. Supply the Master Quest ROM when the port asks for a copy of the game; the fingerprints above tell you whether yours is one it accepts."
+    }
+  ]
 }

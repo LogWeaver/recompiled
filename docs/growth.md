@@ -45,26 +45,31 @@ with it. The positioning sentence, usable anywhere:
   the whole catalog, the policy and the verification model in one request.
 - Canonical URLs and Open Graph on every page, with a generated share image.
 - Titles that match query 1 and descriptions that match queries 2 and 3.
+- A FAQ on every game and emulator page: "Is the download safe?", "Is it
+  legal?", "Do I need the original game?" generated from the entry, plus
+  per-entry questions from the entry's `faq` array, rendered visibly and as
+  `FAQPage` JSON-LD.
+- Release pages: `/games/<slug>/releases` and `/releases/<tag>` (same under
+  `/emulators`), each with the date, upstream release notes and per-build
+  hashes, with `SoftwareApplication` JSON-LD carrying `softwareVersion` and
+  `datePublished`. The lockfile keeps the last 20 superseded releases, so
+  each upstream release becomes a dated page without writing news.
 
 ## What to do next, in priority order
 
-1. **A FAQ block on every game page** with "Is it safe?", "Is it legal?",
-   "Do I need the ROM?" answered in one sentence each, rendered visibly and
-   as `FAQPage` JSON-LD. Answer engines quote these verbatim.
-2. **Release pages.** `/games/<slug>/releases/<tag>` with the changelog
-   summary and hashes. Each upstream release becomes a new indexable page
-   with a date, which is what "recompiled zelda 1.2.2" style queries hit and
-   what gives the site freshness signals without writing news.
-3. **Guides for the systems people search for most:** PlayStation 2, Game
+1. **Guides for the systems people search for most:** PlayStation 2, Game
    Boy Advance, Nintendo 64, Wii U, Xbox. Each maps the question "how do I
    play X on PC" to the pinned emulator or port.
-4. **Upstream backlinks.** Ask each project to list recompiled.gg as a
+2. **Upstream backlinks.** Ask each project to list recompiled.gg as a
    verified mirror in their README or Discord pinned links. One sentence
    about why ("pinned hashes, bring your own ROM, no re-uploads") is the
    pitch, and the verify page is the proof.
-5. **Community answers.** The Reddit threads that currently answer "where do
+3. **Community answers.** The Reddit threads that currently answer "where do
    I download X safely" are the long-term distribution. A link to the verify
    page, not the home page, converts there.
+4. **Per-entry FAQ coverage.** Only Ship of Harkinian and Zelda 64:
+   Recompiled have their own questions so far. Each entry should get two or
+   three from its README (regions, extraction, mods, multiplayer).
 
 ## Rules
 

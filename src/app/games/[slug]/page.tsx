@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Badge, CheckIcon } from "@/components/badge";
 import { DownloadPanel } from "@/components/download-panel";
+import { Faq } from "@/components/faq";
 import { HashText } from "@/components/hash-text";
 import { RomChecker } from "@/components/rom-checker";
 import { JsonLd, SITE_URL } from "@/components/json-ld";
 import { getEntry, getSlugs } from "@/lib/catalog";
+import { gameFaq } from "@/lib/faq";
 import {
   fmtStars,
   KIND_LABEL,
@@ -320,6 +322,8 @@ async function GameContent({ params }: Props) {
               ))}
             </ol>
           </section>
+
+          <Faq items={gameFaq(game, lock)} />
         </div>
 
         <aside className="order-first lg:order-none">
@@ -335,6 +339,7 @@ async function GameContent({ params }: Props) {
                 }
               }
               projectName={game.project.name}
+              releasesHref={`/games/${game.slug}/releases`}
             />
             {lock && (
               <p className="mt-3 px-1 text-xs text-faint">

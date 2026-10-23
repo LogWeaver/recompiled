@@ -1,5 +1,11 @@
 import { SITE_URL } from "@/components/json-ld";
-import { getCatalog, getEmulators, getPatches, getStats } from "@/lib/catalog";
+import {
+  getCatalog,
+  getEmulators,
+  getPatches,
+  getReleases,
+  getStats,
+} from "@/lib/catalog";
 import {
   KIND_LABEL,
   ORIGIN_LABEL,
@@ -35,6 +41,7 @@ export function GET() {
     "- Each game page lists the ROM revisions the port supports, with fingerprints taken from the upstream project's own documentation, and can check a player's own dump locally.",
     "- Patches (ROM hacks, fan translations) are pinned the same way and applied in the browser: the player's own dump is fingerprinted first, the pinned patch is checked against the lockfile, and the result is only ever the player's download. No pre-patched file exists on the site.",
     "- New upstream releases land as reviewed pull requests, never automatically.",
+    "- When a pinned release changes, the previous release and its hashes are kept in the lockfile's history and shown on the entry's releases page.",
     "",
     "## Games (native PC ports)",
     "",
@@ -75,6 +82,23 @@ export function GET() {
     `- [Patches](${SITE_URL}/patches): ROM hacks and fan translations applied in the browser to the player's own dump.`,
     `- [How it works](${SITE_URL}/how-it-works): the trust model and listing policy.`,
     `- [Pokémon on PC guide](${SITE_URL}/guides/pokemon): which emulator runs each generation from your own cartridges, which ROM hacks are listed, and why others are not.`,
+    "",
+    "Release history, one page per entry listing every pinned release with its date, upstream release notes and per-build SHA-256, plus a page per release at /releases/<tag>. Older hashes stay so a download kept from an earlier release can still be verified.",
+    "",
+  );
+  for (const { game, lock } of games) {
+    const tags = getReleases(lock).map((r) => r.release.tag);
+    lines.push(
+      `- [${game.project.name} releases](${SITE_URL}/games/${game.slug}/releases): ${tags.length ? tags.join(", ") : "none pinned yet"}.`,
+    );
+  }
+  for (const { emulator, lock } of emulators) {
+    const tags = getReleases(lock).map((r) => r.release.tag);
+    lines.push(
+      `- [${emulator.name} releases](${SITE_URL}/emulators/${emulator.slug}/releases): ${tags.length ? tags.join(", ") : "none pinned yet"}.`,
+    );
+  }
+  lines.push(
     "",
     "## Policy",
     "",

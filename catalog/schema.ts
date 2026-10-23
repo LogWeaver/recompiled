@@ -99,6 +99,18 @@ export const ReleaseChannel = z.discriminatedUnion("channel", [
 ]);
 export type ReleaseChannel = z.infer<typeof ReleaseChannel>;
 
+/**
+ * One question and its answer, shown on the entry's page and emitted as
+ * FAQPage JSON-LD. Three questions are generated for every entry (safe,
+ * legal, needs the original game); these are the per-entry additions.
+ */
+export const FaqItem = z.object({
+  q: z.string().min(1),
+  /** One short paragraph; the first sentence should answer the question. */
+  a: z.string().min(1),
+});
+export type FaqItem = z.infer<typeof FaqItem>;
+
 export const Project = z.object({
   name: z.string().min(1),
   /** "owner/name" on GitHub. Renames are followed and recorded in the lock. */
@@ -135,6 +147,8 @@ export const Game = z.object({
   assets: z.array(AssetRule).min(1),
   release: ReleaseChannel.default({ channel: "latest" }),
   tags: z.array(z.string().min(1)).default([]),
+  /** Questions specific to this port, appended after the generated three. */
+  faq: z.array(FaqItem).default([]),
 });
 export type Game = z.infer<typeof Game>;
 
@@ -158,6 +172,8 @@ export const Emulator = z.object({
   assets: z.array(AssetRule).min(1),
   release: ReleaseChannel.default({ channel: "latest" }),
   tags: z.array(z.string().min(1)).default([]),
+  /** Questions specific to this emulator, appended after the generated three. */
+  faq: z.array(FaqItem).default([]),
 });
 export type Emulator = z.infer<typeof Emulator>;
 
@@ -323,13 +339,32 @@ export const Build = z.object({
 });
 export type Build = z.infer<typeof Build>;
 
-const LockRelease = z.object({
+/** The upstream GitHub release a lockfile is pinned to. */
+export const Release = z.object({
   tag: z.string().min(1),
   name: z.string().nullable(),
   publishedAt: z.string().datetime().nullable(),
   url: z.string().url(),
   prerelease: z.boolean(),
 });
+export type Release = z.infer<typeof Release>;
+
+/**
+ * A release this entry was previously pinned to, kept so its hashes stay
+ * verifiable after upstream moves on. Written by verify-releases.ts when the
+ * pinned tag changes; the snapshot is the lockfile's release and builds as
+ * they were at that moment.
+ */
+export const ReleaseSnapshot = z.object({
+  release: Release,
+  builds: z.array(Build),
+  /** When the snapshot was last verified as the current release. */
+  checkedAt: z.string().datetime(),
+});
+export type ReleaseSnapshot = z.infer<typeof ReleaseSnapshot>;
+
+/** How many previous releases a lockfile keeps. */
+export const HISTORY_LIMIT = 20;
 
 const LockBase = z.object({
   slug: Game.shape.slug,
@@ -340,12 +375,17 @@ const LockBase = z.object({
   license: z.string().nullable(),
   stars: z.number().int().nonnegative(),
   checkedAt: z.string().datetime(),
-  release: LockRelease,
+  release: Release,
 });
 
 export const Lock = LockBase.extend({
   kind: z.enum(["game", "emulator"]),
   builds: z.array(Build),
+  /**
+   * Previously pinned releases, newest first, at most HISTORY_LIMIT. Empty
+   * for lockfiles written before history existed; nothing is back-filled.
+   */
+  history: z.array(ReleaseSnapshot).default([]),
 });
 export type Lock = z.infer<typeof Lock>;
 

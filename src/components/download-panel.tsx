@@ -50,6 +50,7 @@ export function DownloadPanel({
   builds,
   release,
   projectName,
+  releasesHref,
 }: {
   builds: Build[];
   release: {
@@ -59,6 +60,8 @@ export function DownloadPanel({
     prerelease: boolean;
   };
   projectName: string;
+  /** Where the entry's release history lives, e.g. "/games/<slug>/releases". */
+  releasesHref?: string;
 }) {
   const now = useSyncExternalStore(noop, getClientNow, () => null);
   const visible = builds.filter((b) => !isHidden(b));
@@ -102,14 +105,24 @@ export function DownloadPanel({
             {fmtDate(release.publishedAt)}
           </p>
         </div>
-        <a
-          href={release.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 text-xs text-dim underline-offset-4 hover:text-ink hover:underline"
-        >
-          Release notes
-        </a>
+        <div className="flex shrink-0 flex-col items-end gap-1 text-xs">
+          <a
+            href={release.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-dim underline-offset-4 hover:text-ink hover:underline"
+          >
+            Release notes
+          </a>
+          {releasesHref && (
+            <Link
+              href={releasesHref}
+              className="text-dim underline-offset-4 hover:text-ink hover:underline"
+            >
+              All releases
+            </Link>
+          )}
+        </div>
       </div>
 
       {platforms.length > 1 && (

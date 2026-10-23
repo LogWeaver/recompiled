@@ -25,6 +25,9 @@
  *
  * A lockfile is only rewritten when something other than checkedAt or the
  * star count changed, so a quiet upstream leaves the working tree clean.
+ * When the pinned tag changes, the previous release and its builds are
+ * pushed onto the lockfile's `history` (newest first, capped at
+ * HISTORY_LIMIT) so old hashes stay verifiable on the site's release pages.
  * When a pinned release tag changes (or an entry is new), the last line of
  * output is a single machine-readable summary:
  *
@@ -38,6 +41,7 @@ import path from "node:path";
 import {
   Emulator,
   Game,
+  HISTORY_LIMIT,
   Lock,
   Tool,
   Patch,
@@ -49,6 +53,7 @@ import {
   type PatchAssetRule,
   type PatchFormat,
   type ReleaseChannel,
+  type ReleaseSnapshot,
 } from "../catalog/schema";
 import { inspectPatch } from "../src/lib/patch";
 import { findZipEntry, listZip, readZipEntry } from "../src/lib/zip";
@@ -314,6 +319,29 @@ function licenseLabel(license: RepoResponse["license"]): string | null {
 
 type VerifyResult = { lock: AnyLock; unmatchedRules: number; pinned: number };
 
+/**
+ * The history for a lock pinned to `nextTag`, given the lock it replaces.
+ * Unchanged while the tag is the same. When it changes, the previous release
+ * becomes the newest snapshot; any older snapshot of that same tag, or of the
+ * tag now current, is dropped so a tag appears once across current + history.
+ */
+function nextHistory(
+  existing: Lock | null,
+  nextTag: string,
+): ReleaseSnapshot[] {
+  if (!existing) return [];
+  if (existing.release.tag === nextTag) return existing.history;
+  const previous: ReleaseSnapshot = {
+    release: existing.release,
+    builds: existing.builds,
+    checkedAt: existing.checkedAt,
+  };
+  const kept = existing.history.filter(
+    (h) => h.release.tag !== previous.release.tag && h.release.tag !== nextTag,
+  );
+  return [previous, ...kept].slice(0, HISTORY_LIMIT);
+}
+
 function matchAssets(
   release: ReleaseResponse,
   pattern: string,
@@ -534,7 +562,12 @@ async function verifyEntry(
 
   const prior = existing && existing.kind !== "patch" ? existing : null;
   const { builds, unmatchedRules } = await verifyBuilds(entry, release, prior);
-  const lock = Lock.parse({ ...base, kind: entry.kind, builds });
+  const lock = Lock.parse({
+    ...base,
+    kind: entry.kind,
+    builds,
+    history: nextHistory(prior, release.tag_name),
+  });
   return { lock, unmatchedRules, pinned: builds.filter((b) => b.sha256).length };
 }
 

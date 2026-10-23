@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Badge, CheckIcon } from "@/components/badge";
 import { DownloadPanel } from "@/components/download-panel";
+import { Faq } from "@/components/faq";
 import { JsonLd, SITE_URL } from "@/components/json-ld";
 import { getEmulator, getEmulatorSlugs } from "@/lib/catalog";
+import { emulatorFaq } from "@/lib/faq";
 import { fmtStars, PLATFORM_LABEL } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -226,6 +228,8 @@ async function Content({ params }: Props) {
               ))}
             </ol>
           </section>
+
+          <Faq items={emulatorFaq(emulator, lock)} />
         </div>
 
         <aside className="order-first lg:order-none">
@@ -241,6 +245,7 @@ async function Content({ params }: Props) {
                 }
               }
               projectName={emulator.name}
+              releasesHref={`/emulators/${emulator.slug}/releases`}
             />
             {lock && (
               <p className="mt-3 px-1 text-xs text-faint">

@@ -47,5 +47,15 @@
     { "platform": "linux", "arch": "arm64", "pattern": "-Linux-ARM64\\.zip$", "label": "Linux (ARM64)" },
     { "platform": "linux", "arch": "x64", "pattern": "-Linux-Flatpak-X64\\.zip$", "label": "Linux Flatpak (x64)" }
   ],
-  "tags": ["zelda", "nintendo", "recomp", "n64recomp"]
+  "tags": ["zelda", "nintendo", "recomp", "n64recomp"],
+  "faq": [
+    {
+      "q": "Does Zelda 64: Recompiled need an extraction step?",
+      "a": "No. You pick your ROM in the main menu and the port loads assets from it directly; nothing is extracted or built, and the ROM is read in place each time you play. A ROM in a byte order other than .z64 is converted automatically as long as it is the right ROM."
+    },
+    {
+      "q": "Does Zelda 64: Recompiled work with PAL or Japanese ROMs?",
+      "a": "No. Only the North American (NTSC-U) Nintendo 64 release of Majora's Mask is accepted; the project says other versions may be supported in the future. It is not an emulator and cannot run any other ROM, including Ocarina of Time, which is a planned addition."
+    }
+  ]
 }

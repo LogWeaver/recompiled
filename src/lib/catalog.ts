@@ -15,6 +15,7 @@ import {
   type Patch as PatchT,
   type PatchLock as PatchLockT,
   type Platform,
+  type ReleaseSnapshot,
   type Tool as ToolT,
 } from "../../catalog/schema";
 import { isHidden } from "./release-state";
@@ -175,6 +176,40 @@ export function getEmulatorSlugs(): string[] {
 
 export function getPatchSlugs(): string[] {
   return getPatches().map((e) => e.patch.slug);
+}
+
+/** A release the lockfile knows: the pinned one, or one it was pinned to. */
+export type ReleaseRecord = ReleaseSnapshot & { current: boolean };
+
+/**
+ * Every release recorded for an entry: the pinned release first, then the
+ * history newest first. A tag appears once; the pinned release wins.
+ */
+export function getReleases(lock: LockT | null): ReleaseRecord[] {
+  if (!lock) return [];
+  const seen = new Set([lock.release.tag]);
+  const past: ReleaseRecord[] = [];
+  for (const h of lock.history) {
+    if (seen.has(h.release.tag)) continue;
+    seen.add(h.release.tag);
+    past.push({ ...h, current: false });
+  }
+  return [
+    {
+      release: lock.release,
+      builds: lock.builds,
+      checkedAt: lock.checkedAt,
+      current: true,
+    },
+    ...past,
+  ];
+}
+
+export function getRelease(
+  lock: LockT | null,
+  tag: string,
+): ReleaseRecord | undefined {
+  return getReleases(lock).find((r) => r.release.tag === tag);
 }
 
 /**

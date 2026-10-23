@@ -42,10 +42,12 @@ flight (scan on ingest, patch support, launcher releases).
    DevilutionX, Fallout 2 CE, melonDS, Azahar). The schema only knows three
    platforms. Adding Android is a schema enum change and an asset rule per
    entry, and it opens an audience the site currently ignores.
-9. **No release history.** When a project ships a new version, the old
-   hashes vanish from the site. A page per release with its hashes is both a
-   trust feature (you can verify an old download) and the best SEO lever
-   left (see `docs/growth.md`).
+9. **Release history: built, not yet populated.** The lockfile keeps the
+   last 20 superseded releases in `history` and every entry has
+   `/releases` and `/releases/<tag>` pages with per-build hashes. History
+   starts from the next tag change, so until projects ship a release the
+   pages show only the current one. Still open: the Verify page does not
+   match a file against historical hashes, only current ones.
 10. **Nothing for mods**, which for Ship of Harkinian and sm64coopdx is half
     the point. The same pinned-hash treatment for mod archives from GitHub
     releases is a natural extension of patch support.

@@ -1,6 +1,36 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/components/json-ld";
-import { getCatalog, getEmulators, getPatches } from "@/lib/catalog";
+import {
+  getCatalog,
+  getEmulators,
+  getPatches,
+  getReleases,
+} from "@/lib/catalog";
+import {
+  emulatorSubject,
+  gameSubject,
+  releasePath,
+  type ReleaseSubject,
+} from "@/lib/releases";
+
+/** The /releases index and one page per known release for an entry. */
+function releasePages(subject: ReleaseSubject): MetadataRoute.Sitemap {
+  const releases = getReleases(subject.lock);
+  return [
+    {
+      url: `${SITE_URL}${subject.basePath}/releases`,
+      lastModified: subject.lock?.checkedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    },
+    ...releases.map((r) => ({
+      url: `${SITE_URL}${releasePath(subject, r.release.tag)}`,
+      lastModified: r.release.publishedAt ?? r.checkedAt,
+      changeFrequency: r.current ? ("weekly" as const) : ("yearly" as const),
+      priority: r.current ? 0.6 : 0.4,
+    })),
+  ];
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const games = getCatalog();
@@ -42,5 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
+    ...games.flatMap((e) => releasePages(gameSubject(e))),
+    ...emulators.flatMap((e) => releasePages(emulatorSubject(e))),
   ];
 }

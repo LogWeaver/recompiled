@@ -50,7 +50,8 @@ gaming platform v1/
   src/
     app/               Next.js catalog site (App Router, TypeScript, Tailwind)
       page.tsx           Home: hero, stats, searchable catalog grid
-      games/[slug]/      Game page: about, requirements + ROM check, setup, downloads
+      games/[slug]/      Game page: about, requirements + ROM check, setup, downloads, FAQ
+      games/[slug]/releases/  Release history with per-build hashes; one page per tag
       patches/[slug]/    Patch page: base game fingerprints, in-browser patcher
       verify/            Hash any downloaded file locally and match it to the catalog
       how-it-works/      The trust model, in plain language
@@ -167,6 +168,19 @@ digest (a few hundred MB on a fresh run) so it can hash them itself. Pass
 A lockfile is only rewritten when a release, asset, or hash changed (not for a
 new `checkedAt` or star count), and when a pinned tag changes the script ends
 with one line, `release-changes: [{"slug":"...","from":"...","to":"..."}]`.
+
+When the pinned tag changes, the previous release and its builds are pushed
+onto the lockfile's `history` array (newest first, at most 20), so the hashes
+of a release that upstream has moved past stay on the site. Each entry has a
+release history page at `/games/<slug>/releases` (or `/emulators/<slug>/releases`)
+and one page per release under `/releases/<tag>`. History starts from the
+first tag change after this was added; nothing is back-filled.
+
+Every game and emulator page ends with a short FAQ ("Is the download safe?",
+"Is it legal?", "Do I need the original game?") generated from the entry and
+emitted as `FAQPage` JSON-LD. An entry can append its own questions in an
+optional `faq` array of `{ "q", "a" }` objects; see
+`catalog/games/ship-of-harkinian.json` for an example.
 
 ### Continuous integration
 
