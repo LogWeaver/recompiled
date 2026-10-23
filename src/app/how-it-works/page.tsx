@@ -50,6 +50,14 @@ const steps = [
     body: "A new upstream release does not appear here automatically. The lockfile change lands as a pull request, so a compromised or mistaken release is caught before anyone is told it is safe.",
   },
   {
+    title: "Upstream attestation",
+    body: "Where a project publishes its own checksums or signatures for its binaries (a SHA256SUMS file, or minisign signatures such as those the Tauri updater emits), the verification job checks the pinned hash against them with the project's pinned signing key. A build that passes says so next to its hash; a release signed by a different key, or whose hash the project contradicts, is held until a person has looked.",
+  },
+  {
+    title: "Mirror",
+    body: "Once a hash has been reviewed and merged, the build is copied to storage Recompiled controls and hashed again on the way back. The upstream release stays the main download; the mirror is the second link beside it, with the same hash, so a deleted release or a GitHub outage does not take the download with it.",
+  },
+  {
     title: "Scan on ingest",
     body: "Before a new build gets a download button, its exact bytes are checked against VirusTotal and the verdict is recorded next to the hash. A clean result releases it; an unfinished scan holds it in quarantine for 72 hours, with the countdown shown on the page; a file any engine flags is withheld entirely. A compromised upstream account cannot push malware straight to players.",
   },
@@ -203,10 +211,11 @@ export default function HowItWorks() {
             </p>
           </div>
           <div className="rounded-xl border border-line bg-panel p-5">
-            <h3 className="font-medium">Mirrors and signing</h3>
+            <h3 className="font-medium">Reproducible builds</h3>
             <p className="mt-1 text-sm text-dim">
-              Signed manifests and fast mirrors so downloads do not depend on a
-              single GitHub release surviving.
+              Building a port from its tagged source in the open and getting
+              the same bytes the project published, starting with the projects
+              that build cleanly.
             </p>
           </div>
           <div className="rounded-xl border border-line bg-panel p-5">

@@ -24,6 +24,12 @@ const sourceNote: Record<Build["hashSource"], string> = {
   unavailable: "No digest is available for this asset yet.",
 };
 
+const attestedLabel: Record<NonNullable<Build["attested"]>["kind"], string> = {
+  sha256sums: "Matches upstream SHA256SUMS",
+  minisign: "Signed by upstream (minisign)",
+  gpg: "Signed by upstream (GPG)",
+};
+
 const noop = () => () => {};
 
 /**
@@ -168,13 +174,25 @@ export function DownloadPanel({
                   </div>
                 </div>
                 {state.status === "released" ? (
-                  <a
-                    href={b.url}
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                  >
-                    Download
-                  </a>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <a
+                      href={b.url}
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                    >
+                      Download
+                    </a>
+                    {b.mirrorUrl && (
+                      <a
+                        href={b.mirrorUrl}
+                        rel="noopener noreferrer"
+                        className="btn-ghost"
+                        title="The same file, same SHA-256, from Recompiled's own storage. Use it if the upstream release is slow or gone."
+                      >
+                        Mirror
+                      </a>
+                    )}
+                  </div>
                 ) : (
                   <Badge tone="warn" className="py-1">
                     <ClockIcon className="h-3 w-3" />
@@ -204,6 +222,27 @@ export function DownloadPanel({
               </div>
 
               {b.sha256 && <HashText value={b.sha256} className="mt-2" />}
+
+              {b.mirrorUrl && b.sha256 && state.status === "released" && (
+                <p className="mt-1.5 text-xs text-faint">
+                  The mirror serves this exact file; the SHA-256 above applies
+                  to both links.
+                </p>
+              )}
+
+              {b.attested && (
+                <p
+                  className="mt-1.5 flex items-center gap-1 text-xs text-ok"
+                  title={
+                    b.attested.keyId
+                      ? `Verified against key ${b.attested.keyId} on ${fmtDate(b.attested.verifiedAt)}`
+                      : `Verified on ${fmtDate(b.attested.verifiedAt)}`
+                  }
+                >
+                  <CheckIcon className="h-3 w-3" />
+                  {attestedLabel[b.attested.kind]}
+                </p>
+              )}
             </li>
           );
         })}
@@ -216,8 +255,11 @@ export function DownloadPanel({
       )}
 
       <p className="border-t border-line px-5 py-3 text-xs text-faint">
-        Files are served from the {projectName} GitHub release. After it
-        downloads, drop it on{" "}
+        Files are served from the {projectName} GitHub release
+        {builds.some((b) => b.mirrorUrl)
+          ? ", with a mirror of the same bytes in Recompiled's storage"
+          : ""}
+        . After it downloads, drop it on{" "}
         <Link href="/verify" className="text-dim underline-offset-4 hover:underline">
           Verify a download
         </Link>{" "}

@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "verify-releases": "tsx scripts/verify-releases.ts",
+    "mirror-releases": "tsx scripts/mirror-releases.ts",
     "scan-releases": "tsx scripts/scan-releases.ts",
     "test": "node --import tsx --test \"tests/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
@@ -20,6 +21,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1155.0",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

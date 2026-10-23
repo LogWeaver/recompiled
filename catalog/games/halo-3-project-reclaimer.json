@@ -10,7 +10,8 @@
     "homepage": "https://projectreclaimer.dev",
     "kind": "launcher",
     "maturity": "beta",
-    "sourceAccess": "closed"
+    "sourceAccess": "closed",
+    "attestation": { "kind": "sha256sums", "assetPattern": "^SHA256SUMS\\.txt$" }
   },
   "tagline": "A free community multiplayer client for Halo 3 that runs from your own Steam copy of the Master Chief Collection, with 64-player custom games, dedicated servers and mod support.",
   "description": [

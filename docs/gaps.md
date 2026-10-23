@@ -11,17 +11,25 @@ flight (scan on ingest, patch support, launcher releases).
    maintainer's account is compromised and a malicious release is published,
    the daily refresh pins the malicious hash, and the only defence is the
    human reviewing the pull request. Scan on ingest (in flight) narrows this.
-   Beyond it: verify upstream signatures where projects publish them
-   (minisign, GPG, `SHA256SUMS` files like Project Reclaimer's), and pin the
-   signing key so a release signed by a new key is held.
+   **Partly closed:** where a project publishes sums or signatures for its
+   binaries the verifier now checks them with a pinned key (Project
+   Reclaimer's `SHA256SUMS.txt`, OpenGOAL's Tauri minisign signatures) and
+   a release signed by a new key is held. Only two of 28 listed projects
+   publish anything to check, so the gap is now mostly upstream's: ask the
+   larger projects (Ship of Harkinian, PCSX2, DuckStation) to sign releases.
+   GPG is declared in the schema but has no verifier yet.
 2. **No reproducible builds.** The strongest claim possible is "we built this
    from the tagged source and got the same bytes". Not done for anything.
    Start with one project that builds cleanly in CI (sm64coopdx or
    DevilutionX) and show the badge.
 3. **Downloads come from GitHub.** If GitHub rate-limits, a release is
    deleted, or a project is taken down, the catalog entry goes dead with no
-   warning. Mirrors to object storage with the same hashes, served when
-   upstream fails, are Phase 3 and should move up.
+   warning. **Closed in code, open in operations:** `mirror-releases.ts` and
+   its workflow copy every reviewed build to an S3-compatible bucket with
+   a read-back hash check and show a Mirror link beside each download. The
+   bucket is not provisioned yet (`docs/mirrors.md`); until the `MIRROR_*`
+   secrets exist the workflow skips, and the launcher still knows only
+   GitHub.
 4. **Rolling tags go stale by design.** Perfect Dark, LEGO Island, OpenJK and
    DuckStation republish under one tag, so between refreshes the live file
    can differ from the pinned hash and the verify page says "no match". The
@@ -98,7 +106,7 @@ flight (scan on ingest, patch support, launcher releases).
 
 ## Ordering
 
-If only three things get done next: mirrors with upstream signature
-verification (1 and 3), release pages (9), and the Tier 1 catalog expansion
-(12). Those are the ones that change what the site can honestly claim and how
+If only three things get done next: provision the mirror bucket and ask
+upstream projects to sign releases (1 and 3), release pages (9), and the
+Tier 1 catalog expansion (12). Those are the ones that change what the site can honestly claim and how
 many people find it.

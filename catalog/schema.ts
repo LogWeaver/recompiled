@@ -99,6 +99,43 @@ export const ReleaseChannel = z.discriminatedUnion("channel", [
 ]);
 export type ReleaseChannel = z.infer<typeof ReleaseChannel>;
 
+export const AttestationKind = z.enum([
+  /** A SHA256SUMS-style file listing the digest of each release asset. */
+  "sha256sums",
+  /** A minisign signature per asset (also what the Tauri updater emits). */
+  "minisign",
+  /** A detached OpenPGP signature per asset. Not verifiable yet. */
+  "gpg",
+]);
+export type AttestationKind = z.infer<typeof AttestationKind>;
+
+/**
+ * How the upstream project vouches for its own release assets, beyond the
+ * digest GitHub computes. Declared by hand on the project; the verifier
+ * fetches the named file from the pinned release and checks every build
+ * against it. A mismatch fails the refresh. For signed kinds the key is
+ * pinned here: a release signed by any other key fails until a human has
+ * checked the new key out of band and updated this entry.
+ */
+export const Attestation = z.object({
+  kind: AttestationKind,
+  /**
+   * JavaScript regular expression tested against release asset names. For
+   * "sha256sums" it must match the sums file. For "minisign" and "gpg" it
+   * must match each per-asset signature file, named `<asset>.minisig`,
+   * `<asset>.sig` or `<asset>.asc`.
+   */
+  assetPattern: z.string().min(1),
+  /**
+   * The pinned signing key. minisign: the public key line (base64, 56
+   * characters), the full key file, or the base64-wrapped key file Tauri
+   * stores in tauri.conf.json. gpg: the ASCII-armoured public key. Unused
+   * for "sha256sums".
+   */
+  publicKey: z.string().min(1).optional(),
+});
+export type Attestation = z.infer<typeof Attestation>;
+
 /**
  * One question and its answer, shown on the entry's page and emitted as
  * FAQPage JSON-LD. Three questions are generated for every entry (safe,
@@ -126,6 +163,7 @@ export const Project = z.object({
    * badge because nobody outside the project can read what the binary does.
    */
   sourceAccess: z.enum(["open", "closed"]).default("open"),
+  attestation: Attestation.optional(),
 });
 export type Project = z.infer<typeof Project>;
 
@@ -162,7 +200,12 @@ export const Emulator = z.object({
   name: z.string().min(1),
   /** Systems it runs, as shown to players, e.g. "Game Boy Advance". */
   systems: z.array(z.string().min(1)).min(1),
-  project: Project.pick({ repo: true, homepage: true, license: true }),
+  project: Project.pick({
+    repo: true,
+    homepage: true,
+    license: true,
+    attestation: true,
+  }),
   tagline: z.string().min(1),
   description: z.array(z.string().min(1)).min(1),
   highlights: z.array(z.string().min(1)).default([]),
@@ -334,6 +377,26 @@ export const Build = z.object({
   size: z.number().int().nonnegative(),
   sha256: z.string().regex(/^[0-9a-f]{64}$/).nullable(),
   hashSource: HashSource,
+  /**
+   * Set when the pinned SHA-256 was also checked against the upstream
+   * project's own sums file or signature (see `Attestation`). Absent when the
+   * project declares none, or the check could not run for this asset.
+   */
+  attested: z
+    .object({
+      kind: AttestationKind,
+      verifiedAt: z.string().datetime(),
+      /** The signing key id (minisign) or fingerprint (gpg) that verified. */
+      keyId: z.string().optional(),
+    })
+    .optional(),
+  /**
+   * A copy of this exact file (same SHA-256) in Recompiled's own object
+   * storage, written by scripts/mirror-releases.ts after the hash was
+   * reviewed and merged. Upstream stays the primary link; this one survives
+   * a deleted release or a GitHub outage.
+   */
+  mirrorUrl: z.string().url().optional(),
   /** Absent on builds pinned before scanning went live, or never hashed. */
   scan: Scan.optional(),
 });

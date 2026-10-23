@@ -42,6 +42,65 @@ The 72-hour window counts from `scannedAt`, which a daily re-check leaves alone 
 Honest limits. The VirusTotal public API takes files up to 32 MB directly and up to 650 MB through its upload-URL route, which not every key tier may use; a file the key cannot upload is recorded as `pending` with a note and is only ever looked up by hash, so for it the window is a delay, not a scan. A clean verdict is a snapshot of what today's engines say, not a proof. Builds pinned before scanning went live carry no `scan` field: they are shown as released with a "Not scanned yet" note, and the next refresh scans them.
 
 Setup: create a VirusTotal API key (a free public key is enough; it allows 4 requests a minute and 500 a day, and the script paces itself) and add it as the repository secret `VIRUSTOTAL_API_KEY`. The refresh job fails, and opens no pull request, when the secret is missing, so no build can be promoted unscanned. Locally, `npm run scan-releases -- --dry-run` prints what would be looked up and uploaded without touching the network.
+6. **Upstream attestation.** Where a project publishes its own checksums or signatures for its binaries, the verifier checks the pinned hash against them too, so the pin is confirmed by two sources: GitHub's digest and the project's own statement. A build that passes shows "Matches upstream SHA256SUMS" or "Signed by upstream" next to its hash.
+7. **Mirrors.** Once a hash has been reviewed and merged, the build is copied to object storage we control and the copy is hashed again before its URL is recorded. The upstream release stays the primary link; the mirror is offered beside it, with the same hash, so a deleted release or a GitHub outage does not take the download with it.
+
+### Mirrors
+
+`scripts/mirror-releases.ts` walks `catalog/lock`, and for every build with
+a pinned SHA-256 stores the file in an S3-compatible bucket (Cloudflare R2
+or AWS S3) under `<kind>s/<slug>/<tag>/<assetName>`, then writes
+`mirrorUrl` on the build. It is deliberately strict:
+
+- The upstream bytes are hashed while downloading; anything that does not
+  match the pin is never uploaded.
+- After the upload the object is read back and hashed again; a mismatch
+  deletes it and fails the run.
+- An object already present with the right size is left alone, so re-runs
+  are no-ops and old releases stay in the bucket when the pin moves on.
+- A build without a pinned hash is never mirrored, nor is one the malware
+  scan flagged, and a mirror URL is dropped by the verifier the moment the
+  build's hash changes.
+
+`.github/workflows/mirror-releases.yml` runs it on every push to `main` that
+touches `catalog/lock`, which is to say after a lockfile pull request has
+been reviewed and merged. That ordering is the point: nothing reaches the
+mirror before a person has approved its hash. The recorded URLs come back
+as a `bot/mirror-urls` pull request, like the refresh. Until the `MIRROR_*`
+secrets exist the workflow skips with a notice; [`docs/mirrors.md`](docs/mirrors.md)
+has the bucket setup and a local mock for trying it without one.
+
+### Attestation
+
+A project entry may declare `project.attestation`:
+
+```json
+"attestation": { "kind": "sha256sums", "assetPattern": "^SHA256SUMS\\.txt$" }
+"attestation": { "kind": "minisign", "assetPattern": "\\.sig$", "publicKey": "RW..." }
+```
+
+- `sha256sums`: the named file is fetched from the pinned release and each
+  build's SHA-256 must equal its line. Project Reclaimer publishes one.
+- `minisign`: each build must have a signature file beside it (`<asset>.minisig`,
+  or the `.sig` the Tauri updater emits, which is the same format wrapped in
+  base64). The signature is verified with Node's own Ed25519 and BLAKE2b, no
+  third-party code. The OpenGOAL launcher is signed this way.
+- `gpg`: accepted by the schema but not verifiable yet (Node has no OpenPGP
+  support and the only mature JavaScript implementation is LGPL). Declaring it
+  fails the refresh with a message saying so, rather than silently passing.
+
+The key is pinned in the entry. A release signed by any other key fails the
+refresh with the new key id in the message, and nothing is written until a
+human has confirmed the new key with the project and updated the entry. A
+build whose hash disagrees with the upstream sums or signature is likewise a
+hard failure: the lockfile is left untouched and the script exits non-zero,
+so the daily pull request is never opened with a contradicted hash. An asset
+upstream simply did not sign (OpenGOAL's macOS images, for example) stays
+pinned but is shown without the attestation line.
+
+Only projects that publish sums or signatures for their binaries declare an
+attestation. Azahar, for instance, publishes a checksum only for its source
+tarball, so it declares none.
 
 ## Architecture
 
@@ -97,7 +156,7 @@ It lives in [`launcher/`](launcher/README.md). It bundles the same `catalog/` fi
 
 ### Phase 3: community and distribution
 
-Mirrors with signed manifests, mod catalogs per game (Ship of Harkinian's mod ecosystem alone justifies this) on top of the patch catalog that exists today, per-game compatibility reports, and creator pages so the upstream teams get credit and donations.
+Mirrors and upstream attestation are in (see the trust model above). Still to come: reproducible builds for the projects that build cleanly in CI, mod catalogs per game (Ship of Harkinian's mod ecosystem alone justifies this) on top of the patch catalog that exists today, per-game compatibility reports, and creator pages so the upstream teams get credit and donations.
 
 ## Catalog policy
 
@@ -184,7 +243,7 @@ optional `faq` array of `{ "q", "a" }` objects; see
 
 ### Continuous integration
 
-Three GitHub Actions workflows live in `.github/workflows/`. Two keep the lockfile honest:
+Four GitHub Actions workflows live in `.github/workflows/`. Three keep the lockfile honest:
 
 - **`ci.yml`** runs on every push and pull request: `npm ci`, typecheck, lint,
   tests, build, then `npm run verify-releases -- --no-download`. That last step fails
@@ -197,8 +256,13 @@ Three GitHub Actions workflows live in `.github/workflows/`. Two keep the lockfi
   and new release tag, and flags a hash that changed under an unchanged tag.
   That pull request is the human review step from the trust model above; it is
   never merged automatically.
+- **`mirror-releases.yml`** runs when a push to `main` changes `catalog/lock`,
+  so only after that review. It copies every newly pinned build to the
+  mirror bucket and opens a `bot/mirror-urls` pull request with the URLs.
+  It needs the `MIRROR_*` secrets from `docs/mirrors.md` and skips with a
+  notice until they exist.
 
-The third, **`launcher-release.yml`**, builds and signs the desktop launcher
+The fourth, **`launcher-release.yml`**, builds and signs the desktop launcher
 for Windows, macOS and Linux when a `launcher-v<version>` tag is pushed and
 uploads it to a draft GitHub release together with the updater manifest. See
 [`launcher/README.md`](launcher/README.md#releasing) for the secrets it needs

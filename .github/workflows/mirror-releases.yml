@@ -1,0 +1,114 @@
+name: Mirror releases
+
+# Runs once a lockfile change has been reviewed and merged, so only hashes a
+# human approved are ever copied to the mirror. The merge of the pull request
+# this opens changes catalog/lock again, which re-runs this; every object is
+# then already present and nothing happens.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/lock/**"
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-releases
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Until the bucket is provisioned (docs/mirrors.md) there is nothing
+      # to do; skip with a notice rather than fail every push to main.
+      - name: Check mirror credentials
+        id: creds
+        env:
+          MIRROR_BUCKET: ${{ secrets.MIRROR_BUCKET }}
+        run: |
+          if [ -z "$MIRROR_BUCKET" ]; then
+            echo "::notice::MIRROR_* secrets are not set; skipping the mirror. See docs/mirrors.md."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mirror releases
+        if: steps.creds.outputs.configured == 'true'
+        run: npm run mirror-releases
+        env:
+          MIRROR_ENDPOINT: ${{ secrets.MIRROR_ENDPOINT }}
+          MIRROR_BUCKET: ${{ secrets.MIRROR_BUCKET }}
+          MIRROR_ACCESS_KEY_ID: ${{ secrets.MIRROR_ACCESS_KEY_ID }}
+          MIRROR_SECRET_ACCESS_KEY: ${{ secrets.MIRROR_SECRET_ACCESS_KEY }}
+          MIRROR_PUBLIC_URL: ${{ secrets.MIRROR_PUBLIC_URL }}
+          MIRROR_REGION: ${{ secrets.MIRROR_REGION }}
+
+      - name: Build pull request body
+        if: steps.creds.outputs.configured == 'true'
+        id: summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(git status --porcelain --untracked-files=all -- catalog/lock | sed -E 's/^.{3}//')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No lockfile changes."
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "Automated mirror run from \`npm run mirror-releases\`. Each listed build was"
+            echo "downloaded from upstream, hashed against the pinned SHA-256, uploaded, and"
+            echo "read back and hashed again before its URL was recorded."
+            echo
+            echo "| Entry | Release | Mirrored builds |"
+            echo "| --- | --- | --- |"
+          } > pr-body.md
+
+          for f in "${files[@]}"; do
+            slug="$(basename "$f" .json)"
+            tag="$(jq -r '.release.tag' "$f")"
+            mirrored="$(jq '[.builds[] | select(.mirrorUrl)] | length' "$f")"
+            total="$(jq '.builds | length' "$f")"
+            echo "| \`$slug\` | \`$tag\` | $mirrored of $total |" >> pr-body.md
+          done
+
+          {
+            echo
+            echo "### Review checklist"
+            echo
+            echo "- [ ] Only \`mirrorUrl\` fields changed; no hash, size or asset name moved."
+            echo "- [ ] Every URL is under the configured \`MIRROR_PUBLIC_URL\`."
+          } >> pr-body.md
+
+          cat pr-body.md
+
+      - name: Open or update pull request
+        if: steps.creds.outputs.configured == 'true' && steps.summary.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          # Same token rule as refresh-lockfile.yml: the default token cannot
+          # trigger ci.yml on the pull request it opens.
+          token: ${{ secrets.LOCKFILE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: bot/mirror-urls
+          add-paths: catalog/lock
+          commit-message: "chore(catalog): record mirror URLs"
+          title: "chore(catalog): record mirror URLs"
+          body-path: pr-body.md
+          delete-branch: true

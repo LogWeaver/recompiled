@@ -4,8 +4,8 @@
   "repo": "ProjectReclaimer/project-reclaimer-releases",
   "repoUrl": "https://github.com/ProjectReclaimer/project-reclaimer-releases",
   "license": null,
-  "stars": 251,
-  "checkedAt": "2026-10-22T06:36:11.143Z",
+  "stars": 252,
+  "checkedAt": "2026-10-22T08:28:48.186Z",
   "release": {
     "tag": "v0.9.22",
     "name": "v0.9.22",
@@ -22,7 +22,11 @@
       "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.9.22/project-reclaimer-client-v0.9.22.exe",
       "size": 46391296,
       "sha256": "517ee179292ca60ffade7f31f6baffef95981467b522981613250f3dff55f6c9",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "attested": {
+        "kind": "sha256sums",
+        "verifiedAt": "2026-10-22T08:28:48.186Z"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +36,11 @@
       "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.9.22/project-reclaimer-dedicated-v0.9.22.exe",
       "size": 31888896,
       "sha256": "75ddfd0fb10b3f5f06a0d57f37e1c071143221964acb06fdd6b7ccf7cae3c647",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "attested": {
+        "kind": "sha256sums",
+        "verifiedAt": "2026-10-22T08:28:48.186Z"
+      }
     }
   ]
 }

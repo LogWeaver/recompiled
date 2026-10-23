@@ -5,7 +5,7 @@
   "repoUrl": "https://github.com/open-goal/launcher",
   "license": "ISC",
   "stars": 243,
-  "checkedAt": "2026-10-22T01:53:20.142Z",
+  "checkedAt": "2026-10-22T08:28:57.591Z",
   "release": {
     "tag": "v2.11.2",
     "name": "v2.11.2",
@@ -22,7 +22,12 @@
       "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_x64_en-US.msi",
       "size": 16228352,
       "sha256": "a2a2b6f8198edf5e9b2f164d2ec31d450df029ecafca8f5758f03c3e6318d211",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "attested": {
+        "kind": "minisign",
+        "verifiedAt": "2026-10-22T08:28:57.591Z",
+        "keyId": "39CDB032FF0A4192"
+      }
     },
     {
       "platform": "macos",
@@ -52,7 +57,12 @@
       "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_amd64.AppImage",
       "size": 135206618,
       "sha256": "843d640e4be781f0fb6318272ad02a0a6fd80a298d66c600a58c7c0a7e597d8f",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "attested": {
+        "kind": "minisign",
+        "verifiedAt": "2026-10-22T08:28:57.591Z",
+        "keyId": "39CDB032FF0A4192"
+      }
     }
   ]
 }

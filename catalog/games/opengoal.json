@@ -10,7 +10,12 @@
     "homepage": "https://opengoal.dev",
     "license": "ISC",
     "kind": "decompilation",
-    "maturity": "stable"
+    "maturity": "stable",
+    "attestation": {
+      "kind": "minisign",
+      "assetPattern": "\\.sig$",
+      "publicKey": "RWSSQQr/MrDNOQDE+4R8S74lLu4r6Fu6s7QSXaxjWXtaeLnzyg9RJ8c9"
+    }
   },
   "tagline": "Jak and Daxter (and Jak II) decompiled from GOAL, Naughty Dog's own Lisp dialect, and rebuilt as a native PC game with a one-click launcher.",
   "description": [

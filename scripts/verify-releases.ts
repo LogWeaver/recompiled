@@ -34,6 +34,14 @@
  *   release-changes: [{"kind":"game","slug":"...","from":"1.0.0","to":"1.1.0"}]
  *
  * "from" is null for an entry that had no lockfile yet.
+ *
+ * When an entry declares `project.attestation`, the sums file or per-asset
+ * signatures are fetched from the same release and every build is checked
+ * against them (see scripts/attestation.ts). A build that upstream
+ * contradicts, or a signature from a key other than the pinned one, fails
+ * the entry: its lockfile is left untouched and the script exits non-zero.
+ * minisign needs the file itself, so under --no-download a build keeps its
+ * previous `attested` result while its hash is unchanged.
  */
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
@@ -47,6 +55,7 @@ import {
   Patch,
   PatchLock,
   type AssetRule,
+  type Attestation,
   type Build,
   type EntryKind,
   type PatchArtifact,
@@ -55,11 +64,27 @@ import {
   type ReleaseChannel,
   type ReleaseSnapshot,
 } from "../catalog/schema";
+import {
+  decideGpg,
+  decideMinisign,
+  decideSha256Sums,
+  isFatal,
+  parseMinisignPublicKey,
+  parseMinisignSignature,
+  parseSha256Sums,
+  signatureNamesFor,
+  type AttestationOutcome,
+} from "./attestation";
 import { inspectPatch } from "../src/lib/patch";
 import { findZipEntry, listZip, readZipEntry } from "../src/lib/zip";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const LOCK_DIR = path.join(ROOT, "catalog", "lock");
+
+/** Sums and signature files are tiny; anything bigger is not one. */
+const MAX_ATTESTATION_BYTES = 1 << 20;
+/** Legacy (non-prehashed) minisign signatures need the whole file in memory. */
+const MAX_IN_MEMORY_ASSET = 256 << 20;
 
 /** Lockfile directory per entry kind. */
 const LOCK_SUBDIR: Record<EntryKind, string> = {
@@ -74,6 +99,8 @@ type EntryBase = {
   title: string;
   repo: string;
   release: ReleaseChannel;
+  /** How the project vouches for its own assets, if it does. */
+  attestation?: Attestation;
 };
 
 /** The fields the verifier needs from each kind of entry. */
@@ -102,6 +129,7 @@ const SOURCES: Source[] = [
         repo: g.project.repo,
         release: g.release,
         assets: g.assets,
+        attestation: g.project.attestation,
       };
     },
   },
@@ -117,6 +145,7 @@ const SOURCES: Source[] = [
         repo: e.project.repo,
         release: e.release,
         assets: e.assets,
+        attestation: e.project.attestation,
       };
     },
   },
@@ -157,6 +186,8 @@ const args = process.argv.slice(2);
 const onlyIdx = args.indexOf("--only");
 const only = onlyIdx >= 0 ? args[onlyIdx + 1] : undefined;
 const download = !args.includes("--no-download");
+/** One timestamp per run, for checkedAt and verifiedAt. */
+const now = new Date().toISOString();
 
 const headers: Record<string, string> = {
   Accept: "application/vnd.github+json",
@@ -260,19 +291,116 @@ function checkSize(seen: number, expected: number, url: string) {
   }
 }
 
-/** Streams the asset through SHA-256 without keeping it in memory. */
-async function sha256Of(url: string, expectedSize: number): Promise<string> {
+type Downloaded = {
+  sha256: string;
+  blake2b512: Buffer;
+  /** Only when asked for; legacy minisign signatures sign the whole file. */
+  body?: Buffer;
+};
+
+/**
+ * Streams an asset once, hashing it with SHA-256 (the pin) and BLAKE2b-512
+ * (what prehashed minisign signatures cover) in the same pass. The bytes are
+ * kept only when asked for.
+ */
+async function downloadAsset(
+  url: string,
+  expectedSize: number,
+  keepBody = false,
+): Promise<Downloaded> {
+  if (keepBody && expectedSize > MAX_IN_MEMORY_ASSET) {
+    throw new Error(
+      `${url} is too large (${fmtSize(expectedSize)}) to verify a legacy minisign signature in memory`,
+    );
+  }
   const reader = await openDownload(url);
-  const hash = createHash("sha256");
+  const sha = createHash("sha256");
+  const blake = createHash("blake2b512");
+  const chunks: Uint8Array[] = [];
   let seen = 0;
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
-    hash.update(value);
+    sha.update(value);
+    blake.update(value);
+    if (keepBody) chunks.push(value);
     seen += value.byteLength;
   }
   checkSize(seen, expectedSize, url);
-  return hash.digest("hex");
+  return {
+    sha256: sha.digest("hex"),
+    blake2b512: blake.digest(),
+    body: keepBody ? Buffer.concat(chunks) : undefined,
+  };
+}
+
+/** Fetches a sums or signature file; these are text and tiny. */
+async function fetchAttestationText(asset: AssetResponse): Promise<string> {
+  if (asset.size > MAX_ATTESTATION_BYTES) {
+    throw new Error(
+      `${asset.name} is ${fmtSize(asset.size)}; a sums or signature file should be tiny`,
+    );
+  }
+  const res = await fetch(asset.browser_download_url, {
+    headers: { "User-Agent": headers["User-Agent"] },
+  });
+  if (!res.ok) {
+    throw new Error(`download ${res.status} for ${asset.browser_download_url}`);
+  }
+  return res.text();
+}
+
+/** The attestation inputs an entry shares across its builds. */
+type AttestationContext = {
+  declared: Attestation;
+  /** Release assets matching the declared pattern. */
+  assets: AssetResponse[];
+  /** Parsed sums, for "sha256sums". */
+  sums?: Map<string, string>;
+  /** The pinned minisign key id, so a prior result from another key is dropped. */
+  pinnedKeyId?: string;
+};
+
+async function loadAttestation(
+  declared: Attestation,
+  release: ReleaseResponse,
+): Promise<AttestationContext> {
+  const re = new RegExp(declared.assetPattern);
+  const assets = release.assets.filter((a) => re.test(a.name));
+  if (assets.length === 0) {
+    throw new Error(
+      `attestation pattern /${declared.assetPattern}/ matched no asset in ${release.tag_name}`,
+    );
+  }
+  const ctx: AttestationContext = { declared, assets };
+  if (declared.kind === "sha256sums") {
+    ctx.sums = new Map();
+    for (const asset of assets) {
+      for (const [name, hash] of parseSha256Sums(
+        await fetchAttestationText(asset),
+      )) {
+        ctx.sums.set(name, hash);
+      }
+    }
+    if (ctx.sums.size === 0) {
+      throw new Error(
+        `${assets.map((a) => a.name).join(", ")} contains no SHA-256 lines`,
+      );
+    }
+  } else if (declared.kind === "minisign" && declared.publicKey) {
+    ctx.pinnedKeyId = parseMinisignPublicKey(declared.publicKey).keyId;
+  }
+  return ctx;
+}
+
+/** A prior result is reusable only for the same kind under the same key. */
+function reusableAttested(
+  prior: Build["attested"] | undefined,
+  ctx: AttestationContext,
+): Build["attested"] | undefined {
+  if (!prior || prior.kind !== ctx.declared.kind) return undefined;
+  if (ctx.pinnedKeyId && prior.keyId !== ctx.pinnedKeyId) return undefined;
+  return prior;
 }
 
 /** Downloads a small asset (a patch) whole, returning bytes and hash. */
@@ -361,6 +489,9 @@ async function verifyBuilds(
   existing: Lock | null,
 ): Promise<{ builds: Build[]; unmatchedRules: number }> {
   const sameRelease = existing?.release.tag === release.tag_name;
+  const attestation = entry.attestation
+    ? await loadAttestation(entry.attestation, release)
+    : null;
   const builds: Build[] = [];
   let unmatchedRules = 0;
   for (const rule of entry.assets) {
@@ -384,10 +515,45 @@ async function verifyBuilds(
         hashSource = prior.hashSource;
       }
 
+      let downloaded: Downloaded | undefined;
       if (!sha256 && download) {
         console.log(`  hashing ${asset.name} (${fmtSize(asset.size)})`);
-        sha256 = await sha256Of(asset.browser_download_url, asset.size);
+        downloaded = await downloadAsset(asset.browser_download_url, asset.size);
+        sha256 = downloaded.sha256;
         hashSource = "downloaded";
+      }
+
+      let attested: Build["attested"];
+      if (attestation) {
+        // A previous result carries over only for the same bytes.
+        const priorAttested =
+          prior && prior.sha256 === sha256
+            ? reusableAttested(prior.attested, attestation)
+            : undefined;
+        const outcome = await attestBuild(
+          attestation,
+          asset,
+          sha256,
+          downloaded,
+          priorAttested !== undefined,
+        );
+        if (isFatal(outcome)) throw new Error(outcome.reason);
+        switch (outcome.status) {
+          case "verified":
+            attested = {
+              kind: outcome.kind,
+              verifiedAt: priorAttested?.verifiedAt ?? now,
+              keyId: outcome.keyId,
+            };
+            break;
+          case "skipped":
+            attested = priorAttested;
+            if (!attested) console.log(`  note: ${outcome.reason}`);
+            break;
+          case "missing":
+            console.warn(`  warn: ${outcome.reason}`);
+            break;
+        }
       }
 
       // A scan describes exact bytes, so it follows the hash: kept while the
@@ -406,6 +572,10 @@ async function verifyBuilds(
         size: asset.size,
         sha256,
         hashSource,
+        attested,
+        // A mirror holds these exact bytes; keep it only while the hash holds.
+        mirrorUrl:
+          prior && prior.sha256 === sha256 ? prior.mirrorUrl : undefined,
         ...(scan ? { scan } : {}),
       });
     }
@@ -539,7 +709,7 @@ async function verifyEntry(
     repoUrl: repo.html_url,
     license: licenseLabel(repo.license),
     stars: repo.stargazers_count,
-    checkedAt: new Date().toISOString(),
+    checkedAt: now,
     release: {
       tag: release.tag_name,
       name: release.name,
@@ -573,6 +743,96 @@ async function verifyEntry(
 
 function artifactCount(lock: AnyLock): number {
   return lock.kind === "patch" ? lock.patches.length : lock.builds.length;
+}
+
+/**
+ * Checks one build against the entry's attestation. Downloads the asset when
+ * a signature needs the bytes and nothing from a previous run can be reused.
+ */
+async function attestBuild(
+  ctx: AttestationContext,
+  asset: AssetResponse,
+  sha256: string | null,
+  downloaded: Downloaded | undefined,
+  havePrior: boolean,
+): Promise<AttestationOutcome> {
+  switch (ctx.declared.kind) {
+    case "sha256sums":
+      return decideSha256Sums({
+        assetName: asset.name,
+        sha256,
+        sums: ctx.sums ?? new Map(),
+      });
+    case "gpg":
+      return decideGpg({ assetName: asset.name });
+    case "minisign": {
+      const names = signatureNamesFor(asset.name);
+      const sigAsset = ctx.assets.find((a) => names.includes(a.name));
+      const publicKeyText = ctx.declared.publicKey;
+      if (!sigAsset) {
+        return decideMinisign({
+          assetName: asset.name,
+          signatureText: null,
+          publicKeyText,
+        });
+      }
+      const signatureText = await fetchAttestationText(sigAsset);
+      if (!downloaded) {
+        if (havePrior) {
+          return {
+            status: "skipped",
+            reason: `${asset.name}: unchanged, keeping the previous minisign result`,
+          };
+        }
+        if (!download) {
+          return {
+            status: "skipped",
+            reason: `${asset.name}: minisign needs the file (run with downloads enabled)`,
+          };
+        }
+      }
+      // A legacy signature covers the whole file, a prehashed one its BLAKE2b.
+      // Checking the key id first means a key change fails before any
+      // download.
+      let legacy = false;
+      try {
+        const parsed = parseMinisignSignature(signatureText);
+        legacy = parsed.algorithm === "Ed";
+        if (ctx.pinnedKeyId && parsed.keyId !== ctx.pinnedKeyId) {
+          return decideMinisign({
+            assetName: asset.name,
+            signatureText,
+            publicKeyText,
+          });
+        }
+      } catch {
+        // decideMinisign reports the parse error as a mismatch.
+      }
+      if (!downloaded || (legacy && !downloaded.body)) {
+        console.log(
+          `  downloading ${asset.name} (${fmtSize(asset.size)}) to check its signature`,
+        );
+        downloaded = await downloadAsset(
+          asset.browser_download_url,
+          asset.size,
+          legacy,
+        );
+        if (sha256 && downloaded.sha256 !== sha256) {
+          return {
+            status: "mismatch",
+            reason: `${asset.name}: downloaded bytes hash to ${downloaded.sha256}, not the pinned ${sha256}`,
+          };
+        }
+      }
+      return decideMinisign({
+        assetName: asset.name,
+        signatureText,
+        publicKeyText,
+        message: downloaded.body,
+        blake2b512: downloaded.blake2b512,
+      });
+    }
+  }
 }
 
 /** True when `next` differs from `prev` in anything but checkedAt and stars. */
@@ -653,8 +913,12 @@ async function main() {
           });
         }
         const noun = entry.kind === "patch" ? "patches" : "builds";
+        const attested =
+          lock.kind !== "patch" && entry.attestation
+            ? `, ${lock.builds.filter((b) => b.attested).length} attested by upstream ${entry.attestation.kind}`
+            : "";
         console.log(
-          `  ${lock.release.tag}: ${artifactCount(lock)} ${noun}, ${pinned} with SHA-256`,
+          `  ${lock.release.tag}: ${artifactCount(lock)} ${noun}, ${pinned} with SHA-256${attested}`,
         );
         if (artifactCount(lock) === 0) failures++;
         if (unmatchedRules > 0) {
