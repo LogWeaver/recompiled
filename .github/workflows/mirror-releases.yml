@@ -84,7 +84,7 @@ jobs:
           for f in "${files[@]}"; do
             slug="$(basename "$f" .json)"
             tag="$(jq -r '.release.tag' "$f")"
-            mirrored="$(jq '[.builds[] | select(.mirrorUrl)] | length' "$f")"
+            mirrored="$(jq '[(.builds // .patches // [])[] | select(.mirrorUrl)] | length' "$f")"
             total="$(jq '.builds | length' "$f")"
             echo "| \`$slug\` | \`$tag\` | $mirrored of $total |" >> pr-body.md
           done

@@ -81,8 +81,8 @@ jobs:
             fi
             old_tag="$(jq -r '.release.tag // "(new)"' <<<"$old_json")"
             new_tag="$(jq -r '.release.tag' "$f")"
-            old_hashes="$(jq -c '[.builds[]? | {assetName, sha256}] | sort_by(.assetName)' <<<"$old_json")"
-            new_hashes="$(jq -c '[.builds[] | {assetName, sha256}] | sort_by(.assetName)' "$f")"
+            old_hashes="$(jq -c '[(.builds // .patches // [])[] | {assetName, sha256}] | sort_by(.assetName)' <<<"$old_json")"
+            new_hashes="$(jq -c '[(.builds // .patches // [])[] | {assetName, sha256}] | sort_by(.assetName)' "$f")"
             if [ "$old_hashes" = "$new_hashes" ]; then
               builds="metadata only"
             else
@@ -93,11 +93,11 @@ jobs:
               new_tag="$new_tag (same tag, hashes changed)"
             fi
             # Verdict counts, e.g. "2 clean, 1 pending"; a flagged build is shouted.
-            scan="$(jq -r '[.builds[] | .scan.verdict // "unscanned"]
+            scan="$(jq -r '[(.builds // .patches // [])[] | .scan.verdict // "unscanned"]
               | group_by(.) | map("\(length) \(.[0])") | join(", ")
               | if test("malicious|suspicious") then ":rotating_light: " + . else . end' "$f")"
             echo "| \`$slug\` | \`$old_tag\` | \`$new_tag\` | $builds | ${scan:-no builds} |" >> pr-body.md
-            jq -r --arg slug "$slug" '.builds[] | select(.scan.note != null)
+            jq -r --arg slug "$slug" '(.builds // .patches // [])[] | select(.scan.note != null)
               | "- `\($slug)` \(.assetName): \(.scan.verdict), \(.scan.note) (\(.scan.reportUrl))"' "$f" >> scan-notes.md
           done
 
