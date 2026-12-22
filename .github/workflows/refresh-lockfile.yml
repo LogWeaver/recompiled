@@ -95,7 +95,7 @@ jobs:
             # Verdict counts, e.g. "2 clean, 1 pending"; a flagged build is shouted.
             scan="$(jq -r '[(.builds // .patches // [])[] | .scan.verdict // "unscanned"]
               | group_by(.) | map("\(length) \(.[0])") | join(", ")
-              | if test("malicious|suspicious") then ":rotating_light: " + . else . end' "$f")"
+              | if test("malicious") then ":rotating_light: " + . else . end' "$f")"
             echo "| \`$slug\` | \`$old_tag\` | \`$new_tag\` | $builds | ${scan:-no builds} |" >> pr-body.md
             jq -r --arg slug "$slug" '(.builds // .patches // [])[] | select(.scan.note != null)
               | "- `\($slug)` \(.assetName): \(.scan.verdict), \(.scan.note) (\(.scan.reportUrl))"' "$f" >> scan-notes.md
@@ -117,7 +117,8 @@ jobs:
             echo "- [ ] Each new tag is a release the upstream project actually published."
             echo "- [ ] A row marked \"same tag, hashes changed\" is explained by the upstream release notes; otherwise treat it as a possible tampered asset."
             echo "- [ ] Any \`null\` SHA-256 in the diff is understood before merge."
-            echo "- [ ] No build is \`malicious\` or \`suspicious\`. If one is, the site already hides it; check the VirusTotal report and the upstream project's response before merging anything for that entry."
+            echo "- [ ] No build is \`malicious\` (five or more engines). If one is, the site already hides it; check the VirusTotal report and the upstream project's response before merging anything for that entry."
+            echo "- [ ] \`suspicious\` builds (one to four engines) are understood: they stay downloadable with a warning. Open the report for any with more than two detections."
             echo "- [ ] \`pending\` builds are understood: they stay quarantined on the site for 72 hours from the scan, then release only if nothing has flagged them. A note above says why each is pending."
             echo
             echo "This pull request is never merged automatically."

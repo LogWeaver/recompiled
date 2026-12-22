@@ -36,10 +36,24 @@ export type Summary = {
 };
 
 /**
- * Collapse VirusTotal's per-engine counts into our verdict. Any engine
- * calling the file malicious outranks everything; any calling it suspicious
- * outranks a clean result. "clean" needs a completed analysis with at least
- * one engine reporting, so an empty or in-flight analysis stays pending.
+ * How many engines must flag a file before the site withholds it. Unsigned
+ * game executables and installers routinely trip one or two heuristic
+ * engines out of seventy; real malware is flagged by dozens. Below this
+ * count a build stays downloadable with a visible warning.
+ */
+export const WITHHOLD_AT = 5;
+
+/**
+ * Collapse VirusTotal's per-engine counts into our verdict.
+ *
+ * - "malicious":  WITHHOLD_AT or more engines flagged it (as malicious or
+ *                 suspicious), finished analysis or not. The site hides it.
+ * - "suspicious": a completed analysis in which one to WITHHOLD_AT - 1
+ *                 engines flagged it. The site shows it with a warning.
+ * - "clean":      a completed analysis with engines reporting and no flags.
+ * - "pending":    anything unfinished or empty, including an in-flight
+ *                 analysis with a few early flags, which the quarantine rule
+ *                 holds until the analysis completes.
  */
 export function summarise(
   stats: AnalysisStats | undefined,
@@ -51,8 +65,8 @@ export function summarise(
   const engines = Object.values(s).reduce((a, n) => a + (n ?? 0), 0);
   const detections = malicious + suspicious;
   let verdict: ScanVerdict;
-  if (malicious > 0) verdict = "malicious";
-  else if (suspicious > 0) verdict = "suspicious";
+  if (detections >= WITHHOLD_AT) verdict = "malicious";
+  else if (status === "completed" && detections > 0) verdict = "suspicious";
   else if (status === "completed" && engines > 0) verdict = "clean";
   else verdict = "pending";
   return { verdict, detections, engines };

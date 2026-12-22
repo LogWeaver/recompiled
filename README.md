@@ -34,8 +34,9 @@ We follow exactly that model and never cross it:
 | Verdict | Meaning | On the site |
 | --- | --- | --- |
 | `clean` | Analysis complete, no engine reported malicious or suspicious | Released: download button, "Scanned clean" badge with a link to the report |
-| `pending` | Analysis queued, file too large for the key tier to upload, or the API was unreachable; `note` says which | Quarantined: shown with "Scanning, released in N hours" and no download button. Released once the scan has been pending for 72 hours with zero detections. A pending build that any engine has flagged stays held until a re-scan settles it |
-| `suspicious` / `malicious` | At least one engine flagged the file | Hidden: not listed, not in the verify index; the page says a build was withheld and why |
+| `pending` | Analysis queued, file too large for the key tier to upload, or the API was unreachable; `note` says which | Quarantined: shown with "Scanning, released in N hours" and no download button. Released once the scan has been pending for 72 hours with zero detections. A pending build that any engine has flagged stays held until the analysis completes |
+| `suspicious` | Analysis complete, one to four engines flagged the file | Released with a warning: download button, "Flagged by N of M engines" badge, a plain-language note and a link to the report |
+| `malicious` | Five or more engines flagged the file (`WITHHOLD_AT` in `scripts/virustotal.ts`) | Hidden: not listed, not in the verify index; the page says a build was withheld and why |
 
 The 72-hour window counts from `scannedAt`, which a daily re-check leaves alone while the verdict is unchanged, so a file stuck in "pending" is not reset every morning. A scan belongs to exact bytes: `verify-releases` carries it forward while the hash is unchanged and drops it when upstream re-uploads an asset, which sends the new bytes through the scan again.
 

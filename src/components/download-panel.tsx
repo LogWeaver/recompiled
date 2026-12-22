@@ -221,6 +221,16 @@ export function DownloadPanel({
                 <span className="text-faint">{sourceNote[b.hashSource]}</span>
               </div>
 
+              {state.status === "released" && state.reason === "flagged" && (
+                <p className="mt-2 text-xs text-warn/90">
+                  A small number of antivirus engines flag this file. That is
+                  common for unsigned game programs and is usually a false
+                  alarm, but it is not proof either way. Read the report and
+                  decide for yourself; a file flagged by many engines would be
+                  withheld here.
+                </p>
+              )}
+
               {b.sha256 && <HashText value={b.sha256} className="mt-2" />}
 
               {b.mirrorUrl && b.sha256 && state.status === "released" && (
@@ -300,6 +310,16 @@ function ScanBadge({ build, state }: { build: Build; state: ReleaseState }) {
         <span className="text-faint">
           {engines}. {link}
         </span>
+      </>
+    );
+  }
+  if (state.status === "released" && state.reason === "flagged") {
+    return (
+      <>
+        <Badge tone="warn">
+          Flagged by {scan.detections} of {scan.engines} engines
+        </Badge>
+        <span className="text-faint">{link}</span>
       </>
     );
   }

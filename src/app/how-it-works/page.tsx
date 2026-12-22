@@ -59,7 +59,7 @@ const steps = [
   },
   {
     title: "Scan on ingest",
-    body: "Before a new build gets a download button, its exact bytes are checked against VirusTotal and the verdict is recorded next to the hash. A clean result releases it; an unfinished scan holds it in quarantine for 72 hours, with the countdown shown on the page; a file any engine flags is withheld entirely. A compromised upstream account cannot push malware straight to players. Builds pinned before scanning went live carry no verdict and are shown as they were; everything pinned since is scanned.",
+    body: "Before a new build gets a download button, its exact bytes are checked against VirusTotal and the verdict is recorded next to the hash. A clean result releases it; an unfinished scan holds it in quarantine for 72 hours, with the countdown shown on the page. A file that five or more antivirus engines flag is withheld entirely. A file that one to four engines flag stays available with a visible warning and a link to the full report, because unsigned game programs routinely trip a stray engine or two and hiding them would punish honest projects for antivirus noise. A compromised upstream account cannot push malware straight to players. Builds pinned before scanning went live carry no verdict and are shown as they were; everything pinned since is scanned.",
   },
 ];
 

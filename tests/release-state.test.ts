@@ -46,17 +46,25 @@ describe("releaseState", () => {
     });
   });
 
-  it("hides malicious and suspicious builds regardless of time", () => {
-    for (const verdict of ["malicious", "suspicious"] as const) {
-      const b = build({ verdict, detections: 1, engines: 70 });
-      assert.deepEqual(releaseState(b, T0 + 365 * 24 * HOUR), {
-        status: "hidden",
-        reason: verdict,
-      });
-      assert.equal(isHidden(b), true);
-    }
+  it("hides a malicious build regardless of time", () => {
+    const b = build({ verdict: "malicious", detections: 9, engines: 70 });
+    assert.deepEqual(releaseState(b, T0 + 365 * 24 * HOUR), {
+      status: "hidden",
+      reason: "malicious",
+    });
+    assert.equal(isHidden(b), true);
     assert.equal(isHidden(build({ verdict: "pending" })), false);
     assert.equal(isHidden(unscanned), false);
+  });
+
+  it("releases a build a few engines flagged, marked as flagged", () => {
+    const b = build({ verdict: "suspicious", detections: 2, engines: 73 });
+    assert.deepEqual(releaseState(b, T0), {
+      status: "released",
+      reason: "flagged",
+    });
+    assert.equal(isHidden(b), false);
+    assert.equal(isReleased(b, T0), true);
   });
 
   it("quarantines a fresh pending scan with a 72 hour countdown", () => {

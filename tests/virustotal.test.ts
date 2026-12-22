@@ -120,15 +120,30 @@ describe("summarise", () => {
     assert.equal(summarise(undefined, "completed").verdict, "pending");
   });
 
-  it("ranks malicious over suspicious over clean, even mid-analysis", () => {
+  it("withholds at five flags, warns below that, and waits mid-analysis", () => {
+    // Five or more engines agree: malicious, even before the analysis ends.
     assert.equal(
-      summarise({ malicious: 1, suspicious: 2, undetected: 5 }, "in-progress")
-        .verdict,
+      summarise({ malicious: 5, undetected: 60 }, "completed").verdict,
       "malicious",
     );
     assert.equal(
-      summarise({ suspicious: 1, undetected: 5 }, "completed").verdict,
-      "suspicious",
+      summarise({ malicious: 3, suspicious: 2, undetected: 5 }, "in-progress")
+        .verdict,
+      "malicious",
+    );
+    // One to four on a finished analysis: shown with a warning.
+    for (const stats of [
+      { malicious: 1, undetected: 72 },
+      { malicious: 3, suspicious: 1, undetected: 69 },
+      { suspicious: 1, undetected: 5 },
+    ]) {
+      assert.equal(summarise(stats, "completed").verdict, "suspicious");
+    }
+    // A few early flags on an unfinished analysis stay pending (and held).
+    assert.equal(
+      summarise({ malicious: 1, suspicious: 2, undetected: 5 }, "in-progress")
+        .verdict,
+      "pending",
     );
   });
 
@@ -256,7 +271,7 @@ describe("scanBuild", () => {
 
   it("records malicious and suspicious verdicts with their counts", async () => {
     for (const [name, verdict, detections] of [
-      ["file-malicious", "malicious", 4],
+      ["file-malicious", "malicious", 9],
       ["file-suspicious", "suspicious", 1],
     ] as const) {
       const { vt, deps } = client({

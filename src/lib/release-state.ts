@@ -7,22 +7,28 @@ import type { Build, Scan } from "../../catalog/schema";
  * A build is one of:
  *
  * - released:    shown with a download button. Either its scan came back
- *                clean, its scan has been pending for longer than the
- *                quarantine window with no engine flagging it, or it was
- *                pinned before scanning existed and carries no scan record.
+ *                clean, a few engines flagged it but fewer than the
+ *                withholding threshold (shown with a warning), its scan has
+ *                been pending for longer than the quarantine window with no
+ *                engine flagging it, or it was pinned before scanning
+ *                existed and carries no scan record.
  * - quarantined: shown, but with no download button, while the scan is
  *                pending. A pending scan with zero detections is released
  *                when the window elapses; one with detections stays held
  *                until a re-scan reaches a verdict.
- * - hidden:      not shown at all. One or more engines called it malicious
- *                or suspicious.
+ * - hidden:      not shown at all. Enough engines flagged it to cross the
+ *                withholding threshold (see WITHHOLD_AT in
+ *                scripts/virustotal.ts).
  */
 
 export const QUARANTINE_HOURS = 72;
 export const QUARANTINE_MS = QUARANTINE_HOURS * 60 * 60 * 1000;
 
 export type ReleaseState =
-  | { status: "released"; reason: "clean" | "unscanned" | "window-elapsed" }
+  | {
+      status: "released";
+      reason: "clean" | "flagged" | "unscanned" | "window-elapsed";
+    }
   | {
       status: "quarantined";
       reason: "pending";
@@ -31,7 +37,7 @@ export type ReleaseState =
       /** Whole hours until releaseAt, at least 1; null when releaseAt is. */
       hoursLeft: number | null;
     }
-  | { status: "hidden"; reason: "malicious" | "suspicious" };
+  | { status: "hidden"; reason: "malicious" };
 
 export function releaseState(
   build: Pick<Build, "scan">,
@@ -49,7 +55,7 @@ function scanState(scan: Scan, now: number): ReleaseState {
     case "malicious":
       return { status: "hidden", reason: "malicious" };
     case "suspicious":
-      return { status: "hidden", reason: "suspicious" };
+      return { status: "released", reason: "flagged" };
     case "pending": {
       if (scan.detections > 0) {
         return {
@@ -79,6 +85,5 @@ export function isReleased(build: Pick<Build, "scan">, now: number | Date) {
 
 /** True for builds the site must not show or index at all. Needs no clock. */
 export function isHidden(build: Pick<Build, "scan">): boolean {
-  const v = build.scan?.verdict;
-  return v === "malicious" || v === "suspicious";
+  return build.scan?.verdict === "malicious";
 }
