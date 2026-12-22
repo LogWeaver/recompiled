@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "vcmi",
   "repo": "vcmi/vcmi",
   "repoUrl": "https://github.com/vcmi/vcmi",
@@ -13,6 +12,7 @@
     "url": "https://github.com/vcmi/vcmi/releases/tag/1.7.5",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/vcmi/vcmi/releases/download/1.7.5/VCMI-Windows-x64.exe",
       "size": 34381177,
       "sha256": "3b5fe1fcf74732f22fb07330205b2f02c37333916fc5b01a18d6ed0d55019266",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:05:40.481Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/3b5fe1fcf74732f22fb07330205b2f02c37333916fc5b01a18d6ed0d55019266"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/vcmi/vcmi/releases/download/1.7.5/VCMI-Windows.zip",
       "size": 48727777,
       "sha256": "0a530799085c1a135f9686d49d859beab8741869dcd9fe0877ef428ca0830d88",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:06:39.639Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/0a530799085c1a135f9686d49d859beab8741869dcd9fe0877ef428ca0830d88"
+      }
     },
     {
       "platform": "windows",
@@ -42,7 +60,16 @@
       "url": "https://github.com/vcmi/vcmi/releases/download/1.7.5/VCMI-Windows-arm64.exe",
       "size": 36348093,
       "sha256": "26b694ae708876edffad5baf746d9978926463a35104530ad1bf6b4de0b495dd",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:06:39.973Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/26b694ae708876edffad5baf746d9978926463a35104530ad1bf6b4de0b495dd"
+      }
     },
     {
       "platform": "macos",
@@ -52,7 +79,16 @@
       "url": "https://github.com/vcmi/vcmi/releases/download/1.7.5/VCMI-macOS-arm.dmg",
       "size": 35462171,
       "sha256": "b56b55d0671ae604effb12d0394b74a552f203426cafa165f82488505fb465e3",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:06:40.145Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/b56b55d0671ae604effb12d0394b74a552f203426cafa165f82488505fb465e3"
+      }
     },
     {
       "platform": "macos",
@@ -62,7 +98,16 @@
       "url": "https://github.com/vcmi/vcmi/releases/download/1.7.5/VCMI-macOS-intel.dmg",
       "size": 38897972,
       "sha256": "613f7e9c2d515e10ff1eae77bab236308cf5bd08b68ff3d1b65cb7a16cde0ef6",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:06:40.534Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/613f7e9c2d515e10ff1eae77bab236308cf5bd08b68ff3d1b65cb7a16cde0ef6"
+      }
     },
     {
       "platform": "linux",
@@ -72,7 +117,16 @@
       "url": "https://github.com/vcmi/vcmi/releases/download/1.7.5/VCMI-Linux-x64.AppImage",
       "size": 53463544,
       "sha256": "a599ff80a83d0f533c41c810de2c20a657c6df20864f8ea8768796a6e8e918c3",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:07:39.637Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/a599ff80a83d0f533c41c810de2c20a657c6df20864f8ea8768796a6e8e918c3"
+      }
     },
     {
       "platform": "linux",
@@ -82,7 +136,17 @@
       "url": "https://github.com/vcmi/vcmi/releases/download/1.7.5/VCMI-Linux-arm64.AppImage",
       "size": 51034632,
       "sha256": "03761a9e9b13a7a4e5fe9cca577c4fb5ce5abba380a8ba2bf5a03a1393879346",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:07:39.903Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/03761a9e9b13a7a4e5fe9cca577c4fb5ce5abba380a8ba2bf5a03a1393879346"
+      }
     }
-  ]
+  ],
+  "history": []
 }

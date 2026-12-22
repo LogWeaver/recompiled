@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "sonic-1-2-2013",
   "repo": "RSDKModding/RSDKv4-Decompilation",
   "repoUrl": "https://github.com/RSDKModding/RSDKv4-Decompilation",
@@ -13,6 +12,7 @@
     "url": "https://github.com/RSDKModding/RSDKv4-Decompilation/releases/tag/1.3.3",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/RSDKModding/RSDKv4-Decompilation/releases/download/1.3.3/v4-windows-x64.zip",
       "size": 1350673,
       "sha256": "e491bb9556b48bdb1fd656801a5bd7ce19dc0b7a31693bff754f619a9a8fa814",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 74,
+        "scannedAt": "2026-12-22T15:59:39.566Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/e491bb9556b48bdb1fd656801a5bd7ce19dc0b7a31693bff754f619a9a8fa814"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/RSDKModding/RSDKv4-Decompilation/releases/download/1.3.3/v4-windows.zip",
       "size": 1198568,
       "sha256": "ce29bfeb04dbe334d76d4bff8dface26ef5f5bfe9d7ee39a18efc7f4422c1078",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 76,
+        "scannedAt": "2026-12-22T15:59:39.765Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/ce29bfeb04dbe334d76d4bff8dface26ef5f5bfe9d7ee39a18efc7f4422c1078"
+      }
     },
     {
       "platform": "linux",
@@ -42,7 +60,17 @@
       "url": "https://github.com/RSDKModding/RSDKv4-Decompilation/releases/download/1.3.3/v4-linux.zip",
       "size": 568095,
       "sha256": "119f6a8bfcf20a4edeaf8c97ea3903a63812ccd457ed4a89d6cb6ba443f7f3b7",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 76,
+        "scannedAt": "2026-12-22T15:59:40.413Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/119f6a8bfcf20a4edeaf8c97ea3903a63812ccd457ed4a89d6cb6ba443f7f3b7"
+      }
     }
-  ]
+  ],
+  "history": []
 }

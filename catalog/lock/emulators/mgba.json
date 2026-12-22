@@ -1,5 +1,4 @@
 {
-  "kind": "emulator",
   "slug": "mgba",
   "repo": "mgba-emu/mgba",
   "repoUrl": "https://github.com/mgba-emu/mgba",
@@ -13,6 +12,7 @@
     "url": "https://github.com/mgba-emu/mgba/releases/tag/0.10.5",
     "prerelease": false
   },
+  "kind": "emulator",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-win64.7z",
       "size": 14156919,
       "sha256": "b497a57c7d9093834dadc64f33a90f7c411439c21fdb8a0143255a45ea37563a",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:16:40.542Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/b497a57c7d9093834dadc64f33a90f7c411439c21fdb8a0143255a45ea37563a"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-win64-installer.exe",
       "size": 16612388,
       "sha256": "edd0454b8fe69f20dc2f0b47f2cfc32a14e3848550762ffbb3d782e649669c6b",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:16:40.844Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/edd0454b8fe69f20dc2f0b47f2cfc32a14e3848550762ffbb3d782e649669c6b"
+      }
     },
     {
       "platform": "macos",
@@ -42,7 +60,16 @@
       "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-macos.dmg",
       "size": 33363374,
       "sha256": "443b490ec728293dfcde1cb9db160f73d94c457cb1864f3ce0407e60e174b09c",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:16:41.555Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/443b490ec728293dfcde1cb9db160f73d94c457cb1864f3ce0407e60e174b09c"
+      }
     },
     {
       "platform": "linux",
@@ -52,7 +79,16 @@
       "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-x64.appimage",
       "size": 25208000,
       "sha256": "fdf0a5c1588e1606c38315735cf48a9f9dca3573f32a3947ebc956f8297e85cd",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:16:41.802Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/fdf0a5c1588e1606c38315735cf48a9f9dca3573f32a3947ebc956f8297e85cd"
+      }
     },
     {
       "platform": "linux",
@@ -62,7 +98,17 @@
       "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-arm64.appimage",
       "size": 24576384,
       "sha256": "de3cbf437be1d5324c3853baba0dafea3311322a23829355d583308947e058e8",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T16:17:40.833Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/de3cbf437be1d5324c3853baba0dafea3311322a23829355d583308947e058e8"
+      }
     }
-  ]
+  ],
+  "history": []
 }

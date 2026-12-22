@@ -1,5 +1,4 @@
 {
-  "kind": "emulator",
   "slug": "ares",
   "repo": "ares-emulator/ares",
   "repoUrl": "https://github.com/ares-emulator/ares",
@@ -13,6 +12,7 @@
     "url": "https://github.com/ares-emulator/ares/releases/tag/v148",
     "prerelease": false
   },
+  "kind": "emulator",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/ares-emulator/ares/releases/download/v148/ares-windows-x64.zip",
       "size": 64799819,
       "sha256": "fa97958e1d359e3fe254353f87b6508f2762a959d7eb264c69965ad002037298",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:08:40.885Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/fa97958e1d359e3fe254353f87b6508f2762a959d7eb264c69965ad002037298"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/ares-emulator/ares/releases/download/v148/ares-windows-clang-cl-arm64.zip",
       "size": 63044340,
       "sha256": "16fa3f5174cd9ee37bbe2416636bf00853b7f98b7a01699b27f7786e3129fc1f",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T16:09:40.309Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/16fa3f5174cd9ee37bbe2416636bf00853b7f98b7a01699b27f7786e3129fc1f"
+      }
     },
     {
       "platform": "macos",
@@ -42,7 +60,17 @@
       "url": "https://github.com/ares-emulator/ares/releases/download/v148/ares-macos-universal.zip",
       "size": 79914130,
       "sha256": "1ae232ab6de341210f171f51d84b311527eb1399060706589334a8a7de136bb0",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:09:40.470Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/1ae232ab6de341210f171f51d84b311527eb1399060706589334a8a7de136bb0"
+      }
     }
-  ]
+  ],
+  "history": []
 }

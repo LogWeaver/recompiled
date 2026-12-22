@@ -1,58 +1,148 @@
 {
-  "kind": "game",
   "slug": "trx",
   "repo": "LostArtefacts/TRX",
   "repoUrl": "https://github.com/LostArtefacts/TRX",
   "license": "GPL-3.0",
-  "stars": 1017,
-  "checkedAt": "2026-10-22T01:55:35.593Z",
+  "stars": 1062,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
-    "tag": "trx-1.11.1",
-    "name": "TRX 1.11.1",
-    "publishedAt": "2026-09-22T15:24:08Z",
-    "url": "https://github.com/LostArtefacts/TRX/releases/tag/trx-1.11.1",
+    "tag": "trx-1.12",
+    "name": "TRX 1.12",
+    "publishedAt": "2026-11-02T22:13:18Z",
+    "url": "https://github.com/LostArtefacts/TRX/releases/tag/trx-1.12",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows installer",
-      "assetName": "TRX-1.11.1-Windows_Installer.exe",
-      "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.11.1/TRX-1.11.1-Windows_Installer.exe",
-      "size": 357740910,
-      "sha256": "384f6b4b13e1a9745dea0867428bb138d0811bbfcbca49cd503774f044a5db92",
-      "hashSource": "github-digest"
+      "assetName": "TRX-1.12-Windows_Installer.exe",
+      "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.12/TRX-1.12-Windows_Installer.exe",
+      "size": 362889582,
+      "sha256": "0d89d47ae92dcde29bac32726bcd073af50dbbe5f581e9fc7187bf34d2c7157b",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T16:04:41.017Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/0d89d47ae92dcde29bac32726bcd073af50dbbe5f581e9fc7187bf34d2c7157b"
+      }
     },
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows (zip)",
-      "assetName": "TRX-1.11.1-Windows.zip",
-      "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.11.1/TRX-1.11.1-Windows.zip",
-      "size": 356023557,
-      "sha256": "392a0fb26ec13233b982f0bd9df34a53ddb91f0a4884af648eb198858ebd1806",
-      "hashSource": "github-digest"
+      "assetName": "TRX-1.12-Windows.zip",
+      "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.12/TRX-1.12-Windows.zip",
+      "size": 361171822,
+      "sha256": "db890625de2de0baf4f97802b65754af22f30a3f4b3307ef789537f09606fc0e",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:05:39.594Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/db890625de2de0baf4f97802b65754af22f30a3f4b3307ef789537f09606fc0e"
+      }
     },
     {
       "platform": "macos",
       "arch": "universal",
       "label": "macOS",
-      "assetName": "TRX-1.11.1-Mac.dmg",
-      "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.11.1/TRX-1.11.1-Mac.dmg",
-      "size": 351979847,
-      "sha256": "ed1a26ee1a0ed56516415ba5b817adccea293ac277d7f9a2eea92b21e5cc8be2",
-      "hashSource": "github-digest"
+      "assetName": "TRX-1.12-Mac.dmg",
+      "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.12/TRX-1.12-Mac.dmg",
+      "size": 356049200,
+      "sha256": "6333ba99813dcfffef00e4d2144d938fa595e23b25fcf3dfe7a25c47ca1e5b63",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:05:39.902Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/6333ba99813dcfffef00e4d2144d938fa595e23b25fcf3dfe7a25c47ca1e5b63"
+      }
     },
     {
       "platform": "linux",
       "arch": "x64",
       "label": "Linux (x64)",
-      "assetName": "TRX-1.11.1-Linux.zip",
-      "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.11.1/TRX-1.11.1-Linux.zip",
-      "size": 356266763,
-      "sha256": "46c097c41de5de3ba6cf34055c8eef75959aa292105ccdb07b4bb78e5b5bae18",
-      "hashSource": "github-digest"
+      "assetName": "TRX-1.12-Linux.zip",
+      "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.12/TRX-1.12-Linux.zip",
+      "size": 361413192,
+      "sha256": "278e2bc97749971d18682189c7d737de39ff48132c8014aae74c7d72b996ef17",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:05:40.221Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/278e2bc97749971d18682189c7d737de39ff48132c8014aae74c7d72b996ef17"
+      }
+    }
+  ],
+  "history": [
+    {
+      "release": {
+        "tag": "trx-1.11.1",
+        "name": "TRX 1.11.1",
+        "publishedAt": "2026-09-22T15:24:08Z",
+        "url": "https://github.com/LostArtefacts/TRX/releases/tag/trx-1.11.1",
+        "prerelease": false
+      },
+      "builds": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows installer",
+          "assetName": "TRX-1.11.1-Windows_Installer.exe",
+          "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.11.1/TRX-1.11.1-Windows_Installer.exe",
+          "size": 357740910,
+          "sha256": "384f6b4b13e1a9745dea0867428bb138d0811bbfcbca49cd503774f044a5db92",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows (zip)",
+          "assetName": "TRX-1.11.1-Windows.zip",
+          "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.11.1/TRX-1.11.1-Windows.zip",
+          "size": 356023557,
+          "sha256": "392a0fb26ec13233b982f0bd9df34a53ddb91f0a4884af648eb198858ebd1806",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "macos",
+          "arch": "universal",
+          "label": "macOS",
+          "assetName": "TRX-1.11.1-Mac.dmg",
+          "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.11.1/TRX-1.11.1-Mac.dmg",
+          "size": 351979847,
+          "sha256": "ed1a26ee1a0ed56516415ba5b817adccea293ac277d7f9a2eea92b21e5cc8be2",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "label": "Linux (x64)",
+          "assetName": "TRX-1.11.1-Linux.zip",
+          "url": "https://github.com/LostArtefacts/TRX/releases/download/trx-1.11.1/TRX-1.11.1-Linux.zip",
+          "size": 356266763,
+          "sha256": "46c097c41de5de3ba6cf34055c8eef75959aa292105ccdb07b4bb78e5b5bae18",
+          "hashSource": "github-digest"
+        }
+      ],
+      "checkedAt": "2026-10-22T01:55:35.593Z"
     }
   ]
 }

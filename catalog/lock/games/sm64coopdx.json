@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "sm64coopdx",
   "repo": "coop-deluxe/sm64coopdx",
   "repoUrl": "https://github.com/coop-deluxe/sm64coopdx",
@@ -13,6 +12,7 @@
     "url": "https://github.com/coop-deluxe/sm64coopdx/releases/tag/v1.5.1",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/coop-deluxe/sm64coopdx/releases/download/v1.5.1/sm64coopdx_Windows.zip",
       "size": 41801915,
       "sha256": "2a98c40acb2a46d30cde89f3072c039b641dbdf977985f9e82a040615f1b2381",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:58:38.852Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/2a98c40acb2a46d30cde89f3072c039b641dbdf977985f9e82a040615f1b2381"
+      }
     },
     {
       "platform": "macos",
@@ -32,7 +41,16 @@
       "url": "https://github.com/coop-deluxe/sm64coopdx/releases/download/v1.5.1/sm64coopdx_macOS_ARM.zip",
       "size": 45322557,
       "sha256": "bd1ce33b4886cbfab125095f4211889ca77628b8e481136b08f8148d7e415680",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:58:39.213Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/bd1ce33b4886cbfab125095f4211889ca77628b8e481136b08f8148d7e415680"
+      }
     },
     {
       "platform": "macos",
@@ -42,7 +60,16 @@
       "url": "https://github.com/coop-deluxe/sm64coopdx/releases/download/v1.5.1/sm64coopdx_macOS_Intel.zip",
       "size": 44493092,
       "sha256": "665e82a486b1477b22cb9d0320120a961d0cbf3904f188a0ab7bb8ab137343c7",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T15:58:39.620Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/665e82a486b1477b22cb9d0320120a961d0cbf3904f188a0ab7bb8ab137343c7"
+      }
     },
     {
       "platform": "linux",
@@ -52,7 +79,16 @@
       "url": "https://github.com/coop-deluxe/sm64coopdx/releases/download/v1.5.1/sm64coopdx_Linux.zip",
       "size": 55414437,
       "sha256": "4229f82fc4395e78faf192c910ffcfcc1d70f59a558cadf0f63ae548901fa5f5",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:58:39.791Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/4229f82fc4395e78faf192c910ffcfcc1d70f59a558cadf0f63ae548901fa5f5"
+      }
     },
     {
       "platform": "linux",
@@ -62,7 +98,17 @@
       "url": "https://github.com/coop-deluxe/sm64coopdx/releases/download/v1.5.1/sm64coopdx_SteamOS.zip",
       "size": 55414933,
       "sha256": "9b18cb0ea54053dd5957d99481a136787821fba407566361bf75cf4b6fc76fac",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T15:59:39.156Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/9b18cb0ea54053dd5957d99481a136787821fba407566361bf75cf4b6fc76fac"
+      }
     }
-  ]
+  ],
+  "history": []
 }

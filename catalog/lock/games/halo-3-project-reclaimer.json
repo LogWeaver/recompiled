@@ -1,46 +1,106 @@
 {
-  "kind": "game",
   "slug": "halo-3-project-reclaimer",
   "repo": "ProjectReclaimer/project-reclaimer-releases",
   "repoUrl": "https://github.com/ProjectReclaimer/project-reclaimer-releases",
   "license": null,
-  "stars": 252,
-  "checkedAt": "2026-10-22T08:28:48.186Z",
+  "stars": 386,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
-    "tag": "v0.9.22",
-    "name": "v0.9.22",
-    "publishedAt": "2026-10-20T20:20:29Z",
-    "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/tag/v0.9.22",
+    "tag": "v0.10.15",
+    "name": "v0.10.15",
+    "publishedAt": "2026-12-18T04:34:18Z",
+    "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/tag/v0.10.15",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows client",
-      "assetName": "project-reclaimer-client-v0.9.22.exe",
-      "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.9.22/project-reclaimer-client-v0.9.22.exe",
-      "size": 46391296,
-      "sha256": "517ee179292ca60ffade7f31f6baffef95981467b522981613250f3dff55f6c9",
+      "assetName": "project-reclaimer-client-v0.10.15.exe",
+      "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.10.15/project-reclaimer-client-v0.10.15.exe",
+      "size": 179706368,
+      "sha256": "79223309a2866c4f55c113e3b0e720489b9c44c84a8142d785b3c93630c7bc35",
       "hashSource": "github-digest",
       "attested": {
         "kind": "sha256sums",
-        "verifiedAt": "2026-10-22T08:28:48.186Z"
+        "verifiedAt": "2026-12-22T15:43:08.977Z"
+      },
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:49:38.457Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/79223309a2866c4f55c113e3b0e720489b9c44c84a8142d785b3c93630c7bc35"
       }
     },
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows dedicated server",
-      "assetName": "project-reclaimer-dedicated-v0.9.22.exe",
-      "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.9.22/project-reclaimer-dedicated-v0.9.22.exe",
-      "size": 31888896,
-      "sha256": "75ddfd0fb10b3f5f06a0d57f37e1c071143221964acb06fdd6b7ccf7cae3c647",
+      "assetName": "project-reclaimer-dedicated-v0.10.15.exe",
+      "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.10.15/project-reclaimer-dedicated-v0.10.15.exe",
+      "size": 179251712,
+      "sha256": "2f2db589085f28fdde871412f10407a22fefb4c40dd91608cacc1a803223b0d1",
       "hashSource": "github-digest",
       "attested": {
         "kind": "sha256sums",
-        "verifiedAt": "2026-10-22T08:28:48.186Z"
+        "verifiedAt": "2026-12-22T15:43:08.977Z"
+      },
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:49:38.794Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/2f2db589085f28fdde871412f10407a22fefb4c40dd91608cacc1a803223b0d1"
       }
+    }
+  ],
+  "history": [
+    {
+      "release": {
+        "tag": "v0.9.22",
+        "name": "v0.9.22",
+        "publishedAt": "2026-10-20T20:20:29Z",
+        "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/tag/v0.9.22",
+        "prerelease": false
+      },
+      "builds": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows client",
+          "assetName": "project-reclaimer-client-v0.9.22.exe",
+          "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.9.22/project-reclaimer-client-v0.9.22.exe",
+          "size": 46391296,
+          "sha256": "517ee179292ca60ffade7f31f6baffef95981467b522981613250f3dff55f6c9",
+          "hashSource": "github-digest",
+          "attested": {
+            "kind": "sha256sums",
+            "verifiedAt": "2026-10-22T08:28:48.186Z"
+          }
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows dedicated server",
+          "assetName": "project-reclaimer-dedicated-v0.9.22.exe",
+          "url": "https://github.com/ProjectReclaimer/project-reclaimer-releases/releases/download/v0.9.22/project-reclaimer-dedicated-v0.9.22.exe",
+          "size": 31888896,
+          "sha256": "75ddfd0fb10b3f5f06a0d57f37e1c071143221964acb06fdd6b7ccf7cae3c647",
+          "hashSource": "github-digest",
+          "attested": {
+            "kind": "sha256sums",
+            "verifiedAt": "2026-10-22T08:28:48.186Z"
+          }
+        }
+      ],
+      "checkedAt": "2026-10-22T08:28:48.186Z"
     }
   ]
 }

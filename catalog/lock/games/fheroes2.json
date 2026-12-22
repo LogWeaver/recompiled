@@ -1,78 +1,206 @@
 {
-  "kind": "game",
   "slug": "fheroes2",
   "repo": "ihhub/fheroes2",
   "repoUrl": "https://github.com/ihhub/fheroes2",
   "license": "GPL-2.0",
-  "stars": 3514,
-  "checkedAt": "2026-10-22T08:33:15.173Z",
+  "stars": 3771,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
-    "tag": "1.1.17",
-    "name": "version 1.1.17",
-    "publishedAt": "2026-06-30T14:33:54Z",
-    "url": "https://github.com/ihhub/fheroes2/releases/tag/1.1.17",
+    "tag": "1.1.18",
+    "name": "version 1.1.18",
+    "publishedAt": "2026-11-08T20:45:36Z",
+    "url": "https://github.com/ihhub/fheroes2/releases/tag/1.1.18",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows installer (x64)",
       "assetName": "fheroes2_windows_x64_SDL2_installer.exe",
-      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_windows_x64_SDL2_installer.exe",
-      "size": 36132379,
-      "sha256": "648a2349579ad1ab125bfa21df30716536f991fe761c073a2db0e9e470e690d5",
-      "hashSource": "github-digest"
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.18/fheroes2_windows_x64_SDL2_installer.exe",
+      "size": 36477257,
+      "sha256": "9b6b9404572cf9d8f32cb3cf7d442effa09391ff29c4dfb1a5493c43a262697a",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T15:47:37.831Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/9b6b9404572cf9d8f32cb3cf7d442effa09391ff29c4dfb1a5493c43a262697a"
+      }
     },
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows portable (x64)",
       "assetName": "fheroes2_windows_x64_SDL2.zip",
-      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_windows_x64_SDL2.zip",
-      "size": 12520412,
-      "sha256": "aec387da1acd52cd422b49a6cf463829f790574dd2a970b7929a3d56f1096746",
-      "hashSource": "github-digest"
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.18/fheroes2_windows_x64_SDL2.zip",
+      "size": 12887302,
+      "sha256": "34cda1c1c21bcd668d13460943a4bf8eb94df7396f7f20806f807800b4de71e2",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:47:37.987Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/34cda1c1c21bcd668d13460943a4bf8eb94df7396f7f20806f807800b4de71e2"
+      }
     },
     {
       "platform": "windows",
       "arch": "x86",
       "label": "Windows portable (32-bit)",
       "assetName": "fheroes2_windows_x86_SDL2.zip",
-      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_windows_x86_SDL2.zip",
-      "size": 11894107,
-      "sha256": "dcfe6f3937e2c53061984696f8af10b69676fa3c90ab60b470c344eaa9059603",
-      "hashSource": "github-digest"
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.18/fheroes2_windows_x86_SDL2.zip",
+      "size": 12277249,
+      "sha256": "5a9b85926f2b2ea0f1cf4f4f788b4bf82dcb72b01be7d60a54726e152bdea375",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:47:38.247Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/5a9b85926f2b2ea0f1cf4f4f788b4bf82dcb72b01be7d60a54726e152bdea375"
+      }
     },
     {
       "platform": "macos",
       "arch": "x64",
       "label": "macOS (Intel; runs on Apple silicon via Rosetta)",
       "assetName": "fheroes2_macos_x86-64_SDL2.zip",
-      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_macos_x86-64_SDL2.zip",
-      "size": 5060440,
-      "sha256": "8d2964fa4836623410d302e20dee99f55cc7620f7d3be77d086b38b86ded932b",
-      "hashSource": "github-digest"
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.18/fheroes2_macos_x86-64_SDL2.zip",
+      "size": 5379945,
+      "sha256": "59f81060dac91f4195271a997561390d31b902d44d2082d7240db6107d80275f",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:47:38.491Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/59f81060dac91f4195271a997561390d31b902d44d2082d7240db6107d80275f"
+      }
     },
     {
       "platform": "linux",
       "arch": "x64",
       "label": "Linux, Ubuntu build (x64)",
       "assetName": "fheroes2_ubuntu_x86-64_SDL2.zip",
-      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_ubuntu_x86-64_SDL2.zip",
-      "size": 5529615,
-      "sha256": "ba0bc878e939e1bb93876d059571fce5c907a818d1500c185b06bbf076c1a2d6",
-      "hashSource": "github-digest"
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.18/fheroes2_ubuntu_x86-64_SDL2.zip",
+      "size": 5923454,
+      "sha256": "bf1973e1edca4776ac36a5162c5b518ce910f7cbdce3568ad7067c865891fe10",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:48:37.828Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/bf1973e1edca4776ac36a5162c5b518ce910f7cbdce3568ad7067c865891fe10"
+      }
     },
     {
       "platform": "linux",
       "arch": "arm64",
       "label": "Linux, Ubuntu build (ARM64)",
       "assetName": "fheroes2_ubuntu_arm64_SDL2.zip",
-      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_ubuntu_arm64_SDL2.zip",
-      "size": 5287568,
-      "sha256": "77574d76b89e91c6f6b936ca02b170e634073c1f8adc00d0420ab3ccb4d484b6",
-      "hashSource": "github-digest"
+      "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.18/fheroes2_ubuntu_arm64_SDL2.zip",
+      "size": 5681093,
+      "sha256": "f0eb41db4a3d009cdc635ee0836d720a54d8e4107ed89027f9de7b0e302fb99e",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:48:38.047Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/f0eb41db4a3d009cdc635ee0836d720a54d8e4107ed89027f9de7b0e302fb99e"
+      }
+    }
+  ],
+  "history": [
+    {
+      "release": {
+        "tag": "1.1.17",
+        "name": "version 1.1.17",
+        "publishedAt": "2026-06-30T14:33:54Z",
+        "url": "https://github.com/ihhub/fheroes2/releases/tag/1.1.17",
+        "prerelease": false
+      },
+      "builds": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows installer (x64)",
+          "assetName": "fheroes2_windows_x64_SDL2_installer.exe",
+          "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_windows_x64_SDL2_installer.exe",
+          "size": 36132379,
+          "sha256": "648a2349579ad1ab125bfa21df30716536f991fe761c073a2db0e9e470e690d5",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows portable (x64)",
+          "assetName": "fheroes2_windows_x64_SDL2.zip",
+          "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_windows_x64_SDL2.zip",
+          "size": 12520412,
+          "sha256": "aec387da1acd52cd422b49a6cf463829f790574dd2a970b7929a3d56f1096746",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "windows",
+          "arch": "x86",
+          "label": "Windows portable (32-bit)",
+          "assetName": "fheroes2_windows_x86_SDL2.zip",
+          "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_windows_x86_SDL2.zip",
+          "size": 11894107,
+          "sha256": "dcfe6f3937e2c53061984696f8af10b69676fa3c90ab60b470c344eaa9059603",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "macos",
+          "arch": "x64",
+          "label": "macOS (Intel; runs on Apple silicon via Rosetta)",
+          "assetName": "fheroes2_macos_x86-64_SDL2.zip",
+          "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_macos_x86-64_SDL2.zip",
+          "size": 5060440,
+          "sha256": "8d2964fa4836623410d302e20dee99f55cc7620f7d3be77d086b38b86ded932b",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "label": "Linux, Ubuntu build (x64)",
+          "assetName": "fheroes2_ubuntu_x86-64_SDL2.zip",
+          "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_ubuntu_x86-64_SDL2.zip",
+          "size": 5529615,
+          "sha256": "ba0bc878e939e1bb93876d059571fce5c907a818d1500c185b06bbf076c1a2d6",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "linux",
+          "arch": "arm64",
+          "label": "Linux, Ubuntu build (ARM64)",
+          "assetName": "fheroes2_ubuntu_arm64_SDL2.zip",
+          "url": "https://github.com/ihhub/fheroes2/releases/download/1.1.17/fheroes2_ubuntu_arm64_SDL2.zip",
+          "size": 5287568,
+          "sha256": "77574d76b89e91c6f6b936ca02b170e634073c1f8adc00d0420ab3ccb4d484b6",
+          "hashSource": "github-digest"
+        }
+      ],
+      "checkedAt": "2026-10-22T08:33:15.173Z"
     }
   ]
 }

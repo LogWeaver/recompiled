@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "gzdoom",
   "repo": "ZDoom/gzdoom",
   "repoUrl": "https://github.com/ZDoom/gzdoom",
@@ -13,6 +12,7 @@
     "url": "https://github.com/ZDoom/gzdoom/releases/tag/g4.14.2",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/ZDoom/gzdoom/releases/download/g4.14.2/gzdoom-4-14-2-windows.zip",
       "size": 21879627,
       "sha256": "6d01c5bb48610cebfa9dfd0b7705a1e20bfd56032a74484ac256d8c4e3c51bee",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T15:48:38.318Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/6d01c5bb48610cebfa9dfd0b7705a1e20bfd56032a74484ac256d8c4e3c51bee"
+      }
     },
     {
       "platform": "macos",
@@ -31,7 +40,16 @@
       "url": "https://github.com/ZDoom/gzdoom/releases/download/g4.14.2/gzdoom-4-14-2-macos.zip",
       "size": 36442242,
       "sha256": "0f2e638574ce2a2b5adec3613cf3fc1c66f63468019d412bb8dc8787ee78fb05",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:48:38.502Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/0f2e638574ce2a2b5adec3613cf3fc1c66f63468019d412bb8dc8787ee78fb05"
+      }
     },
     {
       "platform": "linux",
@@ -41,7 +59,16 @@
       "url": "https://github.com/ZDoom/gzdoom/releases/download/g4.14.2/gzdoom_4.14.2_amd64.deb",
       "size": 19836908,
       "sha256": "15762da40d310d3688fb8a44ded3759424aa51a24277a024488a5b8aea573e2f",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T15:49:37.955Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/15762da40d310d3688fb8a44ded3759424aa51a24277a024488a5b8aea573e2f"
+      }
     },
     {
       "platform": "linux",
@@ -51,7 +78,17 @@
       "url": "https://github.com/ZDoom/gzdoom/releases/download/g4.14.2/gzdoom_4.14.2_arm64.deb",
       "size": 18394048,
       "sha256": "863b017a9dfb7ecac9f57250751333ee6685558de9fccc70607ead8d6c7c7317",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 76,
+        "scannedAt": "2026-12-22T15:49:38.137Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/863b017a9dfb7ecac9f57250751333ee6685558de9fccc70607ead8d6c7c7317"
+      }
     }
-  ]
+  ],
+  "history": []
 }

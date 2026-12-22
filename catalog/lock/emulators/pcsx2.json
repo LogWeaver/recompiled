@@ -1,5 +1,4 @@
 {
-  "kind": "emulator",
   "slug": "pcsx2",
   "repo": "PCSX2/pcsx2",
   "repoUrl": "https://github.com/PCSX2/pcsx2",
@@ -13,6 +12,7 @@
     "url": "https://github.com/PCSX2/pcsx2/releases/tag/v2.8.2",
     "prerelease": false
   },
+  "kind": "emulator",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/PCSX2/pcsx2/releases/download/v2.8.2/pcsx2-v2.8.2-windows-x64-Qt.7z",
       "size": 25670075,
       "sha256": "7dfc829ca1994cc1045ac49f05e39b6cf968b72e6a374c40e05c2a2b4ac200b4",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:17:41.279Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/7dfc829ca1994cc1045ac49f05e39b6cf968b72e6a374c40e05c2a2b4ac200b4"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/PCSX2/pcsx2/releases/download/v2.8.2/pcsx2-v2.8.2-windows-x64-installer.exe",
       "size": 46714216,
       "sha256": "3422f3705ccc641b7e4fdf3f280d635d05c3c8b53a56c3af55d9df115bdcf768",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:17:41.463Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/3422f3705ccc641b7e4fdf3f280d635d05c3c8b53a56c3af55d9df115bdcf768"
+      }
     },
     {
       "platform": "macos",
@@ -42,7 +60,16 @@
       "url": "https://github.com/PCSX2/pcsx2/releases/download/v2.8.2/pcsx2-v2.8.2-macos-Qt.tar.xz",
       "size": 24377200,
       "sha256": "3ed9eb40a33eae67134142c24255a079be444f0616ca29575a04a37981f7d426",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:17:41.749Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/3ed9eb40a33eae67134142c24255a079be444f0616ca29575a04a37981f7d426"
+      }
     },
     {
       "platform": "linux",
@@ -52,7 +79,16 @@
       "url": "https://github.com/PCSX2/pcsx2/releases/download/v2.8.2/pcsx2-v2.8.2-linux-appimage-x64-Qt.AppImage",
       "size": 60119544,
       "sha256": "0c46bb6a88aa2782b10853a7b07cf3387ba99cbef2b966372cd2315b8571abea",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:18:40.694Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/0c46bb6a88aa2782b10853a7b07cf3387ba99cbef2b966372cd2315b8571abea"
+      }
     },
     {
       "platform": "linux",
@@ -62,7 +98,17 @@
       "url": "https://github.com/PCSX2/pcsx2/releases/download/v2.8.2/pcsx2-v2.8.2-linux-flatpak-x64-Qt.flatpak",
       "size": 28120408,
       "sha256": "eff40824ccd3383ef12cbb76ee334683172879d2f666e4086ba51440003b6cf8",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:18:41.098Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/eff40824ccd3383ef12cbb76ee334683172879d2f666e4086ba51440003b6cf8"
+      }
     }
-  ]
+  ],
+  "history": []
 }

@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "sonic-mania",
   "repo": "RSDKModding/Sonic-Mania-Decompilation",
   "repoUrl": "https://github.com/RSDKModding/Sonic-Mania-Decompilation",
@@ -13,6 +12,7 @@
     "url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/releases/tag/v1.1.1",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/releases/download/v1.1.1/mania-windows-x64.zip",
       "size": 2944446,
       "sha256": "7a0698087e3ffdb1eff2e4f8dfe8b17bdfcef879cf07dc2a9294d241bbdcc356",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:02:39.181Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/7a0698087e3ffdb1eff2e4f8dfe8b17bdfcef879cf07dc2a9294d241bbdcc356"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/releases/download/v1.1.1/mania-windows.zip",
       "size": 2218492,
       "sha256": "b0587fc03d750a12f581d553f765f6d238fca53ebbdb0da750cd8008af9d00e7",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:02:39.531Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/b0587fc03d750a12f581d553f765f6d238fca53ebbdb0da750cd8008af9d00e7"
+      }
     },
     {
       "platform": "linux",
@@ -42,7 +60,17 @@
       "url": "https://github.com/RSDKModding/Sonic-Mania-Decompilation/releases/download/v1.1.1/mania-linux.zip",
       "size": 3700618,
       "sha256": "de4b3400602f60e9a90102a5ef8478e399cd43610ae9abb25ee120c881352176",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 76,
+        "scannedAt": "2026-12-22T16:02:40.015Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/de4b3400602f60e9a90102a5ef8478e399cd43610ae9abb25ee120c881352176"
+      }
     }
-  ]
+  ],
+  "history": []
 }

@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "redriver2",
   "repo": "OpenDriver2/REDRIVER2",
   "repoUrl": "https://github.com/OpenDriver2/REDRIVER2",
@@ -13,6 +12,7 @@
     "url": "https://github.com/OpenDriver2/REDRIVER2/releases/tag/7.4-rc2",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/OpenDriver2/REDRIVER2/releases/download/7.4-rc2/REDRIVER2_Win32_Release.zip",
       "size": 9772801,
       "sha256": "92c20bf6194af715a84c058783fa3095ed09d3aeeb4c41485b11c984d14d276c",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:56:39.574Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/92c20bf6194af715a84c058783fa3095ed09d3aeeb4c41485b11c984d14d276c"
+      }
     },
     {
       "platform": "linux",
@@ -32,7 +41,17 @@
       "url": "https://github.com/OpenDriver2/REDRIVER2/releases/download/7.4-rc2/REDRIVER2_Linux_Release.tar.gz",
       "size": 6191695,
       "sha256": "a94fc9eddd6747116010c17797a31b3426328cdedb028bdd972d6f3fc1f4b3d6",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:57:38.724Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/a94fc9eddd6747116010c17797a31b3426328cdedb028bdd972d6f3fc1f4b3d6"
+      }
     }
-  ]
+  ],
+  "history": []
 }

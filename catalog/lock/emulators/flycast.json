@@ -1,5 +1,4 @@
 {
-  "kind": "emulator",
   "slug": "flycast",
   "repo": "flyinghead/flycast",
   "repoUrl": "https://github.com/flyinghead/flycast",
@@ -13,6 +12,7 @@
     "url": "https://github.com/flyinghead/flycast/releases/tag/v2.7",
     "prerelease": false
   },
+  "kind": "emulator",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/flyinghead/flycast/releases/download/v2.7/flycast-win64-2.7.zip",
       "size": 9885102,
       "sha256": "7edf489ba6b3053703a18ce8233767eb71a2d89e4bda0421b312c2167a739161",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:12:41.631Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/7edf489ba6b3053703a18ce8233767eb71a2d89e4bda0421b312c2167a739161"
+      }
     },
     {
       "platform": "macos",
@@ -32,7 +41,16 @@
       "url": "https://github.com/flyinghead/flycast/releases/download/v2.7/flycast-macOS-2.7.zip",
       "size": 19424997,
       "sha256": "dbd59cb88f52a95ea4de90693bb4ac156530452d5457f2cc4f656fdfd242fc26",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 72,
+        "scannedAt": "2026-12-22T16:13:40.253Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/dbd59cb88f52a95ea4de90693bb4ac156530452d5457f2cc4f656fdfd242fc26"
+      }
     },
     {
       "platform": "linux",
@@ -42,7 +60,17 @@
       "url": "https://github.com/flyinghead/flycast/releases/download/v2.7/flycast-x86_64-2.7.AppImage",
       "size": 20396536,
       "sha256": "5b9f8a636a6acb8446bc78fe96650d8cb8233ac9f8ce69665dab3f39a1cbaae1",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:13:40.666Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/5b9f8a636a6acb8446bc78fe96650d8cb8233ac9f8ce69665dab3f39a1cbaae1"
+      }
     }
-  ]
+  ],
+  "history": []
 }

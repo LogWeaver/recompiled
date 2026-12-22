@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "zelda64-recompiled",
   "repo": "Zelda64Recomp/Zelda64Recomp",
   "repoUrl": "https://github.com/Zelda64Recomp/Zelda64Recomp",
@@ -13,6 +12,7 @@
     "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-Windows.zip",
       "size": 28940501,
       "sha256": "d02b95f1cf5e4d44d6587fa6136c6db521f61aa41ba8700c05f91bea8b0a26d0",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:07:40.503Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/d02b95f1cf5e4d44d6587fa6136c6db521f61aa41ba8700c05f91bea8b0a26d0"
+      }
     },
     {
       "platform": "macos",
@@ -32,7 +41,16 @@
       "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-macOS.zip",
       "size": 32315959,
       "sha256": "f369815d7ba2a1139a6fab8a0aa51c52e5f064dcfcce649eb888fdef9f648689",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T16:07:40.679Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/f369815d7ba2a1139a6fab8a0aa51c52e5f064dcfcce649eb888fdef9f648689"
+      }
     },
     {
       "platform": "linux",
@@ -42,7 +60,16 @@
       "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-Linux-X64.zip",
       "size": 18638525,
       "sha256": "de8b19cdb4e3ad0c10fd6d8127f7a6cc2a9eba106d89c753439178b718887c42",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:08:39.751Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/de8b19cdb4e3ad0c10fd6d8127f7a6cc2a9eba106d89c753439178b718887c42"
+      }
     },
     {
       "platform": "linux",
@@ -52,7 +79,16 @@
       "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-Linux-ARM64.zip",
       "size": 19228944,
       "sha256": "2e49b96aced578363065e1764ca96eaa5590cb6f7e80efd10e8ce1a08462b933",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:08:39.996Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/2e49b96aced578363065e1764ca96eaa5590cb6f7e80efd10e8ce1a08462b933"
+      }
     },
     {
       "platform": "linux",
@@ -62,7 +98,17 @@
       "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/download/v1.2.2/Zelda64Recompiled-v1.2.2-Linux-Flatpak-X64.zip",
       "size": 13024507,
       "sha256": "79efc38a5469d524b09c024f97509a3ff0c61466db4a74630c112f4901804e10",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:08:40.403Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/79efc38a5469d524b09c024f97509a3ff0c61466db4a74630c112f4901804e10"
+      }
     }
-  ]
+  ],
+  "history": []
 }

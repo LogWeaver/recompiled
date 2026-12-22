@@ -1,48 +1,119 @@
 {
-  "kind": "game",
   "slug": "ship-of-harkinian",
   "repo": "HarbourMasters/Shipwright",
   "repoUrl": "https://github.com/HarbourMasters/Shipwright",
-  "license": null,
-  "stars": 5710,
-  "checkedAt": "2026-10-22T01:53:37.742Z",
+  "license": "Other",
+  "stars": 6275,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
-    "tag": "9.3.1",
-    "name": "Dewey Bravo 9.3.1",
-    "publishedAt": "2026-10-18T21:06:27Z",
-    "url": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.1",
+    "tag": "9.3.3",
+    "name": "Dewey Delta 9.3.3",
+    "publishedAt": "2026-12-19T22:06:39Z",
+    "url": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.3",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows (x64)",
-      "assetName": "SoH-Dewey-Bravo-Win64.zip",
-      "url": "https://github.com/HarbourMasters/Shipwright/releases/download/9.3.1/SoH-Dewey-Bravo-Win64.zip",
-      "size": 72980600,
-      "sha256": "429292a0bfbdfcda283b33c1538ecdc49163b9ed53e8702cac80b2489d9fe26c",
-      "hashSource": "github-digest"
+      "assetName": "SoH-Dewey-Delta-Win64.zip",
+      "url": "https://github.com/HarbourMasters/Shipwright/releases/download/9.3.3/SoH-Dewey-Delta-Win64.zip",
+      "size": 73312487,
+      "sha256": "d67985ffa8d5ea6420efdde2dba4bdc3352c15d365f68ffe960385f1b91b8418",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:57:39.241Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/d67985ffa8d5ea6420efdde2dba4bdc3352c15d365f68ffe960385f1b91b8418"
+      }
     },
     {
       "platform": "macos",
       "arch": "universal",
       "label": "macOS",
-      "assetName": "SoH-Dewey-Bravo-Mac.zip",
-      "url": "https://github.com/HarbourMasters/Shipwright/releases/download/9.3.1/SoH-Dewey-Bravo-Mac.zip",
-      "size": 49516403,
-      "sha256": "6d9b69b7037d3af863c1767829af42666732c9f4651468a7e086c3e11268bd4b",
-      "hashSource": "github-digest"
+      "assetName": "SoH-Dewey-Delta-Mac.zip",
+      "url": "https://github.com/HarbourMasters/Shipwright/releases/download/9.3.3/SoH-Dewey-Delta-Mac.zip",
+      "size": 48031799,
+      "sha256": "190160a671afc88e19a0ffc20b56730692d548832f28dd07830072a61495d65b",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:57:39.478Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/190160a671afc88e19a0ffc20b56730692d548832f28dd07830072a61495d65b"
+      }
     },
     {
       "platform": "linux",
       "arch": "x64",
       "label": "Linux AppImage",
-      "assetName": "SoH-Dewey-Bravo.appimage",
-      "url": "https://github.com/HarbourMasters/Shipwright/releases/download/9.3.1/SoH-Dewey-Bravo.appimage",
-      "size": 32113856,
-      "sha256": "e4bb775c9a0c3629ebac57e4b6ccba6d0b621d71ab201e9105aceef9141ad1f4",
-      "hashSource": "github-digest"
+      "assetName": "SoH-Dewey-Delta.appimage",
+      "url": "https://github.com/HarbourMasters/Shipwright/releases/download/9.3.3/SoH-Dewey-Delta.appimage",
+      "size": 28068344,
+      "sha256": "31f2acdb490b4655c7de48238bd968ed5c45ec8bb998fce15355b606d37b1eb2",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:57:39.855Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/31f2acdb490b4655c7de48238bd968ed5c45ec8bb998fce15355b606d37b1eb2"
+      }
+    }
+  ],
+  "history": [
+    {
+      "release": {
+        "tag": "9.3.1",
+        "name": "Dewey Bravo 9.3.1",
+        "publishedAt": "2026-10-18T21:06:27Z",
+        "url": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.1",
+        "prerelease": false
+      },
+      "builds": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows (x64)",
+          "assetName": "SoH-Dewey-Bravo-Win64.zip",
+          "url": "https://github.com/HarbourMasters/Shipwright/releases/download/9.3.1/SoH-Dewey-Bravo-Win64.zip",
+          "size": 72980600,
+          "sha256": "429292a0bfbdfcda283b33c1538ecdc49163b9ed53e8702cac80b2489d9fe26c",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "macos",
+          "arch": "universal",
+          "label": "macOS",
+          "assetName": "SoH-Dewey-Bravo-Mac.zip",
+          "url": "https://github.com/HarbourMasters/Shipwright/releases/download/9.3.1/SoH-Dewey-Bravo-Mac.zip",
+          "size": 49516403,
+          "sha256": "6d9b69b7037d3af863c1767829af42666732c9f4651468a7e086c3e11268bd4b",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "label": "Linux AppImage",
+          "assetName": "SoH-Dewey-Bravo.appimage",
+          "url": "https://github.com/HarbourMasters/Shipwright/releases/download/9.3.1/SoH-Dewey-Bravo.appimage",
+          "size": 32113856,
+          "sha256": "e4bb775c9a0c3629ebac57e4b6ccba6d0b621d71ab201e9105aceef9141ad1f4",
+          "hashSource": "github-digest"
+        }
+      ],
+      "checkedAt": "2026-10-22T01:53:37.742Z"
     }
   ]
 }

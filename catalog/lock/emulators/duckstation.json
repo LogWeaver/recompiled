@@ -1,18 +1,18 @@
 {
-  "kind": "emulator",
   "slug": "duckstation",
   "repo": "stenzek/duckstation",
   "repoUrl": "https://github.com/stenzek/duckstation",
   "license": "Other",
-  "stars": 10872,
-  "checkedAt": "2026-10-22T04:09:00.618Z",
+  "stars": 11178,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
     "tag": "latest",
-    "name": "Latest Rolling Release",
-    "publishedAt": "2026-10-13T05:31:37Z",
+    "name": "Stable Release",
+    "publishedAt": "2026-12-18T03:14:15Z",
     "url": "https://github.com/stenzek/duckstation/releases/tag/latest",
     "prerelease": false
   },
+  "kind": "emulator",
   "builds": [
     {
       "platform": "windows",
@@ -20,9 +20,18 @@
       "label": "Windows (x64, portable)",
       "assetName": "duckstation-windows-x64-release.zip",
       "url": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-windows-x64-release.zip",
-      "size": 73266939,
-      "sha256": "c7b126b98c19a87fa5f7068adc26d8f59d8e3266cd7ec5d257d039c8984fbbb8",
-      "hashSource": "github-digest"
+      "size": 77814650,
+      "sha256": "c6053aeb3070496333321bf512e25d9c1a75094625005f904182e20053c54d84",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 2,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:11:41.018Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/c6053aeb3070496333321bf512e25d9c1a75094625005f904182e20053c54d84"
+      }
     },
     {
       "platform": "windows",
@@ -30,9 +39,18 @@
       "label": "Windows installer (x64)",
       "assetName": "duckstation-windows-x64-installer.exe",
       "url": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-windows-x64-installer.exe",
-      "size": 45895439,
-      "sha256": "4655f3846fcfd88f4105b2ff016c236ce462c43e68d8e9335ee1e0f002347951",
-      "hashSource": "github-digest"
+      "size": 47987994,
+      "sha256": "80d0393d7dca64a1057f026fb7cfb6d5a4bfc0d9447fe0e453aa159d426faf92",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 3,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:11:41.196Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/80d0393d7dca64a1057f026fb7cfb6d5a4bfc0d9447fe0e453aa159d426faf92"
+      }
     },
     {
       "platform": "windows",
@@ -40,9 +58,18 @@
       "label": "Windows (ARM64)",
       "assetName": "duckstation-windows-arm64-release.zip",
       "url": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-windows-arm64-release.zip",
-      "size": 72170285,
-      "sha256": "2820b1329ac7fcf44f03a741c176776a856e9c4464cf35da39f67149d2c6a691",
-      "hashSource": "github-digest"
+      "size": 74727357,
+      "sha256": "8f5c796b0887d614207a02c5e892b23dc61f125ef5289b86411e94b77430b41e",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:11:41.372Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/8f5c796b0887d614207a02c5e892b23dc61f125ef5289b86411e94b77430b41e"
+      }
     },
     {
       "platform": "macos",
@@ -50,9 +77,18 @@
       "label": "macOS",
       "assetName": "duckstation-mac-release.zip",
       "url": "https://github.com/stenzek/duckstation/releases/download/latest/duckstation-mac-release.zip",
-      "size": 95159712,
-      "sha256": "cd77d80b55276f15340efa1c65df250f8f4d413b68d1c136e48615d780f1249c",
-      "hashSource": "github-digest"
+      "size": 98425638,
+      "sha256": "a1e3838cf1ded2fd5151d24cedb54bc0a56090abfe63e91493676e57cc188ee3",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "suspicious",
+        "detections": 1,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:12:40.179Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/a1e3838cf1ded2fd5151d24cedb54bc0a56090abfe63e91493676e57cc188ee3"
+      }
     },
     {
       "platform": "linux",
@@ -60,9 +96,18 @@
       "label": "Linux AppImage (x64)",
       "assetName": "DuckStation-x64.AppImage",
       "url": "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-x64.AppImage",
-      "size": 93323552,
-      "sha256": "c5e6f045f6a242082fcafa9f02d56ad895e233b942728788d232ad0c0c765c24",
-      "hashSource": "github-digest"
+      "size": 97169696,
+      "sha256": "14147d0dde7634f154a5ae407f738e50e08ba6b4b6d7d374c032b9a155d5f8ef",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:12:40.633Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/14147d0dde7634f154a5ae407f738e50e08ba6b4b6d7d374c032b9a155d5f8ef"
+      }
     },
     {
       "platform": "linux",
@@ -70,9 +115,19 @@
       "label": "Linux AppImage (ARM64)",
       "assetName": "DuckStation-arm64.AppImage",
       "url": "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-arm64.AppImage",
-      "size": 86483200,
-      "sha256": "0c3a005183f65538f78fa0231d4c97aa2333684b481985c8d4cfab0640e297c7",
-      "hashSource": "github-digest"
+      "size": 90243328,
+      "sha256": "7c73d3931ae829b0980668a3d90e6a610325c5bdf202250c87f4cf88851e32a9",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:12:41.326Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/7c73d3931ae829b0980668a3d90e6a610325c5bdf202250c87f4cf88851e32a9"
+      }
     }
-  ]
+  ],
+  "history": []
 }

@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "starship",
   "repo": "HarbourMasters/Starship",
   "repoUrl": "https://github.com/HarbourMasters/Starship",
@@ -13,6 +12,7 @@
     "url": "https://github.com/HarbourMasters/Starship/releases/tag/v2.0.0",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/HarbourMasters/Starship/releases/download/v2.0.0/Starship-Barnard-Alfa-Windows.zip",
       "size": 4218590,
       "sha256": "42444eeccda0406cb40826ebce0b6f7a46338a9dc25c8e9d9a536807d504ae6a",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 71,
+        "scannedAt": "2026-12-22T16:04:39.542Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/42444eeccda0406cb40826ebce0b6f7a46338a9dc25c8e9d9a536807d504ae6a"
+      }
     },
     {
       "platform": "linux",
@@ -32,7 +41,17 @@
       "url": "https://github.com/HarbourMasters/Starship/releases/download/v2.0.0/Starship-Barnard-Alfa-Linux.zip",
       "size": 79980135,
       "sha256": "85dd03d3ad8abd881aa3aa2b49ded336627b44b8ac8333e3c41b5bf7c4336289",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:04:40.023Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/85dd03d3ad8abd881aa3aa2b49ded336627b44b8ac8333e3c41b5bf7c4336289"
+      }
     }
-  ]
+  ],
+  "history": []
 }

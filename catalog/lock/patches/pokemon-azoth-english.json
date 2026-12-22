@@ -3,23 +3,23 @@
   "repo": "RiFa-Innovation/pkmn-azoth-translation",
   "repoUrl": "https://github.com/RiFa-Innovation/pkmn-azoth-translation",
   "license": null,
-  "stars": 16,
-  "checkedAt": "2026-10-22T06:56:53.685Z",
+  "stars": 32,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
-    "tag": "beta-24",
-    "name": "Beta 24: Unown page 12 translated, script-scan bug fixed",
-    "publishedAt": "2026-10-21T13:01:51Z",
-    "url": "https://github.com/RiFa-Innovation/pkmn-azoth-translation/releases/tag/beta-24",
+    "tag": "beta-33",
+    "name": "Beta 33: Mega menu and Pokédex search text fixes",
+    "publishedAt": "2026-11-03T23:08:18Z",
+    "url": "https://github.com/RiFa-Innovation/pkmn-azoth-translation/releases/tag/beta-33",
     "prerelease": false
   },
   "kind": "patch",
   "patches": [
     {
       "label": "English translation patch",
-      "assetName": "Pokemon-Azoth-English-beta-24.bps",
-      "url": "https://github.com/RiFa-Innovation/pkmn-azoth-translation/releases/download/beta-24/Pokemon-Azoth-English-beta-24.bps",
-      "size": 26055755,
-      "sha256": "ee0f5ec07b04a54a55ea34cc70cad7267d6c05a55e30ed2d3fc3e54f00670ce5",
+      "assetName": "Pokemon-Azoth-English-beta-33.bps",
+      "url": "https://github.com/RiFa-Innovation/pkmn-azoth-translation/releases/download/beta-33/Pokemon-Azoth-English-beta-33.bps",
+      "size": 26111358,
+      "sha256": "ef9d436a33a3d34d0e458a3610218b8af60fbbdf8399e81d6861648b3dc20056",
       "hashSource": "github-digest",
       "format": "bps",
       "source": {
@@ -28,7 +28,7 @@
       },
       "target": {
         "size": 33554432,
-        "crc32": "d58142ac"
+        "crc32": "7cb1873b"
       }
     }
   ]

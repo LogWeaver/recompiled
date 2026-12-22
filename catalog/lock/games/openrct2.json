@@ -1,68 +1,177 @@
 {
-  "kind": "game",
   "slug": "openrct2",
   "repo": "OpenRCT2/OpenRCT2",
   "repoUrl": "https://github.com/OpenRCT2/OpenRCT2",
   "license": "GPL-3.0",
-  "stars": 16482,
-  "checkedAt": "2026-10-22T08:29:18.182Z",
+  "stars": 16716,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
-    "tag": "v0.5.6",
-    "name": "v0.5.6 - “We want... a shrubbery!”",
-    "publishedAt": "2026-10-10T12:32:52Z",
-    "url": "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.6",
+    "tag": "v0.5.8",
+    "name": "v0.5.8 - “What Penguins Eat”",
+    "publishedAt": "2026-12-06T11:51:39Z",
+    "url": "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.8",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows portable (x64)",
-      "assetName": "OpenRCT2-v0.5.6-windows-portable-x64.zip",
-      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-windows-portable-x64.zip",
-      "size": 82152808,
-      "sha256": "6c07393312a828f845c71c9c18cefe2da5b759fe2b17ee02fbb9e4540b396280",
-      "hashSource": "github-digest"
+      "assetName": "OpenRCT2-v0.5.8-windows-portable-x64.zip",
+      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-windows-portable-x64.zip",
+      "size": 82365389,
+      "sha256": "d8d70c506384a91b33e30625829118bd0ca76e4712f412c1a016ede0ce668ce9",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:54:38.964Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/d8d70c506384a91b33e30625829118bd0ca76e4712f412c1a016ede0ce668ce9"
+      }
     },
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows installer (x64)",
-      "assetName": "OpenRCT2-v0.5.6-windows-installer-x64.exe",
-      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-windows-installer-x64.exe",
-      "size": 77652448,
-      "sha256": "b7c56919f82e0d8edde5437fa0e344b9e2b47a17e94a5b79739c17f308f22f3e",
-      "hashSource": "github-digest"
+      "assetName": "OpenRCT2-v0.5.8-windows-installer-x64.exe",
+      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-windows-installer-x64.exe",
+      "size": 77834632,
+      "sha256": "aaec107b4cbad5b281e910f9af95f69d3ba8c48600245f69e1736c3624e3b548",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:54:39.163Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/aaec107b4cbad5b281e910f9af95f69d3ba8c48600245f69e1736c3624e3b548"
+      }
     },
     {
       "platform": "windows",
       "arch": "arm64",
       "label": "Windows portable (ARM64)",
-      "assetName": "OpenRCT2-v0.5.6-windows-portable-arm64.zip",
-      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-windows-portable-arm64.zip",
-      "size": 81713362,
-      "sha256": "0e128e3c0293ce18f3244989dfe6e04b21fc3f85e02d904eb531fb404f1b90d9",
-      "hashSource": "github-digest"
+      "assetName": "OpenRCT2-v0.5.8-windows-portable-arm64.zip",
+      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-windows-portable-arm64.zip",
+      "size": 81896502,
+      "sha256": "94deca85a2fa97dc276c1b17594f09684021cc1144dbee56679333413f56b12c",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T15:54:39.348Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/94deca85a2fa97dc276c1b17594f09684021cc1144dbee56679333413f56b12c"
+      }
     },
     {
       "platform": "macos",
       "arch": "universal",
       "label": "macOS (Universal)",
-      "assetName": "OpenRCT2-v0.5.6-macos-universal.zip",
-      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-macos-universal.zip",
-      "size": 115854346,
-      "sha256": "5f57e48dbe438fd6fd5059954afe521a01365a36c11085b190067ea3204b6565",
-      "hashSource": "github-digest"
+      "assetName": "OpenRCT2-v0.5.8-macos-universal.zip",
+      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-macos-universal.zip",
+      "size": 116188700,
+      "sha256": "c453d708c6c6c5306a0e5ad48bb87846de36c37643037cd0a4c41e96273d6401",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T15:55:38.546Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/c453d708c6c6c5306a0e5ad48bb87846de36c37643037cd0a4c41e96273d6401"
+      }
     },
     {
       "platform": "linux",
       "arch": "x64",
       "label": "Linux AppImage (x64)",
-      "assetName": "OpenRCT2-v0.5.6-linux-x86_64.AppImage",
-      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-linux-x86_64.AppImage",
-      "size": 103315960,
-      "sha256": "8198b5ef8b9b07685fc860f3f04ce88a5f07ce6c1e5a9e2badffa811ed0f2eba",
-      "hashSource": "github-digest"
+      "assetName": "OpenRCT2-v0.5.8-linux-x86_64.AppImage",
+      "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-linux-x86_64.AppImage",
+      "size": 113478136,
+      "sha256": "a9ce1c440fd80e13465148dab659fea23153542afade29780b7394c19381e2ef",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:55:38.941Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/a9ce1c440fd80e13465148dab659fea23153542afade29780b7394c19381e2ef"
+      }
+    }
+  ],
+  "history": [
+    {
+      "release": {
+        "tag": "v0.5.6",
+        "name": "v0.5.6 - “We want... a shrubbery!”",
+        "publishedAt": "2026-10-10T12:32:52Z",
+        "url": "https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.6",
+        "prerelease": false
+      },
+      "builds": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows portable (x64)",
+          "assetName": "OpenRCT2-v0.5.6-windows-portable-x64.zip",
+          "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-windows-portable-x64.zip",
+          "size": 82152808,
+          "sha256": "6c07393312a828f845c71c9c18cefe2da5b759fe2b17ee02fbb9e4540b396280",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows installer (x64)",
+          "assetName": "OpenRCT2-v0.5.6-windows-installer-x64.exe",
+          "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-windows-installer-x64.exe",
+          "size": 77652448,
+          "sha256": "b7c56919f82e0d8edde5437fa0e344b9e2b47a17e94a5b79739c17f308f22f3e",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "windows",
+          "arch": "arm64",
+          "label": "Windows portable (ARM64)",
+          "assetName": "OpenRCT2-v0.5.6-windows-portable-arm64.zip",
+          "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-windows-portable-arm64.zip",
+          "size": 81713362,
+          "sha256": "0e128e3c0293ce18f3244989dfe6e04b21fc3f85e02d904eb531fb404f1b90d9",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "macos",
+          "arch": "universal",
+          "label": "macOS (Universal)",
+          "assetName": "OpenRCT2-v0.5.6-macos-universal.zip",
+          "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-macos-universal.zip",
+          "size": 115854346,
+          "sha256": "5f57e48dbe438fd6fd5059954afe521a01365a36c11085b190067ea3204b6565",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "label": "Linux AppImage (x64)",
+          "assetName": "OpenRCT2-v0.5.6-linux-x86_64.AppImage",
+          "url": "https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.6/OpenRCT2-v0.5.6-linux-x86_64.AppImage",
+          "size": 103315960,
+          "sha256": "8198b5ef8b9b07685fc860f3f04ce88a5f07ce6c1e5a9e2badffa811ed0f2eba",
+          "hashSource": "github-digest"
+        }
+      ],
+      "checkedAt": "2026-10-22T08:29:18.182Z"
     }
   ]
 }

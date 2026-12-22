@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "sonic-3-air",
   "repo": "Eukaryot/sonic3air",
   "repoUrl": "https://github.com/Eukaryot/sonic3air",
@@ -13,6 +12,7 @@
     "url": "https://github.com/Eukaryot/sonic3air/releases/tag/v26.03.28.0-stable",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/Eukaryot/sonic3air/releases/download/v26.03.28.0-stable/sonic3air_game_64bit.zip",
       "size": 17100662,
       "sha256": "857f8608cf9ad930280dcd0ffd3ebd02a937180a37c78901c9adad882eaefbf7",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:00:39.043Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/857f8608cf9ad930280dcd0ffd3ebd02a937180a37c78901c9adad882eaefbf7"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/Eukaryot/sonic3air/releases/download/v26.03.28.0-stable/sonic3air_game.zip",
       "size": 16318469,
       "sha256": "f9b2151aafaa167b95f5f27c4bb5c7b53e694c54df3055369aad7f21f4538fbf",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:00:39.380Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/f9b2151aafaa167b95f5f27c4bb5c7b53e694c54df3055369aad7f21f4538fbf"
+      }
     },
     {
       "platform": "macos",
@@ -41,7 +59,16 @@
       "url": "https://github.com/Eukaryot/sonic3air/releases/download/v26.03.28.0-stable/sonic3air_mac_260328.dmg",
       "size": 24326656,
       "sha256": "3631938e71df8c612bc9f5dc1a9b3ea12dce63d33f8160d122b6bea8d03fddaf",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:00:39.959Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/3631938e71df8c612bc9f5dc1a9b3ea12dce63d33f8160d122b6bea8d03fddaf"
+      }
     },
     {
       "platform": "linux",
@@ -51,7 +78,17 @@
       "url": "https://github.com/Eukaryot/sonic3air/releases/download/v26.03.28.0-stable/sonic3air_game.tar.gz",
       "size": 19877172,
       "sha256": "b8e268e09eb0bd8241f9e1b75be5b1ee42b8e7f1dbcea1181e54068fe5a8d7b0",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:00:40.167Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/b8e268e09eb0bd8241f9e1b75be5b1ee42b8e7f1dbcea1181e54068fe5a8d7b0"
+      }
     }
-  ]
+  ],
+  "history": []
 }

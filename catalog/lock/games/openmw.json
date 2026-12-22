@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "openmw",
   "repo": "OpenMW/openmw",
   "repoUrl": "https://github.com/OpenMW/openmw",
@@ -13,6 +12,7 @@
     "url": "https://github.com/OpenMW/openmw/releases/tag/openmw-0.51.0",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/OpenMW/openmw/releases/download/openmw-0.51.0/OpenMW-0.51.0-Windows-x64.exe",
       "size": 73331347,
       "sha256": "56f6ccda630860a3197fb10c802e047740ea92230474dc442a39674e227f9ce7",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:51:39.153Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/56f6ccda630860a3197fb10c802e047740ea92230474dc442a39674e227f9ce7"
+      }
     },
     {
       "platform": "macos",
@@ -32,7 +41,16 @@
       "url": "https://github.com/OpenMW/openmw/releases/download/openmw-0.51.0/OpenMW-0.51.0-macOS-arm64.dmg",
       "size": 137461865,
       "sha256": "76bc0436413ed500dcd846a2cc3889711af948645bdd4eafd36ad16bc0c5615c",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:52:38.311Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/76bc0436413ed500dcd846a2cc3889711af948645bdd4eafd36ad16bc0c5615c"
+      }
     },
     {
       "platform": "macos",
@@ -42,7 +60,16 @@
       "url": "https://github.com/OpenMW/openmw/releases/download/openmw-0.51.0/OpenMW-0.51.0-macOS-x86_64.dmg",
       "size": 145801559,
       "sha256": "cce014e1827cf2b1a23017894015648298c90e3324097fac157dd9e40b341602",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:52:38.719Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/cce014e1827cf2b1a23017894015648298c90e3324097fac157dd9e40b341602"
+      }
     },
     {
       "platform": "linux",
@@ -52,7 +79,17 @@
       "url": "https://github.com/OpenMW/openmw/releases/download/openmw-0.51.0/openmw-0.51.0-Linux-64Bit.tar.gz",
       "size": 94444356,
       "sha256": "a39459e6adad06163eb0ffd4d80229e13aec8748211c3dfd5bf95c204ae68f0b",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:52:38.898Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/a39459e6adad06163eb0ffd4d80229e13aec8748211c3dfd5bf95c204ae68f0b"
+      }
     }
-  ]
+  ],
+  "history": []
 }

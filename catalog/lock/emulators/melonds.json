@@ -1,5 +1,4 @@
 {
-  "kind": "emulator",
   "slug": "melonds",
   "repo": "melonDS-emu/melonDS",
   "repoUrl": "https://github.com/melonDS-emu/melonDS",
@@ -13,6 +12,7 @@
     "url": "https://github.com/melonDS-emu/melonDS/releases/tag/1.1",
     "prerelease": false
   },
+  "kind": "emulator",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-windows-x86_64.zip",
       "size": 19484283,
       "sha256": "9f3f8a244103be20b5b657af5b0ed1b2a66bb20a7181476a6d294c9a53d4f8c8",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:13:41.454Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/9f3f8a244103be20b5b657af5b0ed1b2a66bb20a7181476a6d294c9a53d4f8c8"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-windows-aarch64.zip",
       "size": 12552465,
       "sha256": "9bd4c3efb529540f7577e905439ca6acd372d16b5fbbff31cca8ae3fd60026ce",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T16:13:41.641Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/9bd4c3efb529540f7577e905439ca6acd372d16b5fbbff31cca8ae3fd60026ce"
+      }
     },
     {
       "platform": "macos",
@@ -42,7 +60,16 @@
       "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-macOS-universal.zip",
       "size": 24378474,
       "sha256": "79843a5e5cab93188bd11942bff5440b9505ee91c6f526f7e90c22e3cff6718d",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:14:40.313Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/79843a5e5cab93188bd11942bff5440b9505ee91c6f526f7e90c22e3cff6718d"
+      }
     },
     {
       "platform": "linux",
@@ -52,7 +79,16 @@
       "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-appimage-x86_64.zip",
       "size": 34289284,
       "sha256": "bf377420a2e95f2cd2cdda17d5372b51c2534f858b038db9ec6d129554875124",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:14:40.938Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/bf377420a2e95f2cd2cdda17d5372b51c2534f858b038db9ec6d129554875124"
+      }
     },
     {
       "platform": "linux",
@@ -62,7 +98,17 @@
       "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-appimage-aarch64.zip",
       "size": 33391635,
       "sha256": "c537ae018d6dcedfe9da0317a1d5c0163e69201e23abfa163fa2a63e437ace09",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T16:14:41.350Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/c537ae018d6dcedfe9da0317a1d5c0163e69201e23abfa163fa2a63e437ace09"
+      }
     }
-  ]
+  ],
+  "history": []
 }

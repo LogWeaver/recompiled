@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "sonic-unleashed-recompiled",
   "repo": "hedge-dev/UnleashedRecomp",
   "repoUrl": "https://github.com/hedge-dev/UnleashedRecomp",
@@ -13,6 +12,7 @@
     "url": "https://github.com/hedge-dev/UnleashedRecomp/releases/tag/v1.0.3",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/hedge-dev/UnleashedRecomp/releases/download/v1.0.3/UnleashedRecomp-Windows.zip",
       "size": 53386467,
       "sha256": "65793fbf3bfa392703275d3a1759bea20bc3d62f3bb39b066b85e5e7fb2d5d32",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:02:40.245Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/65793fbf3bfa392703275d3a1759bea20bc3d62f3bb39b066b85e5e7fb2d5d32"
+      }
     },
     {
       "platform": "linux",
@@ -32,7 +41,17 @@
       "url": "https://github.com/hedge-dev/UnleashedRecomp/releases/download/v1.0.3/UnleashedRecomp-Flatpak.zip",
       "size": 36827696,
       "sha256": "25aa11906b3f94e263ca629e37ea9d5fc445eb7d5f507550f3a1f0b90fe8126f",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:03:39.312Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/25aa11906b3f94e263ca629e37ea9d5fc445eb7d5f507550f3a1f0b90fe8126f"
+      }
     }
-  ]
+  ],
+  "history": []
 }

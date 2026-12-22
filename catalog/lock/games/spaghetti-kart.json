@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "spaghetti-kart",
   "repo": "HarbourMasters/SpaghettiKart",
   "repoUrl": "https://github.com/HarbourMasters/SpaghettiKart",
@@ -13,6 +12,7 @@
     "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/tag/1.0.0",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/download/1.0.0/spaghetti-windows.zip",
       "size": 7806456,
       "sha256": "bf7bd7cdb5f412c7b370af92949b9431ce7503968631f8cacd607933fb32aff3",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:03:39.476Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/bf7bd7cdb5f412c7b370af92949b9431ce7503968631f8cacd607933fb32aff3"
+      }
     },
     {
       "platform": "macos",
@@ -32,7 +41,16 @@
       "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/download/1.0.0/spaghetti-mac-arm64.zip",
       "size": 7542558,
       "sha256": "d40314ed0cd8932c359239fb6dcd8554d4dd48e85be3c460c044004a88a03e80",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:03:40.013Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/d40314ed0cd8932c359239fb6dcd8554d4dd48e85be3c460c044004a88a03e80"
+      }
     },
     {
       "platform": "macos",
@@ -42,7 +60,16 @@
       "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/download/1.0.0/spaghetti-mac-intel-x64.zip",
       "size": 7858520,
       "sha256": "6ca0cf6747cf3081a65a7324a6c0c891be75465966fa4872fb57f9e58966cd90",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:03:40.261Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/6ca0cf6747cf3081a65a7324a6c0c891be75465966fa4872fb57f9e58966cd90"
+      }
     },
     {
       "platform": "linux",
@@ -52,7 +79,17 @@
       "url": "https://github.com/HarbourMasters/SpaghettiKart/releases/download/1.0.0/spaghetti-linux.zip",
       "size": 12395451,
       "sha256": "54e249bd4aa71e55c63239c9c1c0eb522b07497d85f2ede193907059e4de250c",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T16:04:39.387Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/54e249bd4aa71e55c63239c9c1c0eb522b07497d85f2ede193907059e4de250c"
+      }
     }
-  ]
+  ],
+  "history": []
 }

@@ -1,68 +1,177 @@
 {
-  "kind": "emulator",
   "slug": "ppsspp",
   "repo": "hrydgard/ppsspp",
   "repoUrl": "https://github.com/hrydgard/ppsspp",
   "license": "Other",
-  "stars": 14732,
-  "checkedAt": "2026-10-22T04:09:28.370Z",
+  "stars": 15361,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
-    "tag": "v1.20.4",
-    "name": "v1.20.4",
-    "publishedAt": "2026-05-16T12:35:08Z",
-    "url": "https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4",
+    "tag": "v2.0.1",
+    "name": "v2.0.1",
+    "publishedAt": "2026-12-16T20:55:29Z",
+    "url": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1",
     "prerelease": false
   },
+  "kind": "emulator",
   "builds": [
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows (x64)",
-      "assetName": "PPSSPP-v1.20.4-Windows-x64.zip",
-      "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-Windows-x64.zip",
-      "size": 20390334,
-      "sha256": "fbc9cd2f5131b159a92424e5c458c35ce43ba603cdded64dfc98e4bd4f17ff93",
-      "hashSource": "github-digest"
+      "assetName": "PPSSPP-v2.0.1-Windows-x64.zip",
+      "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-Windows-x64.zip",
+      "size": 20702743,
+      "sha256": "99cf39eb734f3815cbaa777478f4f72b1c3c689a28dd37af11f77b6b4b010157",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:18:41.541Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/99cf39eb734f3815cbaa777478f4f72b1c3c689a28dd37af11f77b6b4b010157"
+      }
     },
     {
       "platform": "windows",
       "arch": "arm64",
       "label": "Windows (ARM64)",
-      "assetName": "PPSSPP-v1.20.4-Windows-ARM64.zip",
-      "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-Windows-ARM64.zip",
-      "size": 20322129,
-      "sha256": "ba73fe968f06086286174539c4e127e2bd1ec602c2fbd0bc173c5193ded0960c",
-      "hashSource": "github-digest"
+      "assetName": "PPSSPP-v2.0.1-Windows-ARM64.zip",
+      "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-Windows-ARM64.zip",
+      "size": 20988463,
+      "sha256": "8c50f8f2fc80fa14d467ffa86db4276596d6330f9fc3ce6155f75cd6f51bd496",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:18:42.129Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/8c50f8f2fc80fa14d467ffa86db4276596d6330f9fc3ce6155f75cd6f51bd496"
+      }
     },
     {
       "platform": "macos",
       "arch": "universal",
       "label": "macOS",
-      "assetName": "PPSSPPSDL-macOS-v1.20.4.zip",
-      "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPPSDL-macOS-v1.20.4.zip",
-      "size": 37389023,
-      "sha256": "fb32a215861a293c28f641bf47f3164766ba512214025f4457796c8d14242665",
-      "hashSource": "github-digest"
+      "assetName": "PPSSPPSDL-macOS-v2.0.1.zip",
+      "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPPSDL-macOS-v2.0.1.zip",
+      "size": 30046980,
+      "sha256": "810b3b7e5bb09b7b53e4c7485c5b0ca2103a54b35b91bcdafad9889dd3f078c3",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:19:41.007Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/810b3b7e5bb09b7b53e4c7485c5b0ca2103a54b35b91bcdafad9889dd3f078c3"
+      }
     },
     {
       "platform": "linux",
       "arch": "x64",
       "label": "Linux AppImage (x64)",
-      "assetName": "PPSSPP-v1.20.4-anylinux-x86_64.AppImage",
-      "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-anylinux-x86_64.AppImage",
-      "size": 50689748,
-      "sha256": "661c098e6b7f7610171a57b7c533ce8bba6f2312b71e76d61e850461973eba21",
-      "hashSource": "github-digest"
+      "assetName": "PPSSPP-v2.0.1-anylinux-x86_64.AppImage",
+      "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-anylinux-x86_64.AppImage",
+      "size": 61146883,
+      "sha256": "410bb04b598ff084a469d9cd77885c1c03f190510e9b6875e6a4d9fecc534a78",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:19:41.203Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/410bb04b598ff084a469d9cd77885c1c03f190510e9b6875e6a4d9fecc534a78"
+      }
     },
     {
       "platform": "linux",
       "arch": "arm64",
       "label": "Linux AppImage (ARM64)",
-      "assetName": "PPSSPP-v1.20.4-anylinux-aarch64.AppImage",
-      "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-anylinux-aarch64.AppImage",
-      "size": 48581283,
-      "sha256": "18c1d515fd99b0b10ca5fa8cbab192f6d4c9d8a10381e16f5de8fb8f9d39bbe1",
-      "hashSource": "github-digest"
+      "assetName": "PPSSPP-v2.0.1-anylinux-aarch64.AppImage",
+      "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-anylinux-aarch64.AppImage",
+      "size": 60957586,
+      "sha256": "8f054d3c4980435a08f313392c89ef344a936ae8685f11f187156a744391e688",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:19:41.685Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/8f054d3c4980435a08f313392c89ef344a936ae8685f11f187156a744391e688"
+      }
+    }
+  ],
+  "history": [
+    {
+      "release": {
+        "tag": "v1.20.4",
+        "name": "v1.20.4",
+        "publishedAt": "2026-05-16T12:35:08Z",
+        "url": "https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4",
+        "prerelease": false
+      },
+      "builds": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows (x64)",
+          "assetName": "PPSSPP-v1.20.4-Windows-x64.zip",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-Windows-x64.zip",
+          "size": 20390334,
+          "sha256": "fbc9cd2f5131b159a92424e5c458c35ce43ba603cdded64dfc98e4bd4f17ff93",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "windows",
+          "arch": "arm64",
+          "label": "Windows (ARM64)",
+          "assetName": "PPSSPP-v1.20.4-Windows-ARM64.zip",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-Windows-ARM64.zip",
+          "size": 20322129,
+          "sha256": "ba73fe968f06086286174539c4e127e2bd1ec602c2fbd0bc173c5193ded0960c",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "macos",
+          "arch": "universal",
+          "label": "macOS",
+          "assetName": "PPSSPPSDL-macOS-v1.20.4.zip",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPPSDL-macOS-v1.20.4.zip",
+          "size": 37389023,
+          "sha256": "fb32a215861a293c28f641bf47f3164766ba512214025f4457796c8d14242665",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "label": "Linux AppImage (x64)",
+          "assetName": "PPSSPP-v1.20.4-anylinux-x86_64.AppImage",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-anylinux-x86_64.AppImage",
+          "size": 50689748,
+          "sha256": "661c098e6b7f7610171a57b7c533ce8bba6f2312b71e76d61e850461973eba21",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "linux",
+          "arch": "arm64",
+          "label": "Linux AppImage (ARM64)",
+          "assetName": "PPSSPP-v1.20.4-anylinux-aarch64.AppImage",
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-anylinux-aarch64.AppImage",
+          "size": 48581283,
+          "sha256": "18c1d515fd99b0b10ca5fa8cbab192f6d4c9d8a10381e16f5de8fb8f9d39bbe1",
+          "hashSource": "github-digest"
+        }
+      ],
+      "checkedAt": "2026-10-22T04:09:28.370Z"
     }
   ]
 }

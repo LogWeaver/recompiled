@@ -1,5 +1,4 @@
 {
-  "kind": "emulator",
   "slug": "mesen",
   "repo": "SourMesen/Mesen2",
   "repoUrl": "https://github.com/SourMesen/Mesen2",
@@ -13,6 +12,7 @@
     "url": "https://github.com/SourMesen/Mesen2/releases/tag/2.1.1",
     "prerelease": false
   },
+  "kind": "emulator",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/SourMesen/Mesen2/releases/download/2.1.1/Mesen_2.1.1_Windows.zip",
       "size": 34058170,
       "sha256": "23ccc2bc060b663c68dad3a8c5d6da7d23a50f872d04f135bafa2b04ff7d5cbe",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 72,
+        "scannedAt": "2026-12-22T16:14:41.704Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/23ccc2bc060b663c68dad3a8c5d6da7d23a50f872d04f135bafa2b04ff7d5cbe"
+      }
     },
     {
       "platform": "macos",
@@ -32,7 +41,16 @@
       "url": "https://github.com/SourMesen/Mesen2/releases/download/2.1.1/Mesen_2.1.1_macOS_ARM64_AppleSilicon.zip",
       "size": 76845877,
       "sha256": "c16068b3d934f7b993b782a0652b8f0e7fc0cde7464862fea91d5e76b68a813f",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:15:40.405Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/c16068b3d934f7b993b782a0652b8f0e7fc0cde7464862fea91d5e76b68a813f"
+      }
     },
     {
       "platform": "macos",
@@ -42,7 +60,16 @@
       "url": "https://github.com/SourMesen/Mesen2/releases/download/2.1.1/Mesen_2.1.1_macOS_x64_Intel.zip",
       "size": 80042690,
       "sha256": "538f3d072891b1546c961e53f8deb0718d7b273573b16e3318db8f1e9b1ac96d",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:15:40.757Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/538f3d072891b1546c961e53f8deb0718d7b273573b16e3318db8f1e9b1ac96d"
+      }
     },
     {
       "platform": "linux",
@@ -52,7 +79,16 @@
       "url": "https://github.com/SourMesen/Mesen2/releases/download/2.1.1/Mesen_2.1.1_Linux_x64.zip",
       "size": 39534900,
       "sha256": "7a9947575cc198209f743fef83fb2b702b786ea705506bdf3f2aea01ab7c1ce9",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 74,
+        "scannedAt": "2026-12-22T16:15:41.471Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/7a9947575cc198209f743fef83fb2b702b786ea705506bdf3f2aea01ab7c1ce9"
+      }
     },
     {
       "platform": "linux",
@@ -62,7 +98,17 @@
       "url": "https://github.com/SourMesen/Mesen2/releases/download/2.1.1/Mesen_2.1.1_Linux_ARM64.zip",
       "size": 15651510,
       "sha256": "b0e028f616ab61ae3247f720a80cbe696a29fcbbf01aec0f0103b3b66b3f4dad",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 76,
+        "scannedAt": "2026-12-22T16:15:41.775Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/b0e028f616ab61ae3247f720a80cbe696a29fcbbf01aec0f0103b3b66b3f4dad"
+      }
     }
-  ]
+  ],
+  "history": []
 }

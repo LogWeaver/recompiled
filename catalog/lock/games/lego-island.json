@@ -1,18 +1,18 @@
 {
-  "kind": "game",
   "slug": "lego-island",
   "repo": "isledecomp/isle",
   "repoUrl": "https://github.com/isledecomp/isle",
   "license": "LGPL-3.0",
-  "stars": 3497,
-  "checkedAt": "2026-10-22T01:53:19.775Z",
+  "stars": 3514,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
     "tag": "continuous",
     "name": "Continuous build",
-    "publishedAt": "2026-09-18T23:29:27Z",
+    "publishedAt": "2026-12-19T06:54:42Z",
     "url": "https://github.com/isledecomp/isle/releases/tag/continuous",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/isledecomp/isle/releases/download/continuous/CONFIG.EXE",
       "size": 95744,
       "sha256": "864766d024d78330fed5e1f6efb2faf815f1b1c3405713a9718059dc9a54e52c",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 77,
+        "scannedAt": "2026-12-22T15:50:38.001Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/864766d024d78330fed5e1f6efb2faf815f1b1c3405713a9718059dc9a54e52c"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/isledecomp/isle/releases/download/continuous/ISLE.EXE",
       "size": 86528,
       "sha256": "5cf57c284973fce9d14f5677a2e4435fd989c5e938970764d00c8932ed5128ca",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 77,
+        "scannedAt": "2026-12-22T15:50:38.396Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/5cf57c284973fce9d14f5677a2e4435fd989c5e938970764d00c8932ed5128ca"
+      }
     },
     {
       "platform": "windows",
@@ -42,7 +60,17 @@
       "url": "https://github.com/isledecomp/isle/releases/download/continuous/LEGO1.DLL",
       "size": 1135616,
       "sha256": "14645225bbe81212e9bc1919cd8a692b81b8622abb6561280d99b0fc4151ce17",
-      "hashSource": "github-digest"
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 76,
+        "scannedAt": "2026-12-22T15:50:38.672Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/14645225bbe81212e9bc1919cd8a692b81b8622abb6561280d99b0fc4151ce17"
+      }
     }
-  ]
+  ],
+  "history": []
 }

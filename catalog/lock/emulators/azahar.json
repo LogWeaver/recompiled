@@ -1,58 +1,148 @@
 {
-  "kind": "emulator",
   "slug": "azahar",
   "repo": "azahar-emu/azahar",
   "repoUrl": "https://github.com/azahar-emu/azahar",
   "license": "GPL-3.0",
-  "stars": 8431,
-  "checkedAt": "2026-10-22T04:08:28.576Z",
+  "stars": 9029,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
-    "tag": "2126.2",
-    "name": "Azahar 2126.2",
-    "publishedAt": "2026-10-08T23:12:19Z",
-    "url": "https://github.com/azahar-emu/azahar/releases/tag/2126.2",
+    "tag": "2127.1.1",
+    "name": "Azahar 2127.1.1",
+    "publishedAt": "2026-12-14T00:16:18Z",
+    "url": "https://github.com/azahar-emu/azahar/releases/tag/2127.1.1",
     "prerelease": false
   },
+  "kind": "emulator",
   "builds": [
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows (x64, portable)",
-      "assetName": "azahar-windows-msvc-2126.2.zip",
-      "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-windows-msvc-2126.2.zip",
-      "size": 43941048,
-      "sha256": "4412eac8d13123c8840f11890fc26e5b0e4c76d16aa28a608941377b948a9db0",
-      "hashSource": "github-digest"
+      "assetName": "azahar-windows-msvc-2127.1.1.zip",
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar-windows-msvc-2127.1.1.zip",
+      "size": 53744422,
+      "sha256": "8112649fa70d582d3df3659991b369b50278c37782cd2881d52cc462fbad22d1",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:09:40.668Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/8112649fa70d582d3df3659991b369b50278c37782cd2881d52cc462fbad22d1"
+      }
     },
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows installer (x64)",
-      "assetName": "azahar-windows-msvc-2126.2-installer.exe",
-      "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-windows-msvc-2126.2-installer.exe",
-      "size": 32868095,
-      "sha256": "54ab4fdd20e859e6cf59f4b6dd47c7ddb0b4913090c463928e32a78eac1d1807",
-      "hashSource": "github-digest"
+      "assetName": "azahar-windows-msvc-2127.1.1-installer.exe",
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar-windows-msvc-2127.1.1-installer.exe",
+      "size": 38894426,
+      "sha256": "f4532120cddd4197b243e3c69d82eac50f93ce200344f3b4803b0351e425d6a5",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:09:40.875Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/f4532120cddd4197b243e3c69d82eac50f93ce200344f3b4803b0351e425d6a5"
+      }
     },
     {
       "platform": "macos",
       "arch": "universal",
       "label": "macOS (Universal)",
-      "assetName": "azahar-macos-universal-2126.2.zip",
-      "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-macos-universal-2126.2.zip",
-      "size": 114421135,
-      "sha256": "582ff52594807fc11438a8ed1596bd6db8622b0e07a856372f6bd709dc9995e7",
-      "hashSource": "github-digest"
+      "assetName": "azahar-macos-universal-2127.1.1.zip",
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar-macos-universal-2127.1.1.zip",
+      "size": 129482366,
+      "sha256": "a23434a62f920db9616c3b88c1ab61d00a1dfd12743491215fc2152b93310aa0",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:10:40.344Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/a23434a62f920db9616c3b88c1ab61d00a1dfd12743491215fc2152b93310aa0"
+      }
     },
     {
       "platform": "linux",
       "arch": "x64",
       "label": "Linux AppImage (x64)",
       "assetName": "azahar.AppImage",
-      "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar.AppImage",
-      "size": 103684600,
-      "sha256": "af037f8b775198f636b14bcfe63fb401b02246ebfefe1025bb905ce042556960",
-      "hashSource": "github-digest"
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar.AppImage",
+      "size": 135600632,
+      "sha256": "0338235f2391744ec4ce11b624e5d4b1ff59b344175f91d5e7d7c2c65fd59641",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T16:10:40.510Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/0338235f2391744ec4ce11b624e5d4b1ff59b344175f91d5e7d7c2c65fd59641"
+      }
+    }
+  ],
+  "history": [
+    {
+      "release": {
+        "tag": "2126.2",
+        "name": "Azahar 2126.2",
+        "publishedAt": "2026-10-08T23:12:19Z",
+        "url": "https://github.com/azahar-emu/azahar/releases/tag/2126.2",
+        "prerelease": false
+      },
+      "builds": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows (x64, portable)",
+          "assetName": "azahar-windows-msvc-2126.2.zip",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-windows-msvc-2126.2.zip",
+          "size": 43941048,
+          "sha256": "4412eac8d13123c8840f11890fc26e5b0e4c76d16aa28a608941377b948a9db0",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows installer (x64)",
+          "assetName": "azahar-windows-msvc-2126.2-installer.exe",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-windows-msvc-2126.2-installer.exe",
+          "size": 32868095,
+          "sha256": "54ab4fdd20e859e6cf59f4b6dd47c7ddb0b4913090c463928e32a78eac1d1807",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "macos",
+          "arch": "universal",
+          "label": "macOS (Universal)",
+          "assetName": "azahar-macos-universal-2126.2.zip",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar-macos-universal-2126.2.zip",
+          "size": 114421135,
+          "sha256": "582ff52594807fc11438a8ed1596bd6db8622b0e07a856372f6bd709dc9995e7",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "label": "Linux AppImage (x64)",
+          "assetName": "azahar.AppImage",
+          "url": "https://github.com/azahar-emu/azahar/releases/download/2126.2/azahar.AppImage",
+          "size": 103684600,
+          "sha256": "af037f8b775198f636b14bcfe63fb401b02246ebfefe1025bb905ce042556960",
+          "hashSource": "github-digest"
+        }
+      ],
+      "checkedAt": "2026-10-22T04:08:28.576Z"
     }
   ]
 }

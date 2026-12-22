@@ -1,5 +1,4 @@
 {
-  "kind": "game",
   "slug": "fallout1-ce",
   "repo": "alexbatalov/fallout1-ce",
   "repoUrl": "https://github.com/alexbatalov/fallout1-ce",
@@ -13,6 +12,7 @@
     "url": "https://github.com/alexbatalov/fallout1-ce/releases/tag/v1.1.0",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
@@ -22,7 +22,16 @@
       "url": "https://github.com/alexbatalov/fallout1-ce/releases/download/v1.1.0/fallout-ce-windows-x64.zip",
       "size": 1285574,
       "sha256": "131bc8b72b964afaf77633b45f33f56ce81e1ca732b1b4e90b1ca293f0d7d288",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 76,
+        "scannedAt": "2026-12-22T15:45:37.768Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/131bc8b72b964afaf77633b45f33f56ce81e1ca732b1b4e90b1ca293f0d7d288"
+      }
     },
     {
       "platform": "windows",
@@ -32,7 +41,16 @@
       "url": "https://github.com/alexbatalov/fallout1-ce/releases/download/v1.1.0/fallout-ce-windows-x86.zip",
       "size": 1107679,
       "sha256": "a049d90b48f5b8838acb62b0cd8ac39d5a8688549aca845184c03e40601269b4",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:45:38.104Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/a049d90b48f5b8838acb62b0cd8ac39d5a8688549aca845184c03e40601269b4"
+      }
     },
     {
       "platform": "macos",
@@ -42,7 +60,16 @@
       "url": "https://github.com/alexbatalov/fallout1-ce/releases/download/v1.1.0/fallout-ce-macos.dmg",
       "size": 5049524,
       "sha256": "db8833e4fe452e5cdff16a4c37893be0a4e5f6b473abe5ae4839a3ba61c11a2c",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:45:38.455Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/db8833e4fe452e5cdff16a4c37893be0a4e5f6b473abe5ae4839a3ba61c11a2c"
+      }
     },
     {
       "platform": "linux",
@@ -52,7 +79,17 @@
       "url": "https://github.com/alexbatalov/fallout1-ce/releases/download/v1.1.0/fallout-ce-linux-x64.tar.gz",
       "size": 3645253,
       "sha256": "54f89e43dc664df3357959eee3ee04f0e6ceeb9879be59a9b7beb918badf50ae",
-      "hashSource": "downloaded"
+      "hashSource": "downloaded",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 75,
+        "scannedAt": "2026-12-22T15:46:37.555Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/54f89e43dc664df3357959eee3ee04f0e6ceeb9879be59a9b7beb918badf50ae"
+      }
     }
-  ]
+  ],
+  "history": []
 }

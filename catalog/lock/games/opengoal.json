@@ -1,68 +1,168 @@
 {
-  "kind": "game",
   "slug": "opengoal",
   "repo": "open-goal/launcher",
   "repoUrl": "https://github.com/open-goal/launcher",
   "license": "ISC",
-  "stars": 243,
-  "checkedAt": "2026-10-22T08:28:57.591Z",
+  "stars": 278,
+  "checkedAt": "2026-12-22T15:43:08.977Z",
   "release": {
-    "tag": "v2.11.2",
-    "name": "v2.11.2",
-    "publishedAt": "2026-10-09T18:23:28Z",
-    "url": "https://github.com/open-goal/launcher/releases/tag/v2.11.2",
+    "tag": "v2.12.1",
+    "name": "v2.12.1",
+    "publishedAt": "2026-12-13T01:17:41Z",
+    "url": "https://github.com/open-goal/launcher/releases/tag/v2.12.1",
     "prerelease": false
   },
+  "kind": "game",
   "builds": [
     {
       "platform": "windows",
       "arch": "x64",
       "label": "Windows installer (x64)",
-      "assetName": "OpenGOAL-Launcher_2.11.2_x64_en-US.msi",
-      "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_x64_en-US.msi",
-      "size": 16228352,
-      "sha256": "a2a2b6f8198edf5e9b2f164d2ec31d450df029ecafca8f5758f03c3e6318d211",
+      "assetName": "OpenGOAL-Launcher_2.12.1_x64_en-US.msi",
+      "url": "https://github.com/open-goal/launcher/releases/download/v2.12.1/OpenGOAL-Launcher_2.12.1_x64_en-US.msi",
+      "size": 16449536,
+      "sha256": "fe194023cda20572d8aea0dfc245a00658fdfac716e9afebd27d6a23f9bba0e1",
       "hashSource": "github-digest",
       "attested": {
         "kind": "minisign",
-        "verifiedAt": "2026-10-22T08:28:57.591Z",
+        "verifiedAt": "2026-12-22T15:43:08.977Z",
         "keyId": "39CDB032FF0A4192"
+      },
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:50:38.882Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/fe194023cda20572d8aea0dfc245a00658fdfac716e9afebd27d6a23f9bba0e1"
       }
     },
     {
       "platform": "macos",
       "arch": "arm64",
       "label": "macOS (Apple silicon)",
-      "assetName": "OpenGOAL-Launcher_2.11.2_aarch64.dmg",
-      "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_aarch64.dmg",
-      "size": 16132078,
-      "sha256": "57f94cf07f8e191687ac910e4e150aa98b1c2f36b01f7663cabf68a70f72746c",
-      "hashSource": "github-digest"
+      "assetName": "OpenGOAL-Launcher_2.12.1_aarch64.dmg",
+      "url": "https://github.com/open-goal/launcher/releases/download/v2.12.1/OpenGOAL-Launcher_2.12.1_aarch64.dmg",
+      "size": 16173107,
+      "sha256": "72e6fae402aaf58d6abab93fa0608f297fe8fc21af0af1279f1a4a41a3ab5a3c",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:51:38.138Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/72e6fae402aaf58d6abab93fa0608f297fe8fc21af0af1279f1a4a41a3ab5a3c"
+      }
     },
     {
       "platform": "macos",
       "arch": "x64",
       "label": "macOS (Intel)",
-      "assetName": "OpenGOAL-Launcher_2.11.2_x64.dmg",
-      "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_x64.dmg",
-      "size": 16889304,
-      "sha256": "6e91fb15a9740e637853283b56dd3c183e9031b45f8f8b65287b20927656cfc5",
-      "hashSource": "github-digest"
+      "assetName": "OpenGOAL-Launcher_2.12.1_x64.dmg",
+      "url": "https://github.com/open-goal/launcher/releases/download/v2.12.1/OpenGOAL-Launcher_2.12.1_x64.dmg",
+      "size": 16932079,
+      "sha256": "f32cb34eee02ec7c302df4721cf49a9bc87cd25186c2fb74104a181c1bd7fd14",
+      "hashSource": "github-digest",
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:51:38.475Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/f32cb34eee02ec7c302df4721cf49a9bc87cd25186c2fb74104a181c1bd7fd14"
+      }
     },
     {
       "platform": "linux",
       "arch": "x64",
       "label": "Linux AppImage (x64)",
-      "assetName": "OpenGOAL-Launcher_2.11.2_amd64.AppImage",
-      "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_amd64.AppImage",
-      "size": 135206618,
-      "sha256": "843d640e4be781f0fb6318272ad02a0a6fd80a298d66c600a58c7c0a7e597d8f",
+      "assetName": "OpenGOAL-Launcher_2.12.1_amd64.AppImage",
+      "url": "https://github.com/open-goal/launcher/releases/download/v2.12.1/OpenGOAL-Launcher_2.12.1_amd64.AppImage",
+      "size": 134568168,
+      "sha256": "a94a21cac659fcee19232ccf2194a9f48fb0e1c05a8e7c44cd64a1ba9ee174f5",
       "hashSource": "github-digest",
       "attested": {
         "kind": "minisign",
-        "verifiedAt": "2026-10-22T08:28:57.591Z",
+        "verifiedAt": "2026-12-22T15:43:08.977Z",
         "keyId": "39CDB032FF0A4192"
+      },
+      "scan": {
+        "provider": "virustotal",
+        "analysisId": null,
+        "verdict": "clean",
+        "detections": 0,
+        "engines": 73,
+        "scannedAt": "2026-12-22T15:51:38.716Z",
+        "reportUrl": "https://www.virustotal.com/gui/file/a94a21cac659fcee19232ccf2194a9f48fb0e1c05a8e7c44cd64a1ba9ee174f5"
       }
+    }
+  ],
+  "history": [
+    {
+      "release": {
+        "tag": "v2.11.2",
+        "name": "v2.11.2",
+        "publishedAt": "2026-10-09T18:23:28Z",
+        "url": "https://github.com/open-goal/launcher/releases/tag/v2.11.2",
+        "prerelease": false
+      },
+      "builds": [
+        {
+          "platform": "windows",
+          "arch": "x64",
+          "label": "Windows installer (x64)",
+          "assetName": "OpenGOAL-Launcher_2.11.2_x64_en-US.msi",
+          "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_x64_en-US.msi",
+          "size": 16228352,
+          "sha256": "a2a2b6f8198edf5e9b2f164d2ec31d450df029ecafca8f5758f03c3e6318d211",
+          "hashSource": "github-digest",
+          "attested": {
+            "kind": "minisign",
+            "verifiedAt": "2026-10-22T08:28:57.591Z",
+            "keyId": "39CDB032FF0A4192"
+          }
+        },
+        {
+          "platform": "macos",
+          "arch": "arm64",
+          "label": "macOS (Apple silicon)",
+          "assetName": "OpenGOAL-Launcher_2.11.2_aarch64.dmg",
+          "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_aarch64.dmg",
+          "size": 16132078,
+          "sha256": "57f94cf07f8e191687ac910e4e150aa98b1c2f36b01f7663cabf68a70f72746c",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "macos",
+          "arch": "x64",
+          "label": "macOS (Intel)",
+          "assetName": "OpenGOAL-Launcher_2.11.2_x64.dmg",
+          "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_x64.dmg",
+          "size": 16889304,
+          "sha256": "6e91fb15a9740e637853283b56dd3c183e9031b45f8f8b65287b20927656cfc5",
+          "hashSource": "github-digest"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "label": "Linux AppImage (x64)",
+          "assetName": "OpenGOAL-Launcher_2.11.2_amd64.AppImage",
+          "url": "https://github.com/open-goal/launcher/releases/download/v2.11.2/OpenGOAL-Launcher_2.11.2_amd64.AppImage",
+          "size": 135206618,
+          "sha256": "843d640e4be781f0fb6318272ad02a0a6fd80a298d66c600a58c7c0a7e597d8f",
+          "hashSource": "github-digest",
+          "attested": {
+            "kind": "minisign",
+            "verifiedAt": "2026-10-22T08:28:57.591Z",
+            "keyId": "39CDB032FF0A4192"
+          }
+        }
+      ],
+      "checkedAt": "2026-10-22T08:28:57.591Z"
     }
   ]
 }
